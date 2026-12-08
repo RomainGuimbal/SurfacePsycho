@@ -5,8 +5,6 @@ from pathlib import Path
 import bpy
 from packaging.version import Version
 
-# Paths ######################################################################
-
 SCRIPT_PATH = Path(__file__).resolve()
 REPO_ROOT = SCRIPT_PATH.parent.parent  # surfacepsycho/
 QUEST_ROOT = REPO_ROOT.parent  # folder holding the source .blend files
@@ -17,8 +15,8 @@ ASSET_LIST_PATH = ADDON_DIR / "common" / "asset_list.py"
 FILE_PATH = Path(bpy.data.filepath).resolve()
 ASSETS_DIR = FILE_PATH.parent  # folder holding assets.blend
 
-# Blender resolves catalogs from the asset library root, so the source files and
-# the destination file each need their own catalog definition file.
+# Blender resolves catalogs from the asset library root, so source and destination
+# files each need their own catalog definition file.
 SOURCE_CATALOG_FILE = QUEST_ROOT / "blender_assets.cats.txt"
 CATALOG_FILE = ASSETS_DIR / "blender_assets.cats.txt"
 
@@ -39,23 +37,16 @@ TABLE_ID_PREFIX = "- id: "
 TABLE_FILE_KEY = "  file:"
 TABLE_TYPE_KEY = "  type:"
 
-# Feature types that ship as node group assets. The other types (tool, operator)
-# are skipped.
 NODE_GROUP_TYPES = ("modifier", "nodegroup")
-
-# Feature types that ship as object and collection assets. They are appended like
-# node group assets but are not node groups, so they stay out of asset_list.py.
 OBJECT_TYPES = ("object",)
 COLLECTION_TYPES = ("collection",)
 
-# Node group .blend file holding each set of asset_list.py, in append order.
 NODE_GROUP_FILES = {
     "SP NodeLib.blend": "NODELIB",
 }
 
 
 def delete_all_data():
-    # Delete all data except scripts
     bpy.data.batch_remove(bpy.data.objects)
     bpy.data.batch_remove(bpy.data.collections)
     bpy.data.batch_remove(bpy.data.node_groups)
@@ -83,7 +74,7 @@ def read_catalogs(catalog_file):
 
 
 def clear_and_create_catalogs(cat_names):
-    # Clear the catalog file (or create it if it doesn't exist)
+    # Clear the catalog file
     with open(CATALOG_FILE, "w") as f:
         f.write("# This is an Asset Catalog Definition file for Blender.\n")
         f.write("#\n")
@@ -172,7 +163,6 @@ def assign_asset_to_catalog(asset_name, catalog_identifier):
 
 
 def append_by_name(filepath, asset_names, asset_type="node_groups"):
-    # Determine which data block to access
     datablock_path = {
         "node_groups": "node_groups",
         "objects": "objects",
@@ -181,7 +171,7 @@ def append_by_name(filepath, asset_names, asset_type="node_groups"):
 
     filepath = str(filepath)
 
-    # link = False parce que link = True ne conserve pas les asset_data
+    # link=False because link=True does not keep asset_data
     with bpy.data.libraries.load(filepath, link=False, assets_only=True) as (
         data_from,
         data_to,
@@ -243,21 +233,13 @@ def hide_manage_panel():
 
 
 def read_table_value(line, key):
-    """Read the value of a table line, or None when it is null or empty."""
+    """Read table lines values"""
     value = line[len(key) :].split(" #")[0].strip().strip("'\"")
     return None if value in ("", "null", "~") else value
 
 
 def read_features_table():
-    """Read docs/features_table.yaml, grouped by the file each asset comes from.
-
-    The `file:` column of docs/features_table.yaml is the reference: an asset is
-    appended from the file it names there. `modifier` and `nodegroup` features
-    are node group assets, appended file by file in NODE_GROUP_FILES order;
-    `object` and `collection` features are appended the same way but never reach
-    asset_list.py. The remaining types (tool, operator) are skipped. Node group
-    assets filed under no known file are returned separately, as are assets whose
-    `file:` is missing.
+    """Group the features table by source file.
 
     Returns ({file: node group names}, {file: object names},
     {file: collection names}, unlocated, errors).
@@ -323,11 +305,6 @@ def write_asset_list(sources):
     return sum(len(names) for names in sources.values())
 
 
-############################################################################################
-############################################################################################
-############################################################################################
-
-
 ################################
 #                              #
 #            MAIN              #
@@ -343,10 +320,6 @@ if __name__ == "__main__":
     else:
         argv = []
         print("No command line arguments provided")
-
-    #    import cProfile
-    #    profiler = cProfile.Profile()
-    #    profiler.enable()
 
     print("\n\n______________________________________________________")
     print("______________________________________________________\n")
@@ -410,9 +383,6 @@ if __name__ == "__main__":
 
         hide_manage_panel()
 
-    #    profiler.disable()
-    #    profiler.print_stats()
-
     print("\n______________________________________________________\n")
     print("Update asset list..")
     count = write_asset_list(sources)
@@ -436,9 +406,8 @@ if __name__ == "__main__":
         if absent:
             missing[data_name] = absent
 
-    # Blender refuses to overwrite a file that is currently loaded as a library.
-    # Workaround: save to a temp path (copy=True keeps the session filepath unchanged),
-    # then replace the real file with the temp file via Python.
+    # Blender refuses to overwrite a file loaded as a library: save to a temp path
+    # (copy=True keeps the session filepath), then move it over the real file.
     import shutil
 
     tmp_path = str(FILE_PATH) + ".saving_tmp"
@@ -447,7 +416,6 @@ if __name__ == "__main__":
 
     # Print Final status
     if not missing:
-        # Print Success
         print("\n" + GREEN + "=" * 50)
         print("\n         Assets successfully updated !\n")
         print("=" * 50 + RESET)
