@@ -4,6 +4,7 @@
 *.prof
 *.blend
 !assets.blend
+!SP NodeLib.blend
 
 __pycache__/
 
