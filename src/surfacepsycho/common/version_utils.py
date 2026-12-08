@@ -3,6 +3,10 @@ import re
 from .enums import VERSION_STR
 from packaging.version import Version
 
+RED = "\033[91m"
+GREEN = "\033[32m"
+BLUE = "\033[94m"
+RESET = "\033[0m"
 
 def get_node_version(ng: bpy.types.NodeGroup):
     """Returns None for non-SP node groups"""
@@ -51,7 +55,7 @@ def replace_duplicates():
     for d in duplicated_groups:
         replaced = replace_all_instances_of_node_group_by_name(d + ".*", d)
         if replaced <= 0:
-            print(f"No instances of {d}.* found")
+            print(f"{RED}No instances of {d}.* found{RESET}")
 
 
 def replace_all_instances_of_node_group_by_name(

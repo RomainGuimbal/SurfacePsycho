@@ -17,7 +17,7 @@ ASSETS_DIR = FILE_PATH.parent  # folder holding assets.blend
 
 # Blender resolves catalogs from the asset library root, so source and destination
 # files each need their own catalog definition file.
-SOURCE_CATALOG_FILE = QUEST_ROOT / "blender_assets.cats.txt"
+SOURCE_CATALOG_FILE = REPO_ROOT / "blender_assets.cats.txt"
 CATALOG_FILE = ASSETS_DIR / "blender_assets.cats.txt"
 
 sys.path.insert(0, str(ADDON_DIR))
@@ -32,6 +32,7 @@ RED = "\033[91m"
 GREEN = "\033[32m"
 BLUE = "\033[94m"
 RESET = "\033[0m"
+YELLOW = "\033[33m"
 
 TABLE_ID_PREFIX = "- id: "
 TABLE_FILE_KEY = "  file:"
@@ -191,15 +192,22 @@ def append_by_name(filepath, asset_names, asset_type="node_groups"):
     catalogs_id_name_pairs = read_catalogs(SOURCE_CATALOG_FILE)
 
     # Assign to catalog
+    not_in_catalog = []
     for item in loaded_data:
         if item and item.asset_data:
             catalog_id = item.asset_data.catalog_id
             try:
                 catalog_name = catalogs_id_name_pairs[catalog_id]
             except KeyError:
-                print(f"{item.name} is not in a catalog")
+                not_in_catalog.append(item.name)
                 continue
             assign_asset_to_catalog(item.name, catalog_name)
+
+    if not_in_catalog:
+        print(f"{YELLOW}Not in a catalog :")
+        for n in not_in_catalog:
+            print("   " + n)
+        print(f"{RESET}")
 
     # link object
     if asset_type == "objects":
@@ -312,20 +320,12 @@ def write_asset_list(sources):
 ################################
 
 if __name__ == "__main__":
-    isfast = False
-    argv = sys.argv
-    if "--" in argv:
-        argv = argv[argv.index("--") + 1 :]
-        isfast = "--fast" in argv
-    else:
-        argv = []
-        print("No command line arguments provided")
-
-    print("\n\n______________________________________________________")
-    print("______________________________________________________\n")
+    print(f"\n\n{BLUE}==================================================")
+    print("                UPDATE ASSET FILE")
+    print(f"=================================================={RESET}\n")
     print("Deleting Data..")
 
-    print("\n______________________________________________________\n")
+    print("______________________________________________________\n")
     print("Create Catalogs..")
     delete_all_data()
     clear_and_create_catalogs(
@@ -346,11 +346,11 @@ if __name__ == "__main__":
         print(f"{RED}Error: {error}{RESET}")
 
     print("\n______________________________________________________\n")
-    print(f"Appending Groups..{RED}")
+    print("Appending Groups..")
     for file_name in NODE_GROUP_FILES:
-        append_by_name(QUEST_ROOT / file_name, sources[file_name], "node_groups")
+        append_by_name(REPO_ROOT / file_name, sources[file_name], "node_groups")
 
-    print(f"{RESET}\n______________________________________________________\n")
+    print("\n______________________________________________________\n")
     print("Appending Objects..")
     for file_name, asset_names in objects.items():
         append_by_name(QUEST_ROOT / file_name, asset_names, "objects")
@@ -360,28 +360,23 @@ if __name__ == "__main__":
     for file_name, asset_names in collections.items():
         append_by_name(QUEST_ROOT / file_name, asset_names, "collections")
 
-    if not isfast:
-        print("\n______________________________________________________\n")
-        print("Make Local..\n")
+    print("\n______________________________________________________\n")
+    print("Make Local..")
+    bpy.ops.object.make_local(type="ALL")
 
-        bpy.ops.object.make_local(type="ALL")
+    print("\nReplace duplicates..")
+    replace_duplicates()
 
-        print("\n______________________________________________________\n")
-        print("Replace duplicates..")
+    print("\nClear unused data..")
+    remove_fake_user_node_groups()
+    bpy.ops.outliner.orphans_purge(
+        do_local_ids=True, do_linked_ids=False, do_recursive=True
+    )
+    print("\n")
+    set_nodes_version()
 
-        replace_duplicates()
-
-        print("\n______________________________________________________\n")
-        print("Clear unused data..")
-
-        remove_fake_user_node_groups()
-        bpy.ops.outliner.orphans_purge(
-            do_local_ids=True, do_linked_ids=False, do_recursive=True
-        )
-
-        set_nodes_version()
-
-        hide_manage_panel()
+    print("Hide manage panels..")
+    hide_manage_panel()
 
     print("\n______________________________________________________\n")
     print("Update asset list..")
