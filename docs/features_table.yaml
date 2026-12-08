@@ -7,7 +7,7 @@
   testing: none
   Comment: null
   icon filename: SP - Connect Surface.png
-  file: null
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Connect Curve
   catalog: connect
@@ -1061,7 +1061,7 @@
     - compound
   testing: none
   icon filename: SP - Trim Bezier Patch as Compound.png
-  file: null
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Poly to Compound
   catalog: convert
@@ -1088,7 +1088,7 @@
     - compound
   testing: none
   icon filename: SP - NURBS to Bezier Patch.png
-  file: null
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Cable Compound
   catalog: null

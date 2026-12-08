@@ -50,14 +50,7 @@ COLLECTION_TYPES = ("collection",)
 
 # Node group .blend file holding each set of asset_list.py, in append order.
 NODE_GROUP_FILES = {
-    "SP Assets Level 0.blend": "ASSET_NODE_GROUPS_LEVEL_0",
-    "SP Assets Level 1.blend": "ASSET_NODE_GROUPS_LEVEL_1",
-    "SP Assets Level 2.blend": "ASSET_NODE_GROUPS_LEVEL_2",
-    "SP - Curve and FlatPatch.blend": "ASSET_NODE_GROUPS_CURVE_AND_FLATPATCH",
-    "SP - Bezier surface.blend": "ASSET_NODE_GROUPS_BEZIER_PATCH",
-    "SP - NURBS.blend": "ASSET_NODE_GROUPS_NURBS_PATCH",
-    "SP - Other Primitives.blend": "ASSET_NODE_GROUPS_OTHER_SURFACES",
-    "SP - Compound.blend": "ASSET_NODE_GROUPS_COMPOUND",
+    "SP NodeLib.blend": "NODELIB",
 }
 
 
