@@ -1210,3 +1210,213 @@
     - compound
     - trim
     - bezier
+- id: SP - Curvatures Probe
+  catalog: null
+  tags:
+    - analyse
+    - surface
+  testing: none
+  file: Principal curvature.blend
+  type: object
+- id: FlatPatch
+  catalog: null
+  tags:
+    - curve
+    - flat
+  testing: none
+  file: SP - Curve and FlatPatch.blend
+  type: object
+- id: PsychoCurve
+  catalog: null
+  tags:
+    - curve
+    - flat
+  testing: none
+  file: SP - Curve and FlatPatch.blend
+  type: object
+- id: Bezier Patch
+  catalog: null
+  tags:
+    - bezier
+    - surface
+  testing: none
+  file: SP - Bezier surface.blend
+  type: object
+- id: Internal Curve For Patch
+  catalog: null
+  tags:
+    - bezier
+    - curve
+    - surface
+  testing: none
+  file: SP - Bezier surface.blend
+  type: object
+- id: NURBS Patch
+  catalog: null
+  tags:
+    - nurbs
+    - surface
+  testing: none
+  file: SP - NURBS.blend
+  type: object
+- id: Compound
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Text Compound
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Quadratic Dome
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Cubic Dome
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Torus
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Sphere
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Cone
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Cube
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Cylinder
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Tube
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Slab
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Frame
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Oblong Tube
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Oblong Slab
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Revolution
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Cable
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: object
+- id: Corner
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: collection
+- id: Step
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: collection
+- id: Thick Arch
+  catalog: null
+  tags:
+    - shape
+    - preset
+  testing: none
+  file: SP - Shapes presets.blend
+  type: collection
+- id: SP - Flat Noodle
+  type: modifier
+  file: SP - Curve and FlatPatch.blend
+  catalog: shape
+  testing: none
+  tags:
+    - curve
+    - flat
+    - shape

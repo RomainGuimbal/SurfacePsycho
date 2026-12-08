@@ -2,8 +2,9 @@
 
 Every .blend file at the top level of the quest folder is opened to record the
 node groups it owns locally (node groups linked from another file are ignored).
-Each asset of the table then gets the name of the file it lives in, or `null`
-when no file owns it.
+Each node group asset of the table then gets the name of the file it lives in, or
+`null` when no file owns it. Object and collection assets are skipped: their
+`file:` is set by hand.
 
 Run with:
     blender --background --factory-startup --disable-autoexec \
@@ -23,6 +24,11 @@ TABLE_PATH = REPO_ROOT / "docs" / "features_table.yaml"
 
 ID_PREFIX = "- id: "
 FILE_KEY = "  file:"
+TYPE_KEY = "  type:"
+
+# Object and collection assets are appended by update_asset_file.py from the file
+# they record, so their `file:` is set by hand and left alone here.
+UNSCANNED_TYPES = ("object", "collection")
 
 
 def scan_files():
@@ -107,6 +113,17 @@ def update_table(owners):
 
     # Bottom to top so the indices of the remaining entries stay valid.
     for asset_id, first, last in reversed(split_entries(lines)):
+        feature_type = next(
+            (
+                lines[index][len(TYPE_KEY) :].strip()
+                for index in range(first + 1, last)
+                if lines[index].startswith(TYPE_KEY)
+            ),
+            None,
+        )
+        if feature_type in UNSCANNED_TYPES:
+            continue
+
         key_index = next(
             (
                 index

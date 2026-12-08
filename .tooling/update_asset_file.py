@@ -43,6 +43,11 @@ TABLE_TYPE_KEY = "  type:"
 # are skipped.
 NODE_GROUP_TYPES = ("modifier", "nodegroup")
 
+# Feature types that ship as object and collection assets. They are appended like
+# node group assets but are not node groups, so they stay out of asset_list.py.
+OBJECT_TYPES = ("object",)
+COLLECTION_TYPES = ("collection",)
+
 # Node group .blend file holding each set of asset_list.py, in append order.
 NODE_GROUP_FILES = {
     "SP Assets Level 0.blend": "ASSET_NODE_GROUPS_LEVEL_0",
@@ -251,13 +256,18 @@ def read_table_value(line, key):
 
 
 def read_features_table():
-    """Map each node group .blend file to the assets the table files under it.
+    """Read docs/features_table.yaml, grouped by the file each asset comes from.
 
     The `file:` column of docs/features_table.yaml is the reference: an asset is
-    appended from the file it names there. Only `modifier` and `nodegroup`
-    features are node group assets, the others are skipped. Assets filed under
-    no known file are returned separately, as are node group assets whose
+    appended from the file it names there. `modifier` and `nodegroup` features
+    are node group assets, appended file by file in NODE_GROUP_FILES order;
+    `object` and `collection` features are appended the same way but never reach
+    asset_list.py. The remaining types (tool, operator) are skipped. Node group
+    assets filed under no known file are returned separately, as are assets whose
     `file:` is missing.
+
+    Returns ({file: node group names}, {file: object names},
+    {file: collection names}, unlocated, errors).
     """
     records = []
     record = None
@@ -274,22 +284,28 @@ def read_features_table():
                     record.setdefault(key, read_table_value(line, key))
 
     sources = {file_name: set() for file_name in NODE_GROUP_FILES}
+    objects = {}
+    collections = {}
     unlocated = []
     errors = []
     for record in records:
         name = record[TABLE_ID_PREFIX]
         feature_type = record.get(TABLE_TYPE_KEY)
-        if feature_type not in NODE_GROUP_TYPES:
+        if feature_type not in NODE_GROUP_TYPES + OBJECT_TYPES + COLLECTION_TYPES:
             continue
         file_name = record.get(TABLE_FILE_KEY)
         if file_name is None:
             errors.append(f'- "{name}" is a {feature_type} with no file field')
-        elif file_name not in sources:
-            unlocated.append(name)
+        elif feature_type in NODE_GROUP_TYPES:
+            if file_name not in sources:
+                unlocated.append(name)
+            else:
+                sources[file_name].add(name)
         else:
-            sources[file_name].add(name)
+            assets = objects if feature_type in OBJECT_TYPES else collections
+            assets.setdefault(file_name, set()).add(name)
 
-    return sources, unlocated, errors
+    return sources, objects, collections, unlocated, errors
 
 
 def write_asset_list(sources):
@@ -318,60 +334,6 @@ def write_asset_list(sources):
 ############################################################################################
 ############################################################################################
 
-
-################################
-#                              #
-#          TO IMPORT           #
-#                              #
-################################
-
-# PROBE
-path_probe = QUEST_ROOT / "Principal curvature.blend"
-obj_probe = {"SP - Curvatures Probe"}
-
-# CURVE
-path_curve_flat = QUEST_ROOT / "SP - Curve and FlatPatch.blend"
-obj_curve_flat = {
-    "FlatPatch",
-    "PsychoCurve",
-}
-
-# BEZIER SURF
-path_surf = QUEST_ROOT / "SP - Bezier surface.blend"
-obj_surf = {
-    "Bezier Patch",
-    "Internal Curve For Patch",
-}
-
-# NURBS
-path_nurbs = QUEST_ROOT / "SP - NURBS.blend"
-obj_nurbs = {"NURBS Patch"}
-
-# SHAPES
-path_preset = QUEST_ROOT / "SP - Shapes presets.blend"
-obj_preset = {
-    "Compound",
-    "Text Compound",
-    "Quadratic Dome",
-    "Cubic Dome",
-    "Torus",
-    "Sphere",
-    "Cone",
-    "Cube",
-    "Cylinder",
-    "Tube",
-    "Slab",
-    "Frame",
-    "Oblong Tube",
-    "Oblong Slab",
-    "Revolution",
-    "Cable",
-}
-coll_preset = {
-    "Corner",
-    "Step",
-    "Thick Arch",
-}
 
 ################################
 #                              #
@@ -413,7 +375,7 @@ if __name__ == "__main__":
             "Utility",
         ]
     )
-    sources, unlocated, errors = read_features_table()
+    sources, objects, collections, unlocated, errors = read_features_table()
     for error in errors:
         print(f"{RED}Error: {error}{RESET}")
 
@@ -424,15 +386,13 @@ if __name__ == "__main__":
 
     print(f"{RESET}\n______________________________________________________\n")
     print("Appending Objects..")
-    append_by_name(path_probe, obj_probe, "objects")
-    append_by_name(path_curve_flat, obj_curve_flat, "objects")
-    append_by_name(path_surf, obj_surf, "objects")
-    append_by_name(path_nurbs, obj_nurbs, "objects")
-    append_by_name(path_preset, obj_preset, "objects")
+    for file_name, asset_names in objects.items():
+        append_by_name(QUEST_ROOT / file_name, asset_names, "objects")
 
     print("\n______________________________________________________\n")
     print("Appending Collections..")
-    append_by_name(path_preset, coll_preset, "collections")
+    for file_name, asset_names in collections.items():
+        append_by_name(QUEST_ROOT / file_name, asset_names, "collections")
 
     if not isfast:
         print("\n______________________________________________________\n")
@@ -467,12 +427,21 @@ if __name__ == "__main__":
     for name in unlocated:
         print(f'- "{name}" is filed under no known file')
 
-    missing = []
-    present = bpy.data.node_groups.keys()
-    for names in sources.values():
-        for ng in sorted(names):
-            if ng not in present:
-                missing.append(ng)
+    missing = {}
+    for data_name, expected in (
+        ("node_groups", sources),
+        ("objects", objects),
+        ("collections", collections),
+    ):
+        present = getattr(bpy.data, data_name).keys()
+        absent = [
+            name
+            for names in expected.values()
+            for name in sorted(names)
+            if name not in present
+        ]
+        if absent:
+            missing[data_name] = absent
 
     # Blender refuses to overwrite a file that is currently loaded as a library.
     # Workaround: save to a temp path (copy=True keeps the session filepath unchanged),
@@ -484,16 +453,16 @@ if __name__ == "__main__":
     shutil.move(tmp_path, str(FILE_PATH))
 
     # Print Final status
-    if len(missing) == 0:
+    if not missing:
         # Print Success
         print("\n" + GREEN + "=" * 50)
         print("\n         Assets successfully updated !\n")
         print("=" * 50 + RESET)
     else:
         print("\n" + RED + "=" * 50)
-        print("\n         Missing node_groups\n")
-        for m in missing:
-            print(f'- "{m}"')
+        print("\n         Missing assets\n")
+        for data_name, names in missing.items():
+            print(f"  {data_name}:")
+            for name in names:
+                print(f'- "{name}"')
         print("=" * 50 + RESET)
-
-# TODO missing objects

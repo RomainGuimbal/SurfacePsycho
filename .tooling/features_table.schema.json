@@ -8,9 +8,8 @@
   },
   "$defs": {
     "id": {
-      "description": "Node group name, prefixed with 'SP - '. It doubles as the asset name in Blender.",
-      "type": "string",
-      "pattern": "^SP.+$"
+      "description": "Asset name in Blender. Node group, tool, shape and operator features are named after their node group and prefixed with 'SP - '; objects and collections carry their Blender name.",
+      "type": "string"
     },
     "catalog": {
       "description": "The single category the feature is filed under in the asset library. null means not filed yet.",
@@ -54,6 +53,7 @@
           "index",
           "meshing",
           "nurbs",
+          "preset",
           "project",
           "rebuild",
           "select",
@@ -88,7 +88,9 @@
         "tool",
         "shape",
         "nodegroup",
-        "operator"
+        "operator",
+        "object",
+        "collection"
       ]
     },
     "feature": {
@@ -129,7 +131,7 @@
           "pattern": "\\.png$"
         },
         "file": {
-          "description": "Name of the .blend file at the quest folder top level owning the node group, or null when none does. Filled by .tooling/update_features_table.py.",
+          "description": "Name of the .blend file at the quest folder top level owning the asset, or null when none does. Filled by .tooling/update_features_table.py for node group assets, and kept by hand for objects and collections.",
           "type": [
             "string",
             "null"
@@ -139,7 +141,31 @@
         "type": {
           "$ref": "#/$defs/type"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "modifier",
+                  "tool",
+                  "shape",
+                  "nodegroup",
+                  "operator"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^SP.+$"
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }
