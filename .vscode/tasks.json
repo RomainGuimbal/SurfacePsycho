@@ -55,7 +55,7 @@
                 "extension",
                 "build",
                 "--source-dir",
-                "${workspaceFolder}",
+                "${workspaceFolder}/src/surfacepsycho",
                 "--output-dir",
                 "${workspaceFolder}/..",
                 "--split-platforms",
@@ -67,10 +67,6 @@
             "label": "Start Blender",
             "type": "shell",
             "command": "${command:blender.start}",
-            // "args": [
-            //     "--blenderExecutable \"C:/Program Files/Blender Foundation/Blender 5.1/blender.exe\""
-            // FAILS : go here instead : C:\Users\romai\AppData\Roaming\Code\User\settings.json
-            // ],
             "problemMatcher": []
         },
         // {
