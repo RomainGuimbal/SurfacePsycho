@@ -15,7 +15,7 @@
     - connect
     - curve
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Connect Curve.png
   type: modifier
   Comment: null
@@ -25,7 +25,7 @@
     - utility
     - index
   testing: none
-  file: SP Assets Level 2.blend
+  file: SP NodeLib.blend
   icon filename: SP - Reorder Grid Index.png
   type: modifier
 - id: SP - Fit Curve
@@ -35,7 +35,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Fit Curve.png
   type: modifier
 - id: SP - Reorder Curve Index
@@ -46,7 +46,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Reorder Curve Index.png
   type: modifier
 - id: SP - Oblong Wire
@@ -57,7 +57,7 @@
     - flat
   testing: none
   icon filename: SP - Oblong Wire.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Split Curve
   catalog: utility
@@ -67,7 +67,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Split Curve.png
   type: modifier
 - id: SP - NURBS to Bezier Curve or FlatPatch
@@ -78,7 +78,7 @@
     - flat
   testing: none
   icon filename: SP - NURBS to Bezier Curve or FlatPatch.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Raise or Lower Curve Degree
   catalog: convert
@@ -88,7 +88,7 @@
     - flat
   testing: none
   icon filename: SP - Raise or Lower Curve Degree.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Reproject Ellipse Arcs Ends
   catalog: utility
@@ -98,7 +98,7 @@
     - flat
   testing: none
   icon filename: SP - Reproject Ellipse Arcs Ends.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Crop or Extend Curve
   catalog: trim
@@ -107,7 +107,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Crop or Extend Curve.png
   type: modifier
   Comment: null
@@ -119,7 +119,7 @@
     - flat
     - compound
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Interval Curve.png
   type: modifier
 - id: SP - Copy Internal Curve
@@ -130,7 +130,7 @@
     - flat
   testing: none
   icon filename: SP - Copy Internal Curve.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Trim Curve with Curve
   catalog: null
@@ -139,7 +139,7 @@
     - flat
   testing: none
   icon filename: SP - Trim Curve with Curve.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Continuities between Segments
   catalog: utility
@@ -148,7 +148,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Continuities between Segments.png
   type: modifier
 - id: SP - Make Parallel to Flat Patch
@@ -158,7 +158,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Make Parallel to Flat Patch.png
   type: modifier
 - id: SP - Radial Array FlatPatch
@@ -168,7 +168,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Radial Array FlatPatch.png
   type: modifier
 - id: SP - Convert Circles and Ellipses to Splines
@@ -179,7 +179,7 @@
     - flat
   testing: none
   icon filename: SP - Convert Circles and Ellipses to Splines.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Interpolate Curve or FlatPatch
   catalog: rebuild
@@ -188,7 +188,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Interpolate Curve or FlatPatch.png
   type: modifier
 - id: SP - Resample Selection
@@ -200,7 +200,7 @@
     - tool
   testing: none
   icon filename: SP - Resample Selection.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   type: tool
 - id: SP - Switch Curve Direction
   catalog: convert
@@ -210,7 +210,7 @@
     - flat
   testing: none
   icon filename: SP - Switch Curve Direction.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Fillet Polyline with Circles
   catalog: fillet
@@ -220,7 +220,7 @@
     - flat
   testing: none
   icon filename: SP - Fillet Polyline with Circles.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   Comment: To merge with fillet wires
   type: modifier
 - id: SP - Set Segment Type
@@ -230,7 +230,7 @@
     - flat
   testing: none
   icon filename: SP - Set Segment Type.png
-  file: SP Assets Level 0.blend
+  file: SP NodeLib.blend
   type: nodegroup
 - id: SP - Plot Curve Torsion
   catalog: analyse
@@ -239,7 +239,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Plot Curve Torsion.png
   type: modifier
 - id: SP - Sample Curve Per Degree
@@ -250,7 +250,7 @@
     - flat
   testing: none
   icon filename: SP - Sample Curve Per Degree.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Edge Offset of Flat Patch
   catalog: trim
@@ -259,7 +259,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Edge Offset of Flat Patch.png
   type: modifier
 - id: SP - Make SVG Ready
@@ -269,7 +269,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Make SVG Ready.png
   type: modifier
 - id: SP - Crown Curve
@@ -279,7 +279,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Crown Curve.png
   type: modifier
 - id: SP - Offset Curve
@@ -290,7 +290,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Offset Curve.png
   type: modifier
 - id: SP - Curve Meshing
@@ -301,7 +301,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Curve Meshing.png
   type: modifier
 - id: SP - Multi Split Curve
@@ -312,7 +312,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Multi Split Curve.png
   type: modifier
 - id: SP - Fillet Curve or FlatPatch
@@ -322,7 +322,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Fillet Curve or FlatPatch.png
   Comment: Rename Fillet Wires
   type: modifier
@@ -333,7 +333,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Plot Distance Between Curves.png
   type: modifier
 - id: SP - Set Edge Length
@@ -344,7 +344,7 @@
     - flat
   testing: none
   icon filename: SP - Set Edge Length.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   type: tool
 - id: SP - Raise or Lower Degree of Selected Segment
   catalog: convert
@@ -354,7 +354,7 @@
     - flat
   testing: none
   icon filename: SP - Raise or Lower Degree of Selected Segment.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Blend Curve
   catalog: blend & fill
@@ -363,7 +363,7 @@
     - flat
   testing: light
   icon filename: SP - Blend Curve.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Copy Mesh Face
   catalog: copy
@@ -373,7 +373,7 @@
     - flat
   testing: none
   icon filename: SP - Copy Mesh Face.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - FlatPatch Meshing
   catalog: shape
@@ -383,7 +383,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - FlatPatch Meshing.png
   type: modifier
 - id: SP - Reorder Curve Selection
@@ -395,7 +395,7 @@
     - flat
   testing: none
   icon filename: SP - Reorder Curve Selection.png
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   type: tool
 - id: SP - Maths Function Segment
   catalog: shape
@@ -404,7 +404,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Maths Function Segment.png
   type: modifier
 - id: SP - Inset FlatPatch
@@ -414,7 +414,7 @@
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   icon filename: SP - Inset FlatPatch.png
   type: modifier
 - id: SP - Loft
@@ -424,7 +424,7 @@
     - surface
   testing: none
   icon filename: SP - Loft.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Project Curve on Surface
   catalog: project
@@ -433,7 +433,7 @@
     - bezier
     - surface
   testing: none
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   icon filename: SP - Project Curve on Surface.png
   type: modifier
 - id: SP - Gradient Map
@@ -444,7 +444,7 @@
     - bezier
     - surface
   testing: none
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   icon filename: SP - Gradient Map.png
   type: modifier
 - id: SP - Select Patch Range
@@ -456,7 +456,7 @@
     - surface
   testing: none
   icon filename: SP - Select Patch Range.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Bezier Patch Meshing
   catalog: shape
@@ -467,7 +467,7 @@
     - surface
   testing: none
   icon filename: SP - Bezier Patch Meshing.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Crown Surface
   catalog: null
@@ -476,7 +476,7 @@
     - surface
   testing: none
   icon filename: SP - Crown Surface.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Fillet Trim Contour
   catalog: fillet
@@ -486,7 +486,7 @@
     - surface
   testing: none
   icon filename: SP - Fillet Trim Contour.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   Comment: To merge with fillet Wires
   type: modifier
 - id: SP - Coon Patch
@@ -496,7 +496,7 @@
     - surface
   testing: none
   icon filename: SP - Coon Patch.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Ruled Surface from Mesh Loop
   catalog: shape
@@ -505,7 +505,7 @@
     - bezier
     - surface
   testing: none
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   icon filename: SP - Ruled Surface from Mesh Loop.png
   type: modifier
 - id: SP - Loft from Internal Curves
@@ -514,7 +514,7 @@
     - bezier
     - surface
   testing: none
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   icon filename: SP - Loft from Internal Curves.png
   type: modifier
 - id: SP - Bezier Segment Through Segment
@@ -525,7 +525,7 @@
     - surface
   testing: none
   icon filename: SP - Bezier Segment Through Segment.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Offset Precisely
   catalog: utility
@@ -535,7 +535,7 @@
     - bezier
     - surface
   testing: none
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   icon filename: SP - Offset Precisely.png
   type: modifier
 - id: SP - Side Aligned Reparametrize
@@ -545,7 +545,7 @@
     - surface
   testing: none
   icon filename: SP - Side Aligned Reparametrize.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Trim Bezier Surface from Projected Wires
   catalog: trim
@@ -554,7 +554,7 @@
     - bezier
     - surface
   testing: none
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   icon filename: SP - Trim Bezier Surface from Projected Wires.png
   type: modifier
 - id: SP - Connect Bezier Patch
@@ -565,7 +565,7 @@
     - surface
   testing: none
   icon filename: SP - Connect Bezier Patch.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - UV Curve on Surface
   catalog: project
@@ -575,7 +575,7 @@
     - surface
   testing: none
   icon filename: SP - UV Curve on Surface.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Blend Surfaces
   catalog: blend & fill
@@ -584,7 +584,7 @@
     - surface
   testing: none
   icon filename: SP - Blend Surfaces.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Shrinkwrap Bezier Patch
   catalog: null
@@ -593,7 +593,7 @@
     - surface
   testing: none
   icon filename: SP - Shrinkwrap Bezier Patch.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Crop Patch to Point
   catalog: trim
@@ -602,7 +602,7 @@
     - bezier
     - surface
   testing: none
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   icon filename: SP - Crop Patch to Point.png
   type: modifier
 - id: SP - Raise or Lower Degree Bezier Patch
@@ -613,7 +613,7 @@
     - surface
   testing: none
   icon filename: SP - Raise or Lower Degree Bezier Patch.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Displace Bezier Patch Control Grid
   catalog: utility
@@ -624,7 +624,7 @@
     - surface
   testing: none
   icon filename: SP - Displace Bezier Patch Control Grid.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Railed Bezier Surface
   catalog: shape
@@ -634,7 +634,7 @@
     - bezier
   testing: none
   icon filename: SP - Railed Bezier Surface.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Convert Flat Patch to Bezier Patch
   catalog: convert
@@ -644,7 +644,7 @@
     - surface
   testing: none
   icon filename: SP - Convert Flat Patch to Bezier Patch.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Trim Patch with Segment
   catalog: null
@@ -653,7 +653,7 @@
     - surface
   testing: none
   icon filename: SP - Trim Patch with Segment.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Flatten Patch Side
   catalog: utility
@@ -663,7 +663,7 @@
     - surface
   testing: none
   icon filename: SP - Flatten Patch Side.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Flatten Patch
   catalog: utility
@@ -674,7 +674,7 @@
     - surface
   testing: none
   icon filename: SP - Flatten Patch.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Reparametrize Bezier Patch
   catalog: rebuild
@@ -684,7 +684,7 @@
     - surface
   testing: none
   icon filename: SP - Reparametrize Bezier Patch.png
-  file: SP - Bezier surface.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Set Knot NURBS Patch
   catalog: utility
@@ -695,7 +695,7 @@
     - surface
   testing: none
   icon filename: SP - Set Knot NURBS Patch.png
-  file: SP - NURBS.blend
+  file: SP NodeLib.blend
   type: nodegroup
 - id: SP - Continuity Analysis
   catalog: analyse
@@ -704,7 +704,7 @@
     - nurbs
     - surface
   testing: none
-  file: SP - NURBS.blend
+  file: SP NodeLib.blend
   icon filename: SP - Continuity Analysis.png
   type: modifier
 - id: SP - Curvature Analysis
@@ -715,7 +715,7 @@
     - surface
   testing: none
   icon filename: SP - Curvature Analysis.png
-  file: SP - NURBS.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Convert Contour
   catalog: convert
@@ -725,7 +725,7 @@
     - surface
   testing: none
   icon filename: SP - Convert Contour.png
-  file: SP - NURBS.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Interpolate Patch
   catalog: rebuild
@@ -733,7 +733,7 @@
     - rebuild
     - nurbs
   testing: none
-  file: SP - NURBS.blend
+  file: SP NodeLib.blend
   icon filename: SP - Interpolate Patch.png
   type: modifier
 - id: SP - NURBS Weighting
@@ -744,7 +744,7 @@
     - nurbs
     - surface
   testing: none
-  file: SP - NURBS.blend
+  file: SP NodeLib.blend
   icon filename: SP - NURBS Weighting.png
   type: modifier
 - id: SP - Fit Patch
@@ -754,7 +754,7 @@
     - nurbs
     - surface
   testing: none
-  file: SP - NURBS.blend
+  file: SP NodeLib.blend
   icon filename: SP - Fit Patch.png
   type: modifier
 - id: SP - Sweep
@@ -764,7 +764,7 @@
     - surface
   testing: none
   icon filename: SP - Sweep.png
-  file: SP - NURBS.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Insert Knot NURBS Patch
   catalog: utility
@@ -774,7 +774,7 @@
     - surface
   testing: none
   icon filename: SP - Insert Knot NURBS Patch.png
-  file: SP - NURBS.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Crop or Extend Patch
   catalog: trim
@@ -783,7 +783,7 @@
     - nurbs
     - surface
   testing: none
-  file: SP - NURBS.blend
+  file: SP NodeLib.blend
   icon filename: SP - Crop or Extend Patch.png
   type: modifier
 - id: SP - NURBS Patch Meshing
@@ -794,7 +794,7 @@
     - nurbs
     - surface
   testing: none
-  file: SP - NURBS.blend
+  file: SP NodeLib.blend
   icon filename: SP - NURBS Patch Meshing.png
   type: modifier
 - id: SP - Plot Distance from Mesh
@@ -804,7 +804,7 @@
     - surface
   testing: none
   icon filename: SP - Plot Distance from Mesh.png
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Copy Geometry
   catalog: copy
@@ -812,7 +812,7 @@
     - copy
     - surface
   testing: none
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   icon filename: SP - Copy Geometry.png
   type: modifier
 - id: SP - Compare Mesh
@@ -821,7 +821,7 @@
     - analyse
     - surface
   testing: none
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   icon filename: SP - Compare Mesh.png
   type: modifier
 - id: SP - Surface of Revolution Meshing
@@ -832,7 +832,7 @@
     - surface
   testing: none
   icon filename: SP - Surface of Revolution Meshing.png
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Symmetrize
   catalog: symmetry
@@ -840,7 +840,7 @@
     - symmetry
     - surface
   testing: none
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   icon filename: SP - Symmetrize.png
   type: modifier
 - id: SP_OT_explode_compound
@@ -856,7 +856,7 @@
     - surface
   testing: none
   icon filename: SP - Isoparametric Curve.png
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Surface of Extrusion Meshing
   catalog: shape
@@ -866,7 +866,7 @@
     - surface
   testing: none
   icon filename: SP - Surface of Extrusion Meshing.png
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Spherical Meshing
   catalog: shape
@@ -876,7 +876,7 @@
     - surface
   testing: none
   icon filename: SP - Spherical Meshing.png
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Adjust Revolution Sweep Angle
   catalog: trim
@@ -886,7 +886,7 @@
     - revolution
   testing: none
   icon filename: SP - Adjust Revolution Sweep Angle.png
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Connect Flat Patch
   catalog: connect
@@ -894,7 +894,7 @@
     - connect
     - surface
   testing: none
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   icon filename: SP - Connect Flat Patch.png
   type: modifier
 - id: SP - Conical Meshing
@@ -905,7 +905,7 @@
     - surface
   testing: none
   icon filename: SP - Conical Meshing.png
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Toroidal Meshing
   catalog: shape
@@ -915,7 +915,7 @@
     - surface
   testing: none
   icon filename: SP - Toroidal Meshing.png
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Patch Normal to Side
   catalog: shape
@@ -924,7 +924,7 @@
     - surface
   testing: none
   icon filename: SP - Patch Normal to Side.png
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Cylindrical Meshing
   catalog: shape
@@ -934,14 +934,14 @@
     - surface
   testing: none
   icon filename: SP - Cylindrical Meshing.png
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Fill Patch
   catalog: blend & fill
   tags:
     - surface
   testing: none
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   icon filename: SP - Fill Patch.png
   type: modifier
 - id: SP - Square Fill
@@ -949,7 +949,7 @@
   tags:
     - surface
   testing: light
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   icon filename: SP - Square Fill.png
   type: modifier
 - id: SP - Transform UVMap
@@ -960,7 +960,7 @@
     - surface
   testing: none
   icon filename: SP - Transform UVMap.png
-  file: SP - Other Primitives.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Cylinder Compound
   catalog: shape
@@ -970,7 +970,7 @@
     - compound
   testing: none
   icon filename: SP - Cylinder Compound.png
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Tubes Compound
   catalog: shape
@@ -980,7 +980,7 @@
     - compound
   testing: none
   icon filename: SP - Tubes Compound.png
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Pipe Compound
   catalog: shape
@@ -990,7 +990,7 @@
     - compound
   testing: none
   icon filename: SP - Pipe Compound.png
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Slab Compound
   catalog: shape
@@ -1000,7 +1000,7 @@
     - compound
   testing: none
   icon filename: SP - Slab Compound.png
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Trim Bezier Patch
   catalog: trim
@@ -1008,7 +1008,7 @@
     - trim
     - compound
   testing: none
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   icon filename: SP - Trim Bezier Patch.png
   type: modifier
 - id: SP - Set Patch Instance Type
@@ -1017,7 +1017,7 @@
     - compound
   testing: none
   icon filename: SP - Set Patch Instance Type.png
-  file: SP Assets Level 1.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Extrude Compound
   catalog: shape
@@ -1025,7 +1025,7 @@
     - shape
     - compound
   testing: none
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   icon filename: SP - Extrude Compound.png
   type: modifier
 - id: SP - Copy Compound Nearest Edges
@@ -1035,7 +1035,7 @@
     - compound
   testing: none
   icon filename: SP - Copy Compound Nearest Edges.png
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - SubD to Compound
   catalog: convert
@@ -1043,7 +1043,7 @@
     - convert
     - compound
   testing: none
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   icon filename: SP - SubD to Compound.png
   type: modifier
 - id: SP - Patch-Patch Intersection Curves
@@ -1051,7 +1051,7 @@
   tags:
     - compound
   testing: none
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   icon filename: SP - Patch-Patch Intersection Curves.png
   type: modifier
 - id: SP - Trim Bezier Patch as Compound
@@ -1069,7 +1069,7 @@
     - convert
     - compound
   testing: none
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   icon filename: SP - Poly to Compound.png
   type: modifier
 - id: SP - Flip Compound Face
@@ -1079,7 +1079,7 @@
     - compound
   testing: none
   icon filename: SP - Flip Compound Face.png
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - NURBS to Bezier Patch
   catalog: convert
@@ -1096,7 +1096,7 @@
     - compound
   testing: none
   icon filename: SP - Cable Compound.png
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Compound Meshing
   catalog: shape
@@ -1105,7 +1105,7 @@
     - meshing
     - compound
   testing: none
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   icon filename: SP - Compound Meshing.png
   type: modifier
 - id: SP - Copy Compound Nearest Shapes
@@ -1115,7 +1115,7 @@
     - compound
   testing: none
   icon filename: SP - Copy Compound Nearest Shapes.png
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Text to Compound
   catalog: shape
@@ -1123,7 +1123,7 @@
     - shape
     - compound
   testing: none
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   icon filename: SP - Text to Compound.png
   type: modifier
 - id: SP - Oblong Extrusion Compound
@@ -1134,7 +1134,7 @@
     - compound
   testing: none
   icon filename: SP - Oblong Extrusion Compound.png
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Split to Patches
   catalog: convert
@@ -1143,7 +1143,7 @@
     - compound
   testing: none
   icon filename: SP - Split to Patches.png
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Disc CP
   catalog: shape
@@ -1152,7 +1152,7 @@
     - compound
   testing: none
   icon filename: SP - Disc CP.png
-  file: SP Assets Level 0.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Interval Curves
   catalog: shape
@@ -1160,7 +1160,7 @@
     - shape
     - compound
   testing: none
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   icon filename: SP - Interval Curves.png
   type: modifier
 - id: SP - Add Shape to Compound
@@ -1170,7 +1170,7 @@
     - compound
   testing: none
   icon filename: SP - Add Shape to Compound.png
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Profile Revolution Compound
   catalog: shape
@@ -1180,7 +1180,7 @@
     - compound
   testing: none
   icon filename: SP - Profile Revolution Compound.png
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Frame Compound
   catalog: shape
@@ -1190,7 +1190,7 @@
     - compound
   testing: none
   icon filename: SP - Frame Compound.png
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   type: modifier
 - id: SP - Reorder Grid Index [Tool]
   catalog: utility
@@ -1200,11 +1200,11 @@
     - tool
   testing: none
   icon filename: SP - Reorder Grid Index [Tool].png
-  file: SP Assets Level 2.blend
+  file: SP NodeLib.blend
   type: tool
 - id: SP - Trim Bezier Patches as Compound
   catalog: trim
-  file: SP - Compound.blend
+  file: SP NodeLib.blend
   type: modifier
   tags:
     - compound
@@ -1413,7 +1413,7 @@
   type: collection
 - id: SP - Flat Noodle
   type: modifier
-  file: SP - Curve and FlatPatch.blend
+  file: SP NodeLib.blend
   catalog: shape
   testing: none
   tags:
