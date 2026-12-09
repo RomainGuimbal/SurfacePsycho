@@ -111,6 +111,11 @@ class SP_PT_EditPanel(bpy.types.Panel):
             # Blend surfaces
             col = self.layout.column()
             col.operator(
+                "object.sp_connect",
+                text="Connect",
+                icon="TRACKING_FORWARDS_SINGLE",
+            )
+            col.operator(
                 "object.sp_blend_surfaces",
                 text="Blend Surfaces",
                 icon="IPO_EASE_IN_OUT",

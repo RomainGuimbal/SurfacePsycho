@@ -729,9 +729,10 @@ def scale_analysis(self, context):
 
 class SP_Selected_Segment(bpy.types.PropertyGroup):
 
-    obj_name: bpy.props.StringProperty(
+    obj: bpy.props.PointerProperty(
         name="Object",
-        description="Name of the object owning the selected segment",
+        type=bpy.types.Object,
+        description="Object owning the selected segment",
     )
 
     segment_id: bpy.props.IntProperty(
@@ -1033,8 +1034,8 @@ class SP_OT_blend_surfaces(Operator):
         selection = get_selected_segments(context)
         if len(selection) >= 2:
             auto = False
-            surf1 = context.scene.objects[selection[0][0]]
-            surf2 = context.scene.objects[selection[1][0]]
+            surf1 = selection[0][0]
+            surf2 = selection[1][0]
             segment_1 = selection[0][1]
             segment_2 = selection[1][1]
         elif len(context.selected_objects) >= 2:
@@ -1134,8 +1135,8 @@ class SP_OT_Connect(Operator):
 
         if len(selection) >= 2:
             auto = False
-            self_obj = context.scene.objects[selection[0][0]]
-            target_obj = context.scene.objects[selection[1][0]]
+            self_obj = selection[0][0]
+            target_obj = selection[1][0]
 
             self_side = selection[0][1]
             target_segment = selection[1][1]
@@ -1488,7 +1489,7 @@ class SP_OT_extract_segment(Operator):
 
         for segment in selection:
             # Get target info
-            target_obj = context.scene.objects[segment[0]]
+            target_obj = segment[0]
             seg_id = segment[1]
 
             # Create the object
@@ -1662,13 +1663,13 @@ class SP_OT_fill(Operator):
                 fill_object,
                 fill_ng,
                 {
-                    "Target 1": context.scene.objects[selection[0][0]],
+                    "Target 1": selection[0][0],
                     "Target Segment 1": selection[0][1],
-                    "Target 2": context.scene.objects[selection[1][0]],
+                    "Target 2": selection[1][0],
                     "Target Segment 2": selection[1][1],
-                    "Target 3": context.scene.objects[selection[2][0]],
+                    "Target 3": selection[2][0],
                     "Target Segment 3": selection[2][1],
-                    "Target 4": context.scene.objects[selection[3][0]],
+                    "Target 4": selection[3][0],
                     "Target Segment 4": selection[3][1],
                 },
             )
@@ -1739,10 +1740,7 @@ class SP_OT_loft(Operator):
             loft_object,
             loft_ng,
             {"Method": self.method}
-            | {
-                "Target " + str(i + 1): context.scene.objects[s[0]]
-                for i, s in enumerate(self.s_list)
-            }
+            | {"Target " + str(i + 1): s[0] for i, s in enumerate(self.s_list)}
             | {"Segment " + str(i + 1): s[1] for i, s in enumerate(self.s_list)},
         )
         add_modifier_asset_from_node_group(
@@ -1765,7 +1763,7 @@ class SP_OT_SegmentsToWire(Operator):
         selection = get_selected_segments(context)
         if len(selection) == 0:
             return {"CANCELLED"}
-        target_objects = [context.scene.objects[seg[0]] for seg in selection]
+        target_objects = [seg[0] for seg in selection]
         target_segments = [seg[1] for seg in selection]
         target_positions = [Vector(seg[2]) for seg in selection]
 
