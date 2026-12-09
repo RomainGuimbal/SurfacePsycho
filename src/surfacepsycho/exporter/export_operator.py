@@ -33,7 +33,7 @@ class SP_OT_ExportStep(Operator, ExportHelper):
 
     sew_tolerance_exponent: IntProperty(
         name="Sewing Tolerance Exponent",
-        description="In millimeter, after scale have been applied (-1 = 0.1mm)",
+        description="In millimeter, after scale have been applied (-1 = 0.1mm, -2 = 0.01mm)",
         default=-1,
         soft_min=-10,
         soft_max=0,
