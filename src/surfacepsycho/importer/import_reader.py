@@ -1,31 +1,31 @@
 import unicodedata
-from pathlib import Path
-import OCP.TopAbs as TopAbs
-import OCP.TopAbs as TopAbs
-import OCP.TDF as TDF
-import OCP.Quantity as Quantity
 import warnings
+from pathlib import Path
 
-from OCP.TDataStd import TDataStd_Name
+import OCP.Quantity as Quantity
+import OCP.TDF as TDF
+import OCP.TopAbs as TopAbs
 from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
-from OCP.IFSelect import IFSelect_RetDone, IFSelect_ItemsByEntity
+from OCP.IFSelect import IFSelect_ItemsByEntity, IFSelect_RetDone
 from OCP.IGESControl import IGESControl_Reader
 from OCP.Quantity import Quantity_Color, Quantity_TOC_RGB
 from OCP.STEPCAFControl import STEPCAFControl_Reader
 from OCP.STEPControl import STEPControl_Reader
-from OCP.TCollection import TCollection_ExtendedString, TCollection_AsciiString
-from OCP.TDF import TDF_LabelSequence, TDF_Label
+from OCP.TCollection import TCollection_AsciiString, TCollection_ExtendedString
+from OCP.TDataStd import TDataStd_Name
+from OCP.TDF import TDF_Label, TDF_LabelSequence
 from OCP.TDocStd import TDocStd_Document
 from OCP.TopLoc import TopLoc_Location
 from OCP.XCAFDoc import (
-    XCAFDoc_DocumentTool,
-    XCAFDoc_ColorTool,
     XCAFDoc_ColorCurv,
-    XCAFDoc_ColorSurf,
     XCAFDoc_ColorGen,
+    XCAFDoc_ColorSurf,
+    XCAFDoc_ColorTool,
+    XCAFDoc_DocumentTool,
 )
 
 from ..common.utils import create_collection
+
 
 def read_cad(filepath, import_colors=True):
     # STEP

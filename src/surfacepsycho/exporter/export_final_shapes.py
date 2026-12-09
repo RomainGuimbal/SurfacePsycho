@@ -1,24 +1,9 @@
-import bpy
-import numpy as np
 import math
 import warnings
+
+import bpy
+import numpy as np
 from mathutils import Vector
-from ..common.enums import SP_obj_type
-from ..common.utils import (
-    read_attribute_by_name,
-    vec_grid_to_step_cartesian,
-    float_list_to_tcolstd_H_2d,
-    sp_type_of_object,
-    split_by_index,
-    blender_matrix_to_gp_trsf,
-    shape_list_to_compound,
-    shells_to_solids,
-    get_patch_knot_and_mult,
-)
-from ..common.compound_utils import (
-    convert_compound_to_patches,
-)
-from OCP.TColgp import TColgp_Array2OfPnt
 from OCP.BRepBuilderAPI import (
     BRepBuilderAPI_GTransform,
     BRepBuilderAPI_MakeFace,
@@ -27,42 +12,57 @@ from OCP.BRepBuilderAPI import (
 )
 from OCP.Geom import (
     Geom_BezierSurface,
-    Geom_Plane,
-    Geom_ToroidalSurface,
     Geom_ConicalSurface,
     Geom_CylindricalSurface,
+    Geom_Plane,
     Geom_SphericalSurface,
     Geom_SurfaceOfLinearExtrusion,
     Geom_SurfaceOfRevolution,
+    Geom_ToroidalSurface,
     Geom_TrimmedCurve,
 )
 from OCP.gp import (
-    gp_Pnt,
-    gp_Dir,
-    gp_Pln,
-    gp_Trsf,
     gp_Ax1,
     gp_Ax2,
     gp_Ax3,
+    gp_Dir,
     gp_GTrsf,
     gp_Mat,
+    gp_Pln,
+    gp_Pnt,
+    gp_Trsf,
 )
 from OCP.ShapeFix import ShapeFix_Face
-from OCP.TColgp import TColgp_Array2OfPnt
-from OCP.TopLoc import TopLoc_Location
-from OCP.TopoDS import TopoDS_Compound
+from OCP.StepData import StepData_Factors, StepData_Logical
 from OCP.StepGeom import (
-    StepGeom_KnotType,
     StepGeom_BSplineSurfaceForm,
     StepGeom_BSplineSurfaceWithKnotsAndRationalBSplineSurface,
+    StepGeom_KnotType,
 )
-from OCP.StepData import StepData_Logical, StepData_Factors
 from OCP.StepToGeom import StepToGeom
+from OCP.TColgp import TColgp_Array2OfPnt
 from OCP.TCollection import TCollection_HAsciiString
+from OCP.TopLoc import TopLoc_Location
+from OCP.TopoDS import TopoDS_Compound
 
+from ..common.compound_utils import (
+    convert_compound_to_patches,
+)
+from ..common.enums import SP_obj_type
+from ..common.utils import (
+    blender_matrix_to_gp_trsf,
+    float_list_to_tcolstd_H_2d,
+    get_patch_knot_and_mult,
+    read_attribute_by_name,
+    shape_list_to_compound,
+    shells_to_solids,
+    sp_type_of_object,
+    split_by_index,
+    vec_grid_to_step_cartesian,
+)
+from .export_contour import SP_Contour_export
 from .export_edge import SP_Edge_export
 from .export_wire import SP_Wire_export
-from .export_contour import SP_Contour_export
 
 ##############################
 ##  Brep from SP entities   ##

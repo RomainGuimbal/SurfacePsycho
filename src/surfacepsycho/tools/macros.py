@@ -1127,7 +1127,7 @@ class SP_OT_Connect(Operator):
         # Common
         selection = get_selected_segments(context)
         if len(selection) < 2:
-            return {"CANCELED"}
+            return {"CANCELLED"}
 
         self_side = 0
         target_segment = 0

@@ -28,7 +28,6 @@ from OCP.gp import (
     gp_Quaternion,
     gp_Trsf,
     gp_Pnt2d,
-    gp_Trsf,
     gp_Vec,
 )
 from OCP.TColgp import TColgp_Array1OfPnt, TColgp_Array1OfPnt2d, TColgp_Array2OfPnt
