@@ -12,7 +12,9 @@
 #      and does the surface follow.
 # - 5. Check the result: one single Blend Patch, its modifier holding G0, G3 untouched,
 #      and a non empty mesh in the viewport.
-# - 6. Save .testing/blend_operator_test.blend so the result can be inspected by hand.
+# - 6. Run it once with continuity1="G2" and tension1=2.5, then once more without any
+#      argument, which is what a shortcut does: the last options must be reused.
+# - 7. Save .testing/blend_operator_test.blend so the result can be inspected by hand.
 #
 # Run with : blender --background --python-exit-code 1 --python .testing/blend_operator_test.py
 
@@ -101,7 +103,7 @@ def blend_objects():
     return [o for o in bpy.data.objects if o.name.startswith("Blend Patch")]
 
 
-def continuity_of(blend, socket_name):
+def socket_value(blend, socket_name):
     for m in blend.modifiers:
         if (
             m.type == "NODES"
@@ -169,7 +171,7 @@ try:
         raise RuntimeError("no Blend Patch, the rest of the test cannot run")
     blend = blends[0]
 
-    check(continuity_of(blend, "Continuity 1") == "G3", "first run used G3")
+    check(socket_value(blend, "Continuity 1") == "G3", "first run used G3")
     polygons_before = meshed_polygon_count(blend)
     check(polygons_before > 0, f"first run meshed ({polygons_before} polygons)")
     vertices_before = meshed_vertices(blend)
@@ -185,9 +187,9 @@ try:
         raise RuntimeError("no Blend Patch after the continuity change")
     blend = blends[0]
 
-    check(continuity_of(blend, "Continuity 1") == "G0", "continuity 1 is now G0")
+    check(socket_value(blend, "Continuity 1") == "G0", "continuity 1 is now G0")
     check(
-        continuity_of(blend, "Continuity 2") == "G3",
+        socket_value(blend, "Continuity 2") == "G3",
         "continuity 2 was left untouched",
     )
     polygons_after = meshed_polygon_count(blend)
@@ -203,6 +205,34 @@ try:
     check(
         sorted(vertices_after) != sorted(vertices_before),
         "G0 gives a different surface shape than G3",
+    )
+
+    # 3. Distinctive options, then a shortcut-like run without any argument
+    bpy.data.objects.remove(blend, do_unlink=True)
+    bpy.ops.object.sp_blend_surfaces(continuity1="G2", tension1=2.5)
+    blends = blend_objects()
+    check(len(blends) == 1, f"third run created a single Blend Patch ({len(blends)})")
+    if blends:
+        bpy.data.objects.remove(blends[0], do_unlink=True)
+
+    bpy.ops.object.sp_blend_surfaces()
+    blends = blend_objects()
+    check(len(blends) == 1, f"shortcut run created a single Blend Patch ({len(blends)})")
+    if not blends:
+        raise RuntimeError("no Blend Patch after the shortcut run")
+    blend = blends[0]
+
+    check(
+        socket_value(blend, "Continuity 1") == "G2",
+        "shortcut run reused the last continuity 1",
+    )
+    check(
+        socket_value(blend, "Tension 1") == 2.5,
+        f"shortcut run reused the last tension 1 ({socket_value(blend, 'Tension 1')})",
+    )
+    check(
+        socket_value(blend, "Continuity 2") == "G3",
+        "shortcut run left continuity 2 at its default",
     )
 
     names = sorted(o.name for o in bpy.data.objects)

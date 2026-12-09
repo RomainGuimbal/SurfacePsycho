@@ -20,7 +20,7 @@ Run `blender`, not a hardcoded install path such as
 `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`. The `blender` on
 PATH is the version the project uses; Repport if no such path exists.
 
-Every invocation: `bpy.context.preferences.use_preferences_save = False`. Never no flags, never `--background` alone.
+Every invocation: `bpy.context.preferences.use_preferences_save = False`
 
 ## Never touch the user's Blender config
 Preferences, startup file, addons, keymaps and themes are personal data.

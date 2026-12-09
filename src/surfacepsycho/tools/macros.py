@@ -35,6 +35,37 @@ from .overlay_segment_selection import (
     get_selected_segments,
 )
 
+CONTINUITY_ITEMS = (
+    ("G0", "G0", "Positional Continuity"),
+    ("G1", "G1", "Tangential Continuity"),
+    ("G2", "G2", "Curvature Continuity"),
+    ("G3", "G3", "Higher Order Continuity"),
+    ("G4", "G4", "Maximum Continuity"),
+)
+
+CONNECT_OPTIONS = ("invert", "continuity", "tension")
+BLEND_OPTIONS = ("invert", "continuity1", "continuity2", "tension1", "tension2")
+
+
+def restore_last_options(operator: Operator, context, prefix: str, names) -> None:
+    """Reuse the options of the previous run, unless they were explicitly passed.
+
+    A shortcut calls the operator without arguments, which would reset every option
+    to its default. Called first thing in execute so it also covers the last operator
+    panel: there the properties are already set back, so they are left untouched.
+    """
+    last = context.scene.sp_properties
+    for name in names:
+        if not operator.properties.is_property_set(name):
+            setattr(operator, name, getattr(last, prefix + name))
+
+
+def save_last_options(operator: Operator, context, prefix: str, names) -> None:
+    """Store the options of this run so the next trigger reuses them."""
+    last = context.scene.sp_properties
+    for name in names:
+        setattr(last, prefix + name, getattr(operator, name))
+
 
 class SP_OT_add_library(Operator):
     bl_idname = "wm.sp_add_library"
@@ -813,6 +844,58 @@ class SP_Props_Group(bpy.types.PropertyGroup):
         update=scale_analysis,
     )
 
+    # Options of the last run, restored when the operator is triggered again
+    last_connect_invert: bpy.props.BoolProperty(
+        name="Connect Invert",
+        description="Invert option of the last Connect",
+        default=False,
+    )
+
+    last_connect_continuity: bpy.props.EnumProperty(
+        name="Connect Continuity",
+        description="Continuity option of the last Connect",
+        items=CONTINUITY_ITEMS,
+        default="G3",
+    )
+
+    last_connect_tension: bpy.props.FloatProperty(
+        name="Connect Tension",
+        description="Tension option of the last Connect",
+        default=1.0,
+    )
+
+    last_blend_invert: bpy.props.BoolProperty(
+        name="Blend Invert",
+        description="Invert option of the last Blend Surfaces",
+        default=False,
+    )
+
+    last_blend_continuity1: bpy.props.EnumProperty(
+        name="Blend Continuity 1",
+        description="First continuity option of the last Blend Surfaces",
+        items=CONTINUITY_ITEMS,
+        default="G3",
+    )
+
+    last_blend_continuity2: bpy.props.EnumProperty(
+        name="Blend Continuity 2",
+        description="Second continuity option of the last Blend Surfaces",
+        items=CONTINUITY_ITEMS,
+        default="G3",
+    )
+
+    last_blend_tension1: bpy.props.FloatProperty(
+        name="Blend Tension 1",
+        description="First tension option of the last Blend Surfaces",
+        default=1.0,
+    )
+
+    last_blend_tension2: bpy.props.FloatProperty(
+        name="Blend Tension 2",
+        description="Second tension option of the last Blend Surfaces",
+        default=1.0,
+    )
+
 
 class SP_OT_set_segment_degree(Operator):
     bl_idname = "object.sp_set_segment_degree"
@@ -999,26 +1082,14 @@ class SP_OT_blend_surfaces(Operator):
 
     continuity1: bpy.props.EnumProperty(
         name="Continuity 1",
-        default=3,
-        items=[
-            ("G0", "G0", "Positional Continuity", 0),
-            ("G1", "G1", "Tangential Continuity", 1),
-            ("G2", "G2", "Curvature Continuity", 2),
-            ("G3", "G3", "Higher Order Continuity", 3),
-            ("G4", "G4", "Maximum Continuity", 4),
-        ],
+        default="G3",
+        items=CONTINUITY_ITEMS,
     )
 
     continuity2: bpy.props.EnumProperty(
         name="Continuity 2",
-        default=3,
-        items=[
-            ("G0", "G0", "Positional Continuity", 0),
-            ("G1", "G1", "Tangential Continuity", 1),
-            ("G2", "G2", "Curvature Continuity", 2),
-            ("G3", "G3", "Higher Order Continuity", 3),
-            ("G4", "G4", "Maximum Continuity", 4),
-        ],
+        default="G3",
+        items=CONTINUITY_ITEMS,
     )
 
     tension1: bpy.props.FloatProperty(
@@ -1035,6 +1106,8 @@ class SP_OT_blend_surfaces(Operator):
     )
 
     def execute(self, context):
+        restore_last_options(self, context, "last_blend_", BLEND_OPTIONS)
+
         auto = True
         segment_1 = 0
         segment_2 = 0
@@ -1084,6 +1157,9 @@ class SP_OT_blend_surfaces(Operator):
         # Add meshing modifier
         add_modifier_asset_from_node_group(blend_surf, meshing_ng)
 
+        # Save the options for the next shortcut trigger
+        save_last_options(self, context, "last_blend_", BLEND_OPTIONS)
+
         # Clearing the selection here would break the last operator panel
         return {"FINISHED"}
 
@@ -1115,14 +1191,8 @@ class SP_OT_Connect(Operator):
 
     continuity: bpy.props.EnumProperty(
         name="Continuity 1",
-        default=3,
-        items=[
-            ("G0", "G0", "Positional Continuity", 0),
-            ("G1", "G1", "Tangential Continuity", 1),
-            ("G2", "G2", "Curvature Continuity", 2),
-            ("G3", "G3", "Higher Order Continuity", 3),
-            ("G4", "G4", "Maximum Continuity", 4),
-        ],
+        default="G3",
+        items=CONTINUITY_ITEMS,
     )
 
     tension: bpy.props.FloatProperty(
@@ -1133,6 +1203,8 @@ class SP_OT_Connect(Operator):
     )
 
     def execute(self, context):
+        restore_last_options(self, context, "last_connect_", CONNECT_OPTIONS)
+
         # Common
         selection = get_selected_segments(context)
         if len(selection) < 2:
@@ -1218,6 +1290,9 @@ class SP_OT_Connect(Operator):
                     )
 
             ## TODO add all cases
+
+        # Save the options for the next shortcut trigger
+        save_last_options(self, context, "last_connect_", CONNECT_OPTIONS)
 
         return {"FINISHED"}
 
