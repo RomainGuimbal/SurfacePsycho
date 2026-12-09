@@ -31,7 +31,10 @@ from ..common.utils import (
     sp_type_of_object,
     toggle_bool_attribute,
 )
-from .overlay_segment_selection import SELECTED_SEGMENTS
+from .overlay_segment_selection import (
+    clear_selected_segments,
+    get_selected_segments,
+)
 
 
 class SP_OT_add_library(Operator):
@@ -724,7 +727,32 @@ def scale_analysis(self, context):
             o.update_tag()
 
 
+class SP_Selected_Segment(bpy.types.PropertyGroup):
+
+    obj_name: bpy.props.StringProperty(
+        name="Object",
+        description="Name of the object owning the selected segment",
+    )
+
+    segment_id: bpy.props.IntProperty(
+        name="Segment",
+        description="ID of the selected segment in its object",
+    )
+
+    position: bpy.props.FloatVectorProperty(
+        name="Position",
+        description="World position of the selected segment median point",
+        size=3,
+    )
+
+
 class SP_Props_Group(bpy.types.PropertyGroup):
+
+    selected_segments: bpy.props.CollectionProperty(
+        name="Selected Segments",
+        description="Segments selected with the segment selection tool",
+        type=SP_Selected_Segment,
+    )
 
     combs_scale: bpy.props.FloatProperty(
         name="Combs Scale",
@@ -1002,12 +1030,13 @@ class SP_OT_blend_surfaces(Operator):
         segment_1 = 0
         segment_2 = 0
 
-        if len(SELECTED_SEGMENTS) >= 2:
+        selection = get_selected_segments(context)
+        if len(selection) >= 2:
             auto = False
-            surf1 = context.scene.objects[SELECTED_SEGMENTS[0][0]]
-            surf2 = context.scene.objects[SELECTED_SEGMENTS[1][0]]
-            segment_1 = SELECTED_SEGMENTS[0][1]
-            segment_2 = SELECTED_SEGMENTS[1][1]
+            surf1 = context.scene.objects[selection[0][0]]
+            surf2 = context.scene.objects[selection[1][0]]
+            segment_1 = selection[0][1]
+            segment_2 = selection[1][1]
         elif len(context.selected_objects) >= 2:
             surf1 = context.selected_objects[0]
             surf2 = context.selected_objects[1]
@@ -1046,7 +1075,7 @@ class SP_OT_blend_surfaces(Operator):
         # Add meshing modifier
         add_modifier_asset_from_node_group(blend_surf, meshing_ng)
 
-        # SELECTED_SEGMENTS.clear() can't do that otherwise last operator panel fails
+        # Clearing the selection here would break the last operator panel
         return {"FINISHED"}
 
     def draw(self, context):
@@ -1096,19 +1125,20 @@ class SP_OT_Connect(Operator):
 
     def execute(self, context):
         # Common
-        if len(SELECTED_SEGMENTS) < 2:
+        selection = get_selected_segments(context)
+        if len(selection) < 2:
             return {"CANCELED"}
 
         self_side = 0
         target_segment = 0
 
-        if len(SELECTED_SEGMENTS) >= 2:
+        if len(selection) >= 2:
             auto = False
-            self_obj = context.scene.objects[SELECTED_SEGMENTS[0][0]]
-            target_obj = context.scene.objects[SELECTED_SEGMENTS[1][0]]
+            self_obj = context.scene.objects[selection[0][0]]
+            target_obj = context.scene.objects[selection[1][0]]
 
-            self_side = SELECTED_SEGMENTS[0][1]
-            target_segment = SELECTED_SEGMENTS[1][1]
+            self_side = selection[0][1]
+            target_segment = selection[1][1]
         elif len(context.selected_objects) >= 2:
             auto = True
             self_obj = context.selected_objects[0]
@@ -1446,7 +1476,8 @@ class SP_OT_extract_segment(Operator):
     bl_options = {"REGISTER", "UNDO"}
 
     def execute(self, context):
-        if len(SELECTED_SEGMENTS) == 0:
+        selection = get_selected_segments(context)
+        if len(selection) == 0:
             return {"CANCELLED"}
 
         bpy.ops.object.select_all(action="DESELECT")
@@ -1455,7 +1486,7 @@ class SP_OT_extract_segment(Operator):
             ["SP - Copy Geometry", SP_obj_type.CURVE.mesher_name]
         )
 
-        for segment in SELECTED_SEGMENTS:
+        for segment in selection:
             # Get target info
             target_obj = context.scene.objects[segment[0]]
             seg_id = segment[1]
@@ -1486,7 +1517,7 @@ class SP_OT_extract_segment(Operator):
             extracted_segment_object.select_set(True)
 
         context.view_layer.objects.active = extracted_segment_object
-        SELECTED_SEGMENTS.clear()
+        clear_selected_segments(context)
         return {"FINISHED"}
 
 
@@ -1614,7 +1645,8 @@ class SP_OT_fill(Operator):
 
     def execute(self, context):
         # square fill
-        if len(SELECTED_SEGMENTS) == 4:
+        selection = get_selected_segments(context)
+        if len(selection) == 4:
             fill_ng, meshing_ng = append_multiple_node_groups(
                 ["SP - Square Fill", SP_obj_type.BEZIER_SURFACE.mesher_name]
             )
@@ -1623,21 +1655,21 @@ class SP_OT_fill(Operator):
             mesh = bpy.data.meshes.new("Fill Patch")
             mesh.from_pydata([Vector((0, 0, 0))], [], [])
             fill_object = bpy.data.objects.new("Fill Patch", mesh)
-            fill_object.location = selection_mean_point(SELECTED_SEGMENTS)
+            fill_object.location = selection_mean_point(selection)
             context.collection.objects.link(fill_object)
 
             add_modifier_asset_from_node_group(
                 fill_object,
                 fill_ng,
                 {
-                    "Target 1": context.scene.objects[SELECTED_SEGMENTS[0][0]],
-                    "Target Segment 1": SELECTED_SEGMENTS[0][1],
-                    "Target 2": context.scene.objects[SELECTED_SEGMENTS[1][0]],
-                    "Target Segment 2": SELECTED_SEGMENTS[1][1],
-                    "Target 3": context.scene.objects[SELECTED_SEGMENTS[2][0]],
-                    "Target Segment 3": SELECTED_SEGMENTS[2][1],
-                    "Target 4": context.scene.objects[SELECTED_SEGMENTS[3][0]],
-                    "Target Segment 4": SELECTED_SEGMENTS[3][1],
+                    "Target 1": context.scene.objects[selection[0][0]],
+                    "Target Segment 1": selection[0][1],
+                    "Target 2": context.scene.objects[selection[1][0]],
+                    "Target Segment 2": selection[1][1],
+                    "Target 3": context.scene.objects[selection[2][0]],
+                    "Target Segment 3": selection[2][1],
+                    "Target 4": context.scene.objects[selection[3][0]],
+                    "Target Segment 4": selection[3][1],
                 },
             )
             add_modifier_asset_from_node_group(
@@ -1647,7 +1679,7 @@ class SP_OT_fill(Operator):
             )
             fill_object.select_set(True)
             context.view_layer.objects.active = fill_object
-            SELECTED_SEGMENTS.clear()
+            clear_selected_segments(context)
             return {"FINISHED"}
         else:
             self.report({"INFO"}, "Select 4 segments")
@@ -1678,8 +1710,9 @@ class SP_OT_loft(Operator):
         row.prop(self, "method", expand=True)
 
     def invoke(self, context, event):
-        self.obj_loc = selection_mean_point(SELECTED_SEGMENTS).copy()
-        self.s_list = SELECTED_SEGMENTS[:8]
+        selection = get_selected_segments(context)
+        self.obj_loc = selection_mean_point(selection).copy()
+        self.s_list = selection[:8]
 
         if len(self.s_list) < 2:
             self.report({"INFO"}, "Select at least 2 segments")
@@ -1719,7 +1752,7 @@ class SP_OT_loft(Operator):
         )
         loft_object.select_set(True)
         context.view_layer.objects.active = loft_object
-        SELECTED_SEGMENTS.clear()
+        clear_selected_segments(context)
         return {"FINISHED"}
 
 
@@ -1729,11 +1762,12 @@ class SP_OT_SegmentsToWire(Operator):
     bl_options = {"REGISTER", "UNDO"}
 
     def execute(self, context):
-        if len(SELECTED_SEGMENTS) == 0:
+        selection = get_selected_segments(context)
+        if len(selection) == 0:
             return {"CANCELLED"}
-        target_objects = [context.scene.objects[seg[0]] for seg in SELECTED_SEGMENTS]
-        target_segments = [seg[1] for seg in SELECTED_SEGMENTS]
-        target_positions = [Vector(seg[2]) for seg in SELECTED_SEGMENTS]
+        target_objects = [context.scene.objects[seg[0]] for seg in selection]
+        target_segments = [seg[1] for seg in selection]
+        target_positions = [Vector(seg[2]) for seg in selection]
 
         loc = Vector()
         for tp in target_positions:
@@ -1799,6 +1833,7 @@ classes = [
     SP_OT_toggle_endpoints,
     SP_OT_toggle_trim_contour_belonging,
     # SP_OT_update_modifiers,
+    SP_Selected_Segment,
     SP_Props_Group,
     SP_OT_disable_exact_normals,
     SP_OT_enable_exact_normals,

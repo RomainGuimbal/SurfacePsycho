@@ -18,14 +18,42 @@ LINE_WIDTH = 4.0
 _HOVER_COLOR = (0.5, 0.5, 1.0, 0.6)
 _WHITE = (1.0, 1.0, 1.0, 1.0)
 
-# Selection: set of (obj_name, segment_id, position) tuples
-SELECTED_SEGMENTS : list[tuple] = []
-
 # The segment id closest to the cursor on the hovered object, updated each draw
 _hovered_sid = None
 _hovered_mid = None  # median vertex of the boundary vertices of the hovered segment
 
 _addon_keymaps : list[tuple] = []
+
+
+# The selection lives in scene.sp_properties.selected_segments (see macros.SP_Props_Group)
+def get_selected_segments(context=None) -> list[tuple]:
+    """Selected segments as a list of (obj_name, segment_id, position) tuples."""
+    context = context or bpy.context
+    return [
+        (item.obj_name, item.segment_id, tuple(item.position))
+        for item in context.scene.sp_properties.selected_segments
+    ]
+
+
+def clear_selected_segments(context=None):
+    context = context or bpy.context
+    context.scene.sp_properties.selected_segments.clear()
+
+
+def _segment_key(obj_name, segment_id, position):
+    """Positions are stored as float32, so quantise before comparing them."""
+    return (
+        obj_name,
+        segment_id,
+        tuple(float(np.float32(c)) for c in position),
+    )
+
+
+def _add_selected_segment(segments, key):
+    item = segments.add()
+    item.obj_name = key[0]
+    item.segment_id = key[1]
+    item.position = key[2]
 
 
 def get_boundary_edge_data(obj, depsgraph):
@@ -182,20 +210,30 @@ class SP_OT_segment_select_click(Operator):
             return {"PASS_THROUGH"}
 
         if _hovered_object is None or _hovered_sid is None:
-            SELECTED_SEGMENTS.clear()
+            clear_selected_segments(context)
             if context.area:
                 context.area.tag_redraw()
             return {"FINISHED"}
 
-        key = (_hovered_object.name, _hovered_sid, _hovered_mid)
-        if event.shift:
-            if key in SELECTED_SEGMENTS:
-                SELECTED_SEGMENTS.remove(key)
-            else:
-                SELECTED_SEGMENTS.append(key)
+        segments = context.scene.sp_properties.selected_segments
+        key = _segment_key(_hovered_object.name, _hovered_sid, _hovered_mid)
+        if not event.shift:
+            segments.clear()
+            _add_selected_segment(segments, key)
         else:
-            SELECTED_SEGMENTS.clear()
-            SELECTED_SEGMENTS.append(key)
+            hovered_index = next(
+                (
+                    i
+                    for i, item in enumerate(segments)
+                    if _segment_key(item.obj_name, item.segment_id, item.position)
+                    == key
+                ),
+                None,
+            )
+            if hovered_index is None:
+                _add_selected_segment(segments, key)
+            else:
+                segments.remove(hovered_index)
 
         if context.area:
             context.area.tag_redraw()
@@ -283,9 +321,10 @@ def draw_callback():
             batch.draw(shader)
 
     # Draw selected segments in white on top, grouped by object to minimise get_boundary_edge_data calls
-    if SELECTED_SEGMENTS:
+    selection = get_selected_segments()
+    if selection:
         sids_by_obj_name = {}
-        for obj_name, sid, _mid in SELECTED_SEGMENTS:
+        for obj_name, sid, _mid in selection:
             sids_by_obj_name.setdefault(obj_name, set()).add(sid)
 
         scene_objects = {
@@ -320,10 +359,12 @@ class SP_OT_overwrite_segment_selection(Operator):
     select_string: bpy.props.StringProperty(name="select_string")
 
     def execute(self, context):
-        SELECTED_SEGMENTS.clear()
-        select_set = eval(self.select_string)
-        for s in select_set:
-            SELECTED_SEGMENTS.append(s)
+        segments = context.scene.sp_properties.selected_segments
+        segments.clear()
+        for obj_name, segment_id, position in eval(self.select_string):
+            _add_selected_segment(
+                segments, _segment_key(obj_name, segment_id, position)
+            )
         return {"FINISHED"}
 
 
@@ -350,7 +391,6 @@ def register():
 def unregister():
     global shader, _hovered_sid, _hovered_mid
     shader = None
-    SELECTED_SEGMENTS.clear()
     _hovered_sid = None
     _hovered_mid = None
     for km, kmi in _addon_keymaps:
