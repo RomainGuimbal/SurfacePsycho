@@ -320,19 +320,15 @@ class SP_OT_bl_nurbs_to_psychopatch(Operator):
         for o in obj_to_convert:
             if o.type != "SURFACE":
                 continue
-                for s in o.data.splines:
+            for s in o.data.splines:
                 u_count = s.point_count_u
                 v_count = s.point_count_v
 
-                if u_count * v_count != len(s.points):
-                    self.report({"WARNING"}, "Unexpected control point count")
-                    continue
-
-                    if s.use_bezier_u and s.use_bezier_v:
+                if s.use_bezier_u and s.use_bezier_v:
                     name = "Bezier Patch"
                     sp_type = SP_obj_type.BEZIER_SURFACE
                     settings = {}
-                        else:
+                else:
                     name = "Nurbs Patch"
                     sp_type = SP_obj_type.BSPLINE_SURFACE
                     settings = {
@@ -343,17 +339,17 @@ class SP_OT_bl_nurbs_to_psychopatch(Operator):
                     }
 
                 # Control grid, SP expects the index to be u_count * v + u
-                    faces = [
-                        (
-                            v * u_count + u,
-                            (v + 1) * u_count + u,
-                            (v + 1) * u_count + 1 + u,
-                            v * u_count + 1 + u,
-                        )
-                        for v in range(v_count - 1)
-                        for u in range(u_count - 1)
-                    ]
-                    mesh = bpy.data.meshes.new("Grid")
+                faces = [
+                    (
+                        v * u_count + u,
+                        (v + 1) * u_count + u,
+                        (v + 1) * u_count + 1 + u,
+                        v * u_count + 1 + u,
+                    )
+                    for v in range(v_count - 1)
+                    for u in range(u_count - 1)
+                ]
+                mesh = bpy.data.meshes.new("Grid")
                 mesh.from_pydata([Vector(p.co[0:3]) for p in s.points], [], faces)
                 mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons))
                 mesh.update()
