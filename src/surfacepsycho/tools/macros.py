@@ -9,7 +9,6 @@ from mathutils import Matrix, Vector  # type: ignore
 from ..common.asset_append import (
     append_multiple_node_groups,
     append_node_group,
-    append_object_by_name,
 )
 from ..common.compound_utils import convert_compound_to_patches
 from ..common.enums import ADDON_PREF_KEY, ASSETS_PATH, MESHERS, MesherName, SP_obj_type
@@ -308,46 +307,42 @@ class SP_OT_bl_nurbs_to_psychopatch(Operator):
     bl_options = {"REGISTER", "UNDO"}
 
     def execute(self, context):
-        obj_to_convert = context.selected_objects
-        first_bezier_patch_flag = True
-        first_bspline_patch_flag = True
+        obj_to_convert = list(context.selected_objects)
 
+        append_multiple_node_groups(
+            [
+                SP_obj_type.BEZIER_SURFACE.mesher_name,
+                SP_obj_type.BSPLINE_SURFACE.mesher_name,
+            ]
+        )
+
+        new_objects = []
         for o in obj_to_convert:
-            if o.type == "SURFACE":
+            if o.type != "SURFACE":
+                continue
                 for s in o.data.splines:
+                u_count = s.point_count_u
+                v_count = s.point_count_v
+
+                if u_count * v_count != len(s.points):
+                    self.report({"WARNING"}, "Unexpected control point count")
+                    continue
+
                     if s.use_bezier_u and s.use_bezier_v:
-                        if first_bezier_patch_flag:
-                            append_object_by_name("Bezier Patch", context)
-                            first_bezier_patch_flag = False
-                            first_sp_bezier_patch = context.selected_objects[0]
-                            first_sp_bezier_patch.location = o.location
-                            sp_patch = first_sp_bezier_patch
+                    name = "Bezier Patch"
+                    sp_type = SP_obj_type.BEZIER_SURFACE
+                    settings = {}
                         else:
-                            sp_patch = first_sp_bezier_patch.copy()
-                            sp_patch.animation_data_clear()
-                            sp_patch.matrix_world = o.matrix_world
-                            context.collection.objects.link(sp_patch)
-                    else:
-                        if first_bspline_patch_flag:
-                            append_object_by_name("NURBS Patch", context)
-                            first_bspline_patch_flag = False
-                            first_sp_bspline_patch = context.selected_objects[0]
-                            first_sp_bspline_patch.location = o.location
-                            sp_patch = first_sp_bspline_patch
-                        else:
-                            sp_patch = first_sp_bspline_patch.copy()
-                            sp_patch.animation_data_clear()
-                            sp_patch.matrix_world = o.matrix_world
-                            context.collection.objects.link(sp_patch)
+                    name = "Nurbs Patch"
+                    sp_type = SP_obj_type.BSPLINE_SURFACE
+                    settings = {
+                        "Degree U": s.order_u - 1,
+                        "Degree V": s.order_v - 1,
+                        "Clamp U": s.use_endpoint_u,
+                        "Clamp V": s.use_endpoint_v,
+                    }
 
-                    spline_cp = [Vector(p.co[0:3]) for p in s.points]
-
-                    # create mesh grid
-                    u_count = s.order_u
-                    v_count = s.order_v
-
-                    # TODO change modifier options for clamped U and V
-
+                # Control grid, SP expects the index to be u_count * v + u
                     faces = [
                         (
                             v * u_count + u,
@@ -359,9 +354,27 @@ class SP_OT_bl_nurbs_to_psychopatch(Operator):
                         for u in range(u_count - 1)
                     ]
                     mesh = bpy.data.meshes.new("Grid")
-                    mesh.from_pydata(spline_cp, [], faces)
-                    sp_patch.data = mesh
-                    bpy.ops.object.shade_smooth()
+                mesh.from_pydata([Vector(p.co[0:3]) for p in s.points], [], faces)
+                mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons))
+                mesh.update()
+
+                # Build the patch the same way SP_OT_add_NURBS_patch does
+                obj = bpy.data.objects.new(name, mesh)
+                context.collection.objects.link(obj)
+                obj.matrix_world = o.matrix_world
+                add_modifier_asset(
+                    obj,
+                    sp_type.mesher_name,
+                    {"Control Polygon": False, **settings},
+                    pin=True,
+                )
+                new_objects.append(obj)
+
+        if new_objects:
+            bpy.ops.object.select_all(action="DESELECT")
+            for obj in new_objects:
+                obj.select_set(True)
+            context.view_layer.objects.active = new_objects[0]
         return {"FINISHED"}
 
 
