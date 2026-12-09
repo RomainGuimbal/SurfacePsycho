@@ -26,7 +26,7 @@ ID_PREFIX = "- id: "
 FILE_KEY = "  file:"
 TYPE_KEY = "  type:"
 
-# Object and collection assets are appended by update_asset_file.py from the file
+# Object and collection assets are appended by update_asset_blend_file.py from the file
 # they record, so their `file:` is set by hand and left alone here.
 UNSCANNED_TYPES = ("object", "collection")
 

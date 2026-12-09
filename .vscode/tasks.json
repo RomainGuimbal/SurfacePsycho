@@ -20,7 +20,7 @@
                 "--background",
                 "C:/Users/romai/Documents/Projets/26 - Bezier Quest/surfacepsycho/src/surfacepsycho/assets/assets.blend",
                 "--python",
-                ".tooling/update_asset_file.py"
+                ".tooling/update_asset_blend_file.py"
             ],
             "problemMatcher": []
         },
@@ -40,7 +40,7 @@
                 "--background",
                 "C:/Users/romai/Documents/Projets/26 - Bezier Quest/surfacepsycho/src/surfacepsycho/assets/assets.blend",
                 "--python",
-                ".tooling/update_asset_file.py",
+                ".tooling/update_asset_blend_file.py",
                 "--",
                 "--fast"
             ],
@@ -172,6 +172,40 @@
                 "--python",
                 ".testing/blend_operator_test.py"
             ],
+            "problemMatcher": []
+        },
+        // Needs a Blender UI: the CAD importer is modal and a --background run
+        // has no event loop to drive it. Blender stays open on the last imported
+        // scene when the run is over, the verdict is the last printed line.
+        // SP_IO_CYCLE_QUIT=1 makes it close itself instead.
+        {
+            "label": "IO cycle - Torus",
+            "type": "shell",
+            "command": "blender",
+            "args": [
+                "--python",
+                ".testing/test_io_cycle.py"
+            ],
+            "options": {
+                "env": {
+                    "SP_IO_CYCLE_FILE": "Torus.step"
+                }
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "IO cycle - jante",
+            "type": "shell",
+            "command": "blender",
+            "args": [
+                "--python",
+                ".testing/test_io_cycle.py"
+            ],
+            "options": {
+                "env": {
+                    "SP_IO_CYCLE_FILE": "jante.stp"
+                }
+            },
             "problemMatcher": []
         },
         {
