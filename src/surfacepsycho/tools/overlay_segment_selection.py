@@ -27,9 +27,9 @@ _addon_keymaps: list[tuple] = []
 
 # The selection lives in scene.sp_properties.selected_segments (see macros.SP_Props_Group)
 def get_selected_segments(context) -> list[tuple]:
-    """Selected segments as a list of (obj, segment_id, position) tuples."""
+    """Selected segments as a list of (obj_name, segment_id, position) tuples."""
     return [
-        (item.obj, item.segment_id, tuple(item.position))
+        (item.obj_name, item.segment_id, tuple(item.position))
         for item in context.scene.sp_properties.selected_segments
     ]
 
@@ -38,10 +38,10 @@ def clear_selected_segments(context):
     context.scene.sp_properties.selected_segments.clear()
 
 
-def _segment_key(obj, segment_id, position):
+def _segment_key(obj_name, segment_id, position):
     """Positions are stored as float32, so quantise before comparing them."""
     return (
-        obj,
+        obj_name,
         segment_id,
         tuple(float(np.float32(c)) for c in position),
     )
@@ -49,7 +49,7 @@ def _segment_key(obj, segment_id, position):
 
 def _add_selected_segment(segments, key):
     item = segments.add()
-    item.obj = key[0]
+    item.obj_name = key[0]
     item.segment_id = key[1]
     item.position = key[2]
 
@@ -196,7 +196,7 @@ class SP_OT_segment_select_click(Operator):
     bl_idname = "view3d.segment_select_click"
     bl_description = "Toggle segment selection for hovered segment"
     bl_label = "Segment Select Click"
-    bl_options = {"INTERNAL"}
+    bl_options = {"INTERNAL", "UNDO"}
 
     def invoke(self, context, event):
         try:
@@ -214,7 +214,7 @@ class SP_OT_segment_select_click(Operator):
             return {"FINISHED"}
 
         segments = context.scene.sp_properties.selected_segments
-        key = _segment_key(_hovered_object, _hovered_sid, _hovered_mid)
+        key = _segment_key(_hovered_object.name, _hovered_sid, _hovered_mid)
         if not event.shift:
             segments.clear()
             _add_selected_segment(segments, key)
@@ -223,7 +223,7 @@ class SP_OT_segment_select_click(Operator):
                 (
                     i
                     for i, item in enumerate(segments)
-                    if _segment_key(item.obj, item.segment_id, item.position)
+                    if _segment_key(item.obj_name, item.segment_id, item.position)
                     == key
                 ),
                 None,
@@ -321,11 +321,15 @@ def draw_callback():
     # Draw selected segments in white on top, grouped by object to minimise get_boundary_edge_data calls
     selection = get_selected_segments(bpy.context)
     if selection:
-        sids_by_obj = {}
-        for obj, sid, _mid in selection:
-            sids_by_obj.setdefault(obj, set()).add(sid)
+        sids_by_obj_name = {}
+        for obj_name, sid, _mid in selection:
+            sids_by_obj_name.setdefault(obj_name, set()).add(sid)
 
-        for obj, sids in sids_by_obj.items():
+        scene_objects = {
+            obj.name: obj for obj in bpy.context.scene.objects if obj.type == "MESH"
+        }
+        for obj_name, sids in sids_by_obj_name.items():
+            obj = scene_objects.get(obj_name)
             if obj is None:
                 continue
             try:
@@ -355,9 +359,9 @@ class SP_OT_overwrite_segment_selection(Operator):
     def execute(self, context):
         segments = context.scene.sp_properties.selected_segments
         segments.clear()
-        for obj, segment_id, position in eval(self.select_string):
+        for obj_name, segment_id, position in eval(self.select_string):
             _add_selected_segment(
-                segments, _segment_key(obj, segment_id, position)
+                segments, _segment_key(obj_name, segment_id, position)
             )
         return {"FINISHED"}
 

@@ -162,13 +162,27 @@
             "problemMatcher": []
         },
         {
+            "label": "Test blend operator",
+            "type": "shell",
+            "command": "blender",
+            "args": [
+                "--background",
+                "--python-exit-code",
+                "1",
+                "--python",
+                ".testing/blend_operator_test.py"
+            ],
+            "problemMatcher": []
+        },
+        {
             "label": "Test all",
             "dependsOn": [
                 "Import primitives",
                 "Curve cases check",
                 "Export variety",
                 "Import complexe",
-                "Test macros"
+                "Test macros",
+                "Test blend operator"
             ]
         },
         // { never worked
