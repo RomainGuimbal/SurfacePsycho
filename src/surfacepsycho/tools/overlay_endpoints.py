@@ -11,23 +11,30 @@ draw_handler = None
 shader = None
 active_object = None
 active_group_name = None
-valid_tool_idnames : set[str]= set()
-POINT_SIZE = 15.0  # Change this to adjust point size
+valid_tool_idnames: set[str] = set()
+POINT_SIZE = 8.0  # In interface points, change this to adjust point size
+
+
+def get_point_size():
+    # Dynamically changes.
+    prefs = bpy.context.preferences
+    return POINT_SIZE * prefs.system.pixel_size * prefs.view.ui_scale
 
 
 def get_vertex_attribute_positions(o, group_name):
     """Get world positions of vertices with the specified attribute, split by selection state.
     Returns (selected, unselected) lists of world-space positions."""
-    if o.type != 'MESH':
+    if o.type != "MESH":
         return [], []
 
     mat = o.matrix_world
 
-    if o.mode == 'EDIT':
+    if o.mode == "EDIT":
         bm = bmesh.from_edit_mesh(o.data)
         bm.verts.ensure_lookup_table()
-        layer = (bm.verts.layers.bool.get(group_name) or
-                 bm.verts.layers.int.get(group_name))
+        layer = bm.verts.layers.bool.get(group_name) or bm.verts.layers.int.get(
+            group_name
+        )
         if layer is None:
             return [], []
         selected = [mat @ v.co for v in bm.verts if v[layer] and v.select]
@@ -62,59 +69,66 @@ def draw_callback():
         return
 
     obj = bpy.context.active_object
-    if obj is None or obj.type != 'MESH' or obj.mode != 'EDIT':
+    if obj is None or obj.type != "MESH" or obj.mode != "EDIT":
         return
     active_object = obj
 
     if shader is None:
-        shader = gpu.shader.from_builtin('POINT_UNIFORM_COLOR')
+        shader = gpu.shader.from_builtin("POINT_UNIFORM_COLOR")
 
     # Rebuild batch every frame so edits are reflected immediately
-    selected_pos, unselected_pos = get_vertex_attribute_positions(active_object, active_group_name)
+    selected_pos, unselected_pos = get_vertex_attribute_positions(
+        active_object, active_group_name
+    )
     if not selected_pos and not unselected_pos:
         return
 
-    gpu.state.point_size_set(POINT_SIZE)
-    gpu.state.blend_set('ALPHA')
+    gpu.state.point_size_set(get_point_size())
+    gpu.state.blend_set("ALPHA")
     shader.bind()
 
     if unselected_pos:
-        batch = batch_for_shader(shader, 'POINTS', {"pos": [p[:] for p in unselected_pos]})
+        batch = batch_for_shader(
+            shader, "POINTS", {"pos": [p[:] for p in unselected_pos]}
+        )
         wire_color = bpy.context.preferences.themes[0].view_3d.wire_edit
         shader.uniform_float("color", (*wire_color, 1.0))
         batch.draw(shader)
 
     if selected_pos:
-        batch = batch_for_shader(shader, 'POINTS', {"pos": [p[:] for p in selected_pos]})
+        batch = batch_for_shader(
+            shader, "POINTS", {"pos": [p[:] for p in selected_pos]}
+        )
         sel_color = bpy.context.preferences.themes[0].view_3d.vertex_select
         shader.uniform_float("color", (*sel_color, 1.0))
         batch.draw(shader)
 
-    gpu.state.blend_set('NONE')
+    gpu.state.blend_set("NONE")
 
 
 class SP_OT_vertex_attribute_overlay(Operator):
     """Toggle vertex attribute overlay visualization"""
+
     bl_idname = "mesh.sp_vertex_attribute_overlay"
     bl_label = "Vertex Attribute Overlay"
-    bl_options = {'REGISTER', 'UNDO'}
-    
+    bl_options = {"REGISTER", "UNDO"}
+
     @classmethod
     def poll(cls, context):
-        return context.active_object and context.active_object.type == 'MESH'
-    
+        return context.active_object and context.active_object.type == "MESH"
+
     def execute(self, context):
         global draw_handler, shader, active_object, active_group_name
 
         # If already running, remove the handler
         if draw_handler is not None:
-            bpy.types.SpaceView3D.draw_handler_remove(draw_handler, 'WINDOW')
+            bpy.types.SpaceView3D.draw_handler_remove(draw_handler, "WINDOW")
             draw_handler = None
             shader = None
             active_object = None
             active_group_name = None
-            self.report({'INFO'}, "Overlay disabled")
-            return {'FINISHED'}
+            self.report({"INFO"}, "Overlay disabled")
+            return {"FINISHED"}
 
         obj = context.active_object
         group_name = "Endpoints"
@@ -122,20 +136,23 @@ class SP_OT_vertex_attribute_overlay(Operator):
         # Validate that the attribute exists before enabling
         selected, unselected = get_vertex_attribute_positions(obj, group_name)
         if not selected and not unselected:
-            self.report({'WARNING'}, f"No vertices found in group '{group_name}'")
-            return {'CANCELLED'}
+            self.report({"WARNING"}, f"No vertices found in group '{group_name}'")
+            return {"CANCELLED"}
 
         active_object = obj
         active_group_name = group_name
-        shader = gpu.shader.from_builtin('POINT_UNIFORM_COLOR')
+        shader = gpu.shader.from_builtin("POINT_UNIFORM_COLOR")
 
         draw_handler = bpy.types.SpaceView3D.draw_handler_add(
-            draw_callback, (), 'WINDOW', 'POST_VIEW'
+            draw_callback, (), "WINDOW", "POST_VIEW"
         )
 
         context.area.tag_redraw()
-        self.report({'INFO'}, f"Overlay enabled for '{group_name}' ({len(selected) + len(unselected)} vertices)")
-        return {'FINISHED'}
+        self.report(
+            {"INFO"},
+            f"Overlay enabled for '{group_name}' ({len(selected) + len(unselected)} vertices)",
+        )
+        return {"FINISHED"}
 
 
 def register():
@@ -146,7 +163,7 @@ def unregister():
     global draw_handler, active_object, active_group_name
 
     if draw_handler is not None:
-        bpy.types.SpaceView3D.draw_handler_remove(draw_handler, 'WINDOW')
+        bpy.types.SpaceView3D.draw_handler_remove(draw_handler, "WINDOW")
         active_object = None
         active_group_name = None
 
