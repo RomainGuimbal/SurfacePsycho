@@ -1,15 +1,12 @@
 # SurfacePsycho
-![Cover Extension platform 2](https://github.com/user-attachments/assets/3e378c30-7f09-4066-b101-409f11a62dfd)
 
-#### SurfacePsycho is a Blender add-on for designers. It is actively developed since May 2023.
+*SurfacePsycho is a Blender add-on for designers. It is actively developed since May 2023.*
 
----
 
 ## Concept
 ![Surface Psycho simply explained](https://github.com/RomainGuimbal/SurfacePsycho/assets/39882829/1c2f17b8-cf11-4e87-af30-346958bcf929)
 
----
-# Key Features
+## Key Features
 
 > [!WARNING]
 > The add-on is still in Alpha. Expect Instabilities, breaking changes and modifiers incompatibilities when mixing versions.
@@ -26,6 +23,24 @@ In addition you can export any 2D shape as .SVG for a complete integration of th
 
 ### Import CAD file
 SurfacePsycho is close to able to do complete STEP/IGES import, and for the first time ever in any software I know, importing a .STEP gives you direct editing access to the shapes : No more dead surfaces !
+
+
+
+## Contribute
+To contribute nodes, there is no 
+### Setup
+1. Clone the repo
+2. Install [*Move yo' Node*]() add-on 
+3. Configure its user preferences
+   - Working folder : 
+   - Lib path :
+4. 
+
+
+
+
+
+
 
 ---
 ## [Documentation](https://romainguimbal.github.io/surface-psycho/documentation/)

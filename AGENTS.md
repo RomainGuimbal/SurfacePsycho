@@ -11,11 +11,11 @@ similar. If a simple check does not settle the question:
 
 1. Stop.
 2. Report what you established, what you suspect, and what you could not verify.
-3. Ask the user for the one piece of information or the one test that would
+3. Ask the user for the one piece of information or test that would
    settle it.
 
 ## Start Blender from the environment path
 
 Run `blender`, not a hardcoded install path such as
 `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`. The `blender` on
-PATH is the version the project uses; hardcoded paths break when that changes.
+PATH is the version the project uses; Repport if no such path exists.
