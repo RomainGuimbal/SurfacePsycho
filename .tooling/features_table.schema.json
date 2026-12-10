@@ -98,14 +98,17 @@
       "additionalProperties": false,
       "required": [
         "id",
+        "type",
         "catalog",
         "file",
-        "type",
         "author"
       ],
       "properties": {
         "id": {
           "$ref": "#/$defs/id"
+        },
+        "type": {
+          "$ref": "#/$defs/type"
         },
         "catalog": {
           "$ref": "#/$defs/catalog"
@@ -138,9 +141,6 @@
             "null"
           ],
           "pattern": "^.+\\.blend$"
-        },
-        "type": {
-          "$ref": "#/$defs/type"
         },
         "author": {
           "description": "Name of the main creator of the feature",
