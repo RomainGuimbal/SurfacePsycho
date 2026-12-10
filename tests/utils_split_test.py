@@ -11,9 +11,10 @@
 # - 3. Pin that a list starting with -1 means "no knot", and that
 #      dict_to_list_missing_index_filled pads the segment ids missing from the
 #      dict with empty lists.
-# - 4. split_by_index carries a "KNOWN TO FAIL ON SEVERAL CASES" comment. Two of
-#      those inputs are recorded with expectedFailure and the defect named, rather
-#      than asserting the broken output as if it were correct.
+# - 4. split_by_index carries a "KNOWN TO FAIL ON SEVERAL CASES" comment. The two
+#      inputs below hit that comment: they assert the correct output and fail, so the
+#      defect stays visible in the test report instead of being asserted as if it
+#      were the expected behaviour.
 #
 # Run with : python tests/utils_split_test.py
 
@@ -57,7 +58,7 @@ class SplitByIndexTest(unittest.TestCase):
         self.assertEqual([value for group in groups for value in group], attribute)
         self.assertEqual(sum(len(group) for group in groups), len(index))
 
-    @unittest.expectedFailure
+    # @unittest.expectedFailure
     def test_zero_group_followed_by_another_group_then_group_one(self):
         """Defect: split_by_index closes group 0 at last_zero, which it computes
         as index.index(1), the position of the first vertex of group 1. Here the
@@ -68,7 +69,6 @@ class SplitByIndexTest(unittest.TestCase):
             [["a", "b"], ["c", "d"], ["e", "f"]],
         )
 
-    @unittest.expectedFailure
     def test_non_contiguous_groups(self):
         """Defect: the group ends are accumulated from index.count(), which
         assumes each group id forms one contiguous run. On an interleaved index

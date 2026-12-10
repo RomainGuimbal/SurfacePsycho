@@ -18,9 +18,9 @@
 # - 5. Swapping the two points must give exactly the same ellipse (the Gram matrix
 #      is invariant under a permutation of the rows), and a nearly degenerate
 #      input must still pass through its points.
-# - 6. rotation_from_vectors on a generic and on a parallel pair. The anti
-#      parallel Z fallback is recorded with expectedFailure: the arbitrary Z axis
-#      does not carry a Z vector onto its opposite.
+# - 6. rotation_from_vectors on a generic and on a parallel pair. The anti parallel
+#      Z pair fails on purpose: the arbitrary Z axis does not carry a Z vector onto
+#      its opposite, and the failure is left visible in the report.
 #
 # Run with : python tests/export_ellipse_math_test.py
 
@@ -271,7 +271,6 @@ class RotationFromVectorsTest(unittest.TestCase):
         self.assertAlmostEqual(rotated.Y(), 2.0, delta=1e-12)
         self.assertAlmostEqual(rotated.Z(), 3.0, delta=1e-12)
 
-    @unittest.expectedFailure
     def test_anti_parallel_z_vectors_are_not_brought_onto_each_other(self):
         """Defect: when the cross product vanishes, rotation_from_vectors always
         falls back to the Z axis. For (0, 0, 1) -> (0, 0, -1) it returns the
