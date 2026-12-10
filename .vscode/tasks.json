@@ -99,7 +99,7 @@
             "command": "blender",
             "args": [
                 "--python",
-                ".testing/import_primitives.py"
+                "tests/direct_ui_check/import_primitives.py"
             ],
             "problemMatcher": []
         },
@@ -109,7 +109,7 @@
             "command": "blender",
             "args": [
                 "--python",
-                ".testing/import_complexe.py"
+                "tests/direct_ui_check/import_complexe.py"
             ],
             "problemMatcher": []
         },
@@ -120,7 +120,7 @@
             "args": [
                 "--background",
                 "--python",
-                ".testing/curve_type_export_test.py"
+                "tests/direct_ui_check/curve_type_export_test.py"
             ],
             "problemMatcher": [],
             "hide": true
@@ -139,7 +139,7 @@
             "args": [
                 "--background",
                 "--python",
-                ".testing/export_variety_test.py"
+                "tests/direct_ui_check/export_variety_test.py"
             ],
             "problemMatcher": [],
             "hide": true
@@ -157,7 +157,7 @@
             "command": "blender",
             "args": [
                 "--python",
-                ".testing/macros_test.py"
+                "tests/direct_ui_check/macros_test.py"
             ],
             "problemMatcher": []
         },
@@ -182,7 +182,7 @@
             "command": "blender",
             "args": [
                 "--python",
-                ".testing/test_io_cycle.py"
+                "tests/test_io_cycle.py"
             ],
             "options": {
                 "env": {
@@ -197,7 +197,7 @@
             "command": "blender",
             "args": [
                 "--python",
-                ".testing/test_io_cycle.py"
+                "tests/test_io_cycle.py"
             ],
             "options": {
                 "env": {
