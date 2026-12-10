@@ -297,8 +297,8 @@ class SP_OT_psychopatch_to_bl_nurbs(Operator):
                             p.select = True
                     bpy.ops.object.mode_set(mode="EDIT")
                     bpy.ops.curve.make_segment()
-                    splines[spline_index].order_u = min(v_count, 6)
-                    splines[spline_index].order_v = min(u_count, 6)
+                    splines[spline_index].order_u = min(u_count, 6)
+                    splines[spline_index].order_v = min(v_count, 6)
 
                 case SP_obj_type.CURVE:
                     cp_count = int(ob.data.ge.attributes["CP_count"].data[0].value)
@@ -480,7 +480,11 @@ class SP_OT_set_segment_type(Operator):
             case "ellipse":
                 type_index = 5
 
-        set_segment_type(context, type_index)
+        if not set_segment_type(context, type_index):
+            self.report(
+                {"WARNING"}, "Select vertices in edit mode to set a segment type"
+            )
+            return {"CANCELLED"}
         return {"FINISHED"}
 
 

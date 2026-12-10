@@ -13,9 +13,11 @@
 # - 5. mesh.sp_select_endpoints selects the vertices the attribute marks, checked from an
 #      empty selection. Without the attribute it leaves the selection alone.
 # - 6. Both operators read context.objects_in_mode, which is empty outside edit mode, and
-#      they end by switching the object to edit mode. The attribute values can only be read
-#      back in object mode (the mesh layers are held by bmesh in edit mode), so the helpers
-#      switch to object mode before reading and back to edit mode before running an operator.
+#      they end by switching the object to edit mode. Called from object mode,
+#      mesh.sp_set_segment_type therefore writes nothing: it answers CANCELLED and leaves
+#      the user in object mode. The attribute values can only be read back in object mode
+#      (the mesh layers are held by bmesh in edit mode), so the helpers switch to object
+#      mode before reading and back to edit mode before running an operator.
 #
 # Run with : python tests/segment_type_test.py
 # (Blender runs inside this interpreter through the bpy module, see sp_test_env.py)
@@ -136,17 +138,17 @@ class SegmentTypeTest(unittest.TestCase):
         never_selected = [i for i in range(VERTEX_COUNT) if i not in {0, 1, 2, 5, 10}]
         self.assertEqual([values[i] for i in never_selected], [0] * len(never_selected))
 
-    def test_from_object_mode_it_writes_nothing(self):
+    def test_from_object_mode_it_writes_nothing_and_stays_there(self):
         select_vertices(self.patch, {0, 1})
         object_mode()
 
-        self.assertEqual(bpy.ops.mesh.sp_set_segment_type(type="circle"), {"FINISHED"})
+        self.assertEqual(
+            bpy.ops.mesh.sp_set_segment_type(type="circle"), {"CANCELLED"}
+        )
 
-        # KNOWN DEFECT: objects_in_mode is read before the mode is switched, so from
-        # object mode execute writes nothing while still answering FINISHED and yanking
-        # the user into edit mode. Fixing it makes this test fail, which is the point.
-        self.assertEqual(bpy.context.mode, "EDIT_MESH")
-        object_mode()
+        # The vertex selection only exists in edit mode, so there is nothing to write.
+        # The operator says so instead of silently switching the user to edit mode.
+        self.assertEqual(bpy.context.mode, "OBJECT")
         self.assertNotIn("Type", self.patch.data.attributes)
         self.assertEqual(selected_vertices(self.patch), [0, 1])
 

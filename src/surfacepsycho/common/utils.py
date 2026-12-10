@@ -225,6 +225,9 @@ def add_bool_attribute(
 
 # TODO atomize
 def set_attribute(context, att_name, value, fallback_type):
+    if context.mode != "EDIT_MESH":
+        return False
+
     objs = context.objects_in_mode
     bpy.ops.object.mode_set(mode="OBJECT")
     for o in objs:
