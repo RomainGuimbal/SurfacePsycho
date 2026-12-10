@@ -161,16 +161,14 @@
             ],
             "problemMatcher": []
         },
+        // Blender runs as a Python module here, so the tests are plain unittest:
+        // no Blender process to launch, the verdict is the exit code.
         {
             "label": "Test blend operator",
             "type": "shell",
-            "command": "blender",
+            "command": "python",
             "args": [
-                "--background",
-                "--python-exit-code",
-                "1",
-                "--python",
-                ".testing/blend_operator_test.py"
+                "tests/blend_operator_test.py"
             ],
             "problemMatcher": []
         },
