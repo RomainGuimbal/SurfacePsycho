@@ -172,6 +172,33 @@
             ],
             "problemMatcher": []
         },
+        // Every unittest file of tests/. The start directory is importable because
+        // tests/__init__.py exists, and tests/direct_ui_check/ has none, so unittest
+        // does not recurse into the scripts that need a Blender UI.
+        {
+            "label": "Test suite",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "unittest",
+                "discover",
+                "-s",
+                "tests",
+                "-t",
+                ".",
+                "-p",
+                "*test.py"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            }
+        },
         // Needs a Blender UI: the CAD importer is modal and a --background run
         // has no event loop to drive it. Blender stays open on the last imported
         // scene when the run is over, the verdict is the last printed line.
@@ -182,7 +209,7 @@
             "command": "blender",
             "args": [
                 "--python",
-                "tests/test_io_cycle.py"
+                "tests/direct_ui_check/test_io_cycle.py"
             ],
             "options": {
                 "env": {
@@ -197,7 +224,7 @@
             "command": "blender",
             "args": [
                 "--python",
-                "tests/test_io_cycle.py"
+                "tests/direct_ui_check/test_io_cycle.py"
             ],
             "options": {
                 "env": {
@@ -214,7 +241,8 @@
                 "Export variety",
                 "Import complexe",
                 "Test macros",
-                "Test blend operator"
+                "Test blend operator",
+                "Test suite"
             ]
         },
         // { never worked

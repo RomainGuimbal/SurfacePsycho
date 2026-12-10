@@ -23,7 +23,7 @@
 #
 # Run from a Blender UI, the CAD importer is modal and a --background run has no
 # event loop to drive it :
-#   blender --python .testing/test_io_cycle.py
+#   blender --python tests/direct_ui_check/test_io_cycle.py
 # SP_IO_CYCLE_FILE=a_sample.stp picks another sample, SP_IO_CYCLE_QUIT=1 closes
 # Blender when the test is over. The verdict is the last printed line.
 
@@ -334,7 +334,7 @@ def tick():
 if bpy.app.background:
     print("This test needs a Blender UI: the CAD importer is a modal operator")
     print("and a --background run has no event loop to drive it.")
-    print("Run: blender --python .testing/test_io_cycle.py")
+    print("Run: blender --python tests/direct_ui_check/test_io_cycle.py")
     sys.exit(1)
 
 ADDON_NAME, addon = find_addon()
