@@ -23,8 +23,12 @@ import math
 import os
 import unittest
 
-import sp_test_env  # noqa: F401  must come before bpy: sets the user folders, registers the addon
-from sp_test_env import bpy, clear_scene, reset_last_used_options
+try:  # discovered as the tests package (VS Code), or run directly as a script
+    from . import sp_test_env  # noqa: F401  must come before bpy: sets the user folders, registers the addon
+    from .sp_test_env import bpy, clear_scene, reset_last_used_options
+except ImportError:
+    import sp_test_env  # noqa: F401
+    from sp_test_env import bpy, clear_scene, reset_last_used_options
 
 from surfacepsycho.common.modifier_utils import get_modifier_value
 from surfacepsycho.tools.overlay_segment_selection import get_boundary_edge_data
