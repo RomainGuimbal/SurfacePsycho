@@ -100,7 +100,8 @@
         "id",
         "catalog",
         "file",
-        "type"
+        "type",
+        "author"
       ],
       "properties": {
         "id": {
@@ -140,6 +141,13 @@
         },
         "type": {
           "$ref": "#/$defs/type"
+        },
+        "author": {
+          "description": "Name of the main creator of the feature",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "allOf": [

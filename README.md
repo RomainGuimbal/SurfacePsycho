@@ -27,19 +27,28 @@ SurfacePsycho is close to able to do complete STEP/IGES import, and for the firs
 
 
 ## Contribute
-To contribute nodes, there is no 
 ### Setup
-1. Clone the repo
-2. Install [*Move yo' Node*]() add-on 
-3. Configure its user preferences
-   - Working folder : 
-   - Lib path :
-4. 
+   1. Fork the repository
+   2. Clone your fork on your machine *
+   3. Install [*Move yo' Node*](https://github.com/RomainGuimbal/MoveYoNode/releases) add-on ("MYN"). This is an add-on to manage the nodes
+   4. Configure MYN user preferences
+      - Working folder : where you have the blend files you are making the nodes in (if you want to take a look, mine are here [https://github.com/RomainGuimbal/Bezier-quest](https://github.com/RomainGuimbal/Bezier-quest))
+      - Lib path : this repo / SP NodeLib.blend
+   5. MYN has a tab in the right panel of the node editor 
+### Make a node
+   1. Import all existing node groups by using ``Import Lib`` in MYN panel 
+   2. Ready to node !
+   3. Mark your node as asset if it is an end-user feature. On the asset, fill the "Author" field. If your node is made using an LLM, please note the name of the LLM model instead
 
+### Publish it
+   1. Once your node is ready, select it and use ``Push to Lib``. If your node is a modifier, from the modifier stack search the operator `MYN - Push Node Group to Lib` (``F3`` for operator serach)
+   2. Commit the changes to github *
+   3. Do a pull request from your fork toward origin/main (In the pull request, specify the name of the node and its usage)
+   4. If there is a merge conflict, sync your your git fork first, then ``Push to Lib`` again and update your pull request **
 
+   > *If you are not familiar with git, use [GitHub Desktop](https://docs.github.com/en/desktop/installing-and-authenticating-to-github-desktop/installing-github-desktop)
 
-
-
+   > **To remove conflict issues, the lib file will be eventually replaced by nodebpy files. However there is still some work before this can be seamless
 
 
 ---
