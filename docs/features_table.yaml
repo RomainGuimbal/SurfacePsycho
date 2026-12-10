@@ -1,1555 +1,1555 @@
 - id: SP - Connect Surface
+  type: modifier
+  Comment: null
+  author: Romain Guimbal
   catalog: connect
+  file: SP NodeLib.blend
+  icon filename: SP - Connect Surface.png
   tags:
     - connect
     - surface
     - bezier
   testing: none
-  Comment: null
-  icon filename: SP - Connect Surface.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Connect Curve
+  type: modifier
+  Comment: null
+  author: Romain Guimbal
   catalog: connect
+  file: SP NodeLib.blend
+  icon filename: SP - Connect Curve.png
   tags:
     - connect
     - curve
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Connect Curve.png
+- id: SP - Reorder Grid Index
   type: modifier
   author: Romain Guimbal
-  Comment: null
-- id: SP - Reorder Grid Index
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Reorder Grid Index.png
   tags:
     - utility
     - index
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Reorder Grid Index.png
+- id: SP - Fit Curve
   type: modifier
   author: Romain Guimbal
-- id: SP - Fit Curve
   catalog: rebuild
+  file: SP NodeLib.blend
+  icon filename: SP - Fit Curve.png
   tags:
     - rebuild
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Fit Curve.png
+- id: SP - Reorder Curve Index
   type: modifier
   author: Romain Guimbal
-- id: SP - Reorder Curve Index
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Reorder Curve Index.png
   tags:
     - utility
     - index
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Reorder Curve Index.png
+- id: SP - Oblong Wire
   type: modifier
   author: Romain Guimbal
-- id: SP - Oblong Wire
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Oblong Wire.png
   tags:
     - shape
     - curve
     - flat
   testing: none
-  icon filename: SP - Oblong Wire.png
-  file: SP NodeLib.blend
+- id: SP - Split Curve
   type: modifier
   author: Romain Guimbal
-- id: SP - Split Curve
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Split Curve.png
   tags:
     - utility
     - split
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Split Curve.png
-  type: modifier
-  author: Romain Guimbal
 - id: SP - NURBS to Bezier Curve or FlatPatch
+  type: modifier
+  author: Romain Guimbal
   catalog: convert
-  tags:
-    - convert
-    - curve
-    - flat
-  testing: none
+  file: SP NodeLib.blend
   icon filename: SP - NURBS to Bezier Curve or FlatPatch.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
-- id: SP - Raise or Lower Curve Degree
-  catalog: convert
   tags:
     - convert
     - curve
     - flat
   testing: none
-  icon filename: SP - Raise or Lower Curve Degree.png
-  file: SP NodeLib.blend
+- id: SP - Raise or Lower Curve Degree
   type: modifier
   author: Romain Guimbal
+  catalog: convert
+  file: SP NodeLib.blend
+  icon filename: SP - Raise or Lower Curve Degree.png
+  tags:
+    - convert
+    - curve
+    - flat
+  testing: none
 - id: SP - Reproject Ellipse Arcs Ends
+  type: modifier
+  author: Romain Guimbal
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Reproject Ellipse Arcs Ends.png
   tags:
     - utility
     - curve
     - flat
   testing: none
-  icon filename: SP - Reproject Ellipse Arcs Ends.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Crop or Extend Curve
+  type: modifier
+  Comment: null
+  author: Romain Guimbal
   catalog: trim
+  file: SP NodeLib.blend
+  icon filename: SP - Crop or Extend Curve.png
   tags:
     - trim
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Crop or Extend Curve.png
-  type: modifier
-  Comment: null
-  author: Romain Guimbal
 - id: SP - Interval Curve
+  type: modifier
+  author: Romain Guimbal
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Interval Curve.png
   tags:
     - shape
     - curve
     - flat
     - compound
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Interval Curve.png
+- id: SP - Copy Internal Curve
   type: modifier
   author: Romain Guimbal
-- id: SP - Copy Internal Curve
   catalog: copy
+  file: SP NodeLib.blend
+  icon filename: SP - Copy Internal Curve.png
   tags:
     - copy
     - curve
     - flat
   testing: none
-  icon filename: SP - Copy Internal Curve.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Trim Curve with Curve
-  catalog: null
-  tags:
-    - curve
-    - flat
-  testing: none
-  icon filename: SP - Trim Curve with Curve.png
-  file: SP NodeLib.blend
   type: modifier
   author: Romain Guimbal
-- id: SP - Continuities between Segments
-  catalog: utility
+  catalog: null
+  file: SP NodeLib.blend
+  icon filename: SP - Trim Curve with Curve.png
   tags:
-    - utility
     - curve
     - flat
   testing: none
+- id: SP - Continuities between Segments
+  type: modifier
+  author: Romain Guimbal
+  catalog: utility
   file: SP NodeLib.blend
   icon filename: SP - Continuities between Segments.png
-  type: modifier
-  author: Romain Guimbal
-- id: SP - Make Parallel to Flat Patch
-  catalog: utility
   tags:
     - utility
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Make Parallel to Flat Patch.png
+- id: SP - Make Parallel to Flat Patch
   type: modifier
   author: Romain Guimbal
+  catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Make Parallel to Flat Patch.png
+  tags:
+    - utility
+    - curve
+    - flat
+  testing: none
 - id: SP - Radial Array FlatPatch
+  type: modifier
+  author: Romain Guimbal
   catalog: symmetry
+  file: SP NodeLib.blend
+  icon filename: SP - Radial Array FlatPatch.png
   tags:
     - symmetry
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Radial Array FlatPatch.png
+- id: SP - Convert Circles and Ellipses to Splines
   type: modifier
   author: Romain Guimbal
-- id: SP - Convert Circles and Ellipses to Splines
   catalog: convert
+  file: SP NodeLib.blend
+  icon filename: SP - Convert Circles and Ellipses to Splines.png
   tags:
     - convert
     - curve
     - flat
   testing: none
-  icon filename: SP - Convert Circles and Ellipses to Splines.png
-  file: SP NodeLib.blend
+- id: SP - Interpolate Curve or FlatPatch
   type: modifier
   author: Romain Guimbal
-- id: SP - Interpolate Curve or FlatPatch
   catalog: rebuild
+  file: SP NodeLib.blend
+  icon filename: SP - Interpolate Curve or FlatPatch.png
   tags:
     - rebuild
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Interpolate Curve or FlatPatch.png
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Resample Selection
+  type: tool
+  author: Romain Guimbal
   catalog: rebuild
+  file: SP NodeLib.blend
+  icon filename: SP - Resample Selection.png
   tags:
     - rebuild
     - curve
     - flat
     - tool
   testing: none
-  icon filename: SP - Resample Selection.png
-  file: SP NodeLib.blend
-  type: tool
-  author: Romain Guimbal
 - id: SP - Switch Curve Direction
+  type: modifier
+  author: Romain Guimbal
   catalog: convert
+  file: SP NodeLib.blend
+  icon filename: SP - Switch Curve Direction.png
   tags:
     - convert
     - curve
     - flat
   testing: none
-  icon filename: SP - Switch Curve Direction.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Fillet Polyline with Circles
+  type: modifier
+  Comment: To merge with fillet wires
+  author: Romain Guimbal
   catalog: fillet
+  file: SP NodeLib.blend
+  icon filename: SP - Fillet Polyline with Circles.png
   tags:
     - fillet
     - curve
     - flat
   testing: none
-  icon filename: SP - Fillet Polyline with Circles.png
-  file: SP NodeLib.blend
-  Comment: To merge with fillet wires
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Set Segment Type
+  type: nodegroup
+  author: Romain Guimbal
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Set Segment Type.png
   tags:
     - curve
     - flat
   testing: none
-  icon filename: SP - Set Segment Type.png
-  file: SP NodeLib.blend
-  type: nodegroup
-  author: Romain Guimbal
 - id: SP - Sample Curve Per Degree
+  type: modifier
+  author: Romain Guimbal
   catalog: rebuild
+  file: SP NodeLib.blend
+  icon filename: SP - Sample Curve Per Degree.png
   tags:
     - rebuild
     - curve
     - flat
   testing: none
-  icon filename: SP - Sample Curve Per Degree.png
-  file: SP NodeLib.blend
+- id: SP - Edge Offset of Flat Patch
   type: modifier
   author: Romain Guimbal
-- id: SP - Edge Offset of Flat Patch
   catalog: trim
+  file: SP NodeLib.blend
+  icon filename: SP - Edge Offset of Flat Patch.png
   tags:
     - trim
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Edge Offset of Flat Patch.png
+- id: SP - Make SVG Ready
   type: modifier
   author: Romain Guimbal
-- id: SP - Make SVG Ready
   catalog: convert
+  file: SP NodeLib.blend
+  icon filename: SP - Make SVG Ready.png
   tags:
     - convert
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Make SVG Ready.png
+- id: SP - Crown Curve
   type: modifier
   author: Romain Guimbal
-- id: SP - Crown Curve
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Crown Curve.png
   tags:
     - shape
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Crown Curve.png
+- id: SP - Offset Curve
   type: modifier
   author: Romain Guimbal
-- id: SP - Offset Curve
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Offset Curve.png
   tags:
     - utility
     - transform
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Offset Curve.png
+- id: SP - Curve Meshing
   type: modifier
   author: Romain Guimbal
-- id: SP - Curve Meshing
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Curve Meshing.png
   tags:
     - shape
     - meshing
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Curve Meshing.png
+- id: SP - Multi Split Curve
   type: modifier
   author: Romain Guimbal
-- id: SP - Multi Split Curve
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Multi Split Curve.png
   tags:
     - utility
     - split
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Multi Split Curve.png
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Fillet Curve or FlatPatch
+  type: modifier
+  Comment: Rename Fillet Wires
+  author: Romain Guimbal
   catalog: fillet
+  file: SP NodeLib.blend
+  icon filename: SP - Fillet Curve or FlatPatch.png
   tags:
     - fillet
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Fillet Curve or FlatPatch.png
-  Comment: Rename Fillet Wires
+- id: SP - Plot Distance Between Curves
   type: modifier
   author: Romain Guimbal
-- id: SP - Plot Distance Between Curves
   catalog: analyse
+  file: SP NodeLib.blend
+  icon filename: SP - Plot Distance Between Curves.png
   tags:
     - analyse
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Plot Distance Between Curves.png
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Set Edge Length
+  type: tool
+  author: Romain Guimbal
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Set Edge Length.png
   tags:
     - utility
     - curve
     - flat
   testing: none
-  icon filename: SP - Set Edge Length.png
-  file: SP NodeLib.blend
-  type: tool
-  author: Romain Guimbal
 - id: SP - Raise or Lower Degree of Selected Segment
+  type: modifier
+  author: Romain Guimbal
   catalog: convert
+  file: SP NodeLib.blend
+  icon filename: SP - Raise or Lower Degree of Selected Segment.png
   tags:
     - convert
     - curve
     - flat
   testing: none
-  icon filename: SP - Raise or Lower Degree of Selected Segment.png
-  file: SP NodeLib.blend
+- id: SP - Blend Curve
   type: modifier
   author: Romain Guimbal
-- id: SP - Blend Curve
   catalog: blend & fill
+  file: SP NodeLib.blend
+  icon filename: SP - Blend Curve.png
   tags:
     - curve
     - flat
   testing: light
-  icon filename: SP - Blend Curve.png
-  file: SP NodeLib.blend
+- id: SP - Copy Mesh Face
   type: modifier
   author: Romain Guimbal
-- id: SP - Copy Mesh Face
   catalog: copy
+  file: SP NodeLib.blend
+  icon filename: SP - Copy Mesh Face.png
   tags:
     - copy
     - curve
     - flat
   testing: none
-  icon filename: SP - Copy Mesh Face.png
-  file: SP NodeLib.blend
+- id: SP - FlatPatch Meshing
   type: modifier
   author: Romain Guimbal
-- id: SP - FlatPatch Meshing
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - FlatPatch Meshing.png
   tags:
     - shape
     - meshing
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - FlatPatch Meshing.png
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Reorder Curve Selection
+  type: tool
+  author: Romain Guimbal
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Reorder Curve Selection.png
   tags:
     - utility
     - index
     - curve
     - flat
   testing: none
-  icon filename: SP - Reorder Curve Selection.png
-  file: SP NodeLib.blend
-  type: tool
-  author: Romain Guimbal
 - id: SP - Maths Function Segment
+  type: modifier
+  author: Romain Guimbal
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Maths Function Segment.png
   tags:
     - shape
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Maths Function Segment.png
+- id: SP - Inset FlatPatch
   type: modifier
   author: Romain Guimbal
-- id: SP - Inset FlatPatch
   catalog: trim
+  file: SP NodeLib.blend
+  icon filename: SP - Inset FlatPatch.png
   tags:
     - trim
     - curve
     - flat
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Inset FlatPatch.png
+- id: SP - Loft
   type: modifier
   author: Romain Guimbal
-- id: SP - Loft
   catalog: blend & fill
+  file: SP NodeLib.blend
+  icon filename: SP - Loft.png
   tags:
     - bezier
     - surface
   testing: none
-  icon filename: SP - Loft.png
-  file: SP NodeLib.blend
+- id: SP - Project Curve on Surface
   type: modifier
   author: Romain Guimbal
-- id: SP - Project Curve on Surface
   catalog: project
+  file: SP NodeLib.blend
+  icon filename: SP - Project Curve on Surface.png
   tags:
     - project
     - bezier
     - surface
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Project Curve on Surface.png
+- id: SP - Gradient Map
   type: modifier
   author: Romain Guimbal
-- id: SP - Gradient Map
   catalog: utility
-  tags:
-    - utility
-    - select
-    - bezier
-    - surface
-  testing: none
   file: SP NodeLib.blend
   icon filename: SP - Gradient Map.png
-  type: modifier
-  author: Romain Guimbal
-- id: SP - Select Patch Range
-  catalog: utility
   tags:
     - utility
     - select
     - bezier
     - surface
   testing: none
-  icon filename: SP - Select Patch Range.png
-  file: SP NodeLib.blend
+- id: SP - Select Patch Range
   type: modifier
   author: Romain Guimbal
+  catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Select Patch Range.png
+  tags:
+    - utility
+    - select
+    - bezier
+    - surface
+  testing: none
 - id: SP - Bezier Patch Meshing
+  type: modifier
+  author: Romain Guimbal
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Bezier Patch Meshing.png
   tags:
     - shape
     - meshing
     - bezier
     - surface
   testing: none
-  icon filename: SP - Bezier Patch Meshing.png
-  file: SP NodeLib.blend
+- id: SP - Crown Surface
   type: modifier
   author: Romain Guimbal
-- id: SP - Crown Surface
   catalog: null
+  file: SP NodeLib.blend
+  icon filename: SP - Crown Surface.png
   tags:
     - bezier
     - surface
   testing: none
-  icon filename: SP - Crown Surface.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Fillet Trim Contour
+  type: modifier
+  Comment: To merge with fillet Wires
+  author: Romain Guimbal
   catalog: fillet
+  file: SP NodeLib.blend
+  icon filename: SP - Fillet Trim Contour.png
   tags:
     - fillet
     - bezier
     - surface
   testing: none
-  icon filename: SP - Fillet Trim Contour.png
-  file: SP NodeLib.blend
-  Comment: To merge with fillet Wires
+- id: SP - Coon Patch
   type: modifier
   author: Romain Guimbal
-- id: SP - Coon Patch
   catalog: blend & fill
+  file: SP NodeLib.blend
+  icon filename: SP - Coon Patch.png
   tags:
     - bezier
     - surface
   testing: none
-  icon filename: SP - Coon Patch.png
-  file: SP NodeLib.blend
+- id: SP - Ruled Surface from Mesh Loop
   type: modifier
   author: Romain Guimbal
-- id: SP - Ruled Surface from Mesh Loop
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Ruled Surface from Mesh Loop.png
   tags:
     - shape
     - bezier
     - surface
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Ruled Surface from Mesh Loop.png
+- id: SP - Loft from Internal Curves
   type: modifier
   author: Romain Guimbal
-- id: SP - Loft from Internal Curves
   catalog: blend & fill
+  file: SP NodeLib.blend
+  icon filename: SP - Loft from Internal Curves.png
   tags:
     - bezier
     - surface
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Loft from Internal Curves.png
+- id: SP - Bezier Segment Through Segment
   type: modifier
   author: Romain Guimbal
-- id: SP - Bezier Segment Through Segment
   catalog: connect
+  file: SP NodeLib.blend
+  icon filename: SP - Bezier Segment Through Segment.png
   tags:
     - connect
     - bezier
     - surface
   testing: none
-  icon filename: SP - Bezier Segment Through Segment.png
-  file: SP NodeLib.blend
+- id: SP - Offset Precisely
   type: modifier
   author: Romain Guimbal
-- id: SP - Offset Precisely
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Offset Precisely.png
   tags:
     - utility
     - transform
     - bezier
     - surface
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Offset Precisely.png
+- id: SP - Side Aligned Reparametrize
   type: modifier
   author: Romain Guimbal
-- id: SP - Side Aligned Reparametrize
   catalog: null
+  file: SP NodeLib.blend
+  icon filename: SP - Side Aligned Reparametrize.png
   tags:
     - bezier
     - surface
   testing: none
-  icon filename: SP - Side Aligned Reparametrize.png
-  file: SP NodeLib.blend
+- id: SP - Trim Bezier Surface from Projected Wires
   type: modifier
   author: Romain Guimbal
-- id: SP - Trim Bezier Surface from Projected Wires
   catalog: trim
+  file: SP NodeLib.blend
+  icon filename: SP - Trim Bezier Surface from Projected Wires.png
   tags:
     - trim
     - bezier
     - surface
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Trim Bezier Surface from Projected Wires.png
+- id: SP - Connect Bezier Patch
   type: modifier
   author: Romain Guimbal
-- id: SP - Connect Bezier Patch
   catalog: connect
+  file: SP NodeLib.blend
+  icon filename: SP - Connect Bezier Patch.png
   tags:
     - connect
     - bezier
     - surface
   testing: none
-  icon filename: SP - Connect Bezier Patch.png
-  file: SP NodeLib.blend
+- id: SP - UV Curve on Surface
   type: modifier
   author: Romain Guimbal
-- id: SP - UV Curve on Surface
   catalog: project
+  file: SP NodeLib.blend
+  icon filename: SP - UV Curve on Surface.png
   tags:
     - project
     - bezier
     - surface
   testing: none
-  icon filename: SP - UV Curve on Surface.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Blend Surfaces
+  type: modifier
+  author: Romain Guimbal
   catalog: blend & fill
-  tags:
-    - bezier
-    - surface
-  testing: none
+  file: SP NodeLib.blend
   icon filename: SP - Blend Surfaces.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
-- id: SP - Shrinkwrap Bezier Patch
-  catalog: null
   tags:
     - bezier
     - surface
   testing: none
-  icon filename: SP - Shrinkwrap Bezier Patch.png
-  file: SP NodeLib.blend
+- id: SP - Shrinkwrap Bezier Patch
   type: modifier
   author: Romain Guimbal
+  catalog: null
+  file: SP NodeLib.blend
+  icon filename: SP - Shrinkwrap Bezier Patch.png
+  tags:
+    - bezier
+    - surface
+  testing: none
 - id: SP - Crop Patch to Point
+  type: modifier
+  author: Romain Guimbal
   catalog: trim
+  file: SP NodeLib.blend
+  icon filename: SP - Crop Patch to Point.png
   tags:
     - trim
     - bezier
     - surface
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Crop Patch to Point.png
+- id: SP - Raise or Lower Degree Bezier Patch
   type: modifier
   author: Romain Guimbal
-- id: SP - Raise or Lower Degree Bezier Patch
   catalog: convert
+  file: SP NodeLib.blend
+  icon filename: SP - Raise or Lower Degree Bezier Patch.png
   tags:
     - convert
     - bezier
     - surface
   testing: none
-  icon filename: SP - Raise or Lower Degree Bezier Patch.png
-  file: SP NodeLib.blend
+- id: SP - Displace Bezier Patch Control Grid
   type: modifier
   author: Romain Guimbal
-- id: SP - Displace Bezier Patch Control Grid
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Displace Bezier Patch Control Grid.png
   tags:
     - utility
     - transform
     - bezier
     - surface
   testing: none
-  icon filename: SP - Displace Bezier Patch Control Grid.png
-  file: SP NodeLib.blend
+- id: SP - Railed Bezier Surface
   type: modifier
   author: Romain Guimbal
-- id: SP - Railed Bezier Surface
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Railed Bezier Surface.png
   tags:
     - shape
     - surface
     - bezier
   testing: none
-  icon filename: SP - Railed Bezier Surface.png
-  file: SP NodeLib.blend
+- id: SP - Convert Flat Patch to Bezier Patch
   type: modifier
   author: Romain Guimbal
-- id: SP - Convert Flat Patch to Bezier Patch
   catalog: convert
+  file: SP NodeLib.blend
+  icon filename: SP - Convert Flat Patch to Bezier Patch.png
   tags:
     - convert
     - bezier
     - surface
   testing: none
-  icon filename: SP - Convert Flat Patch to Bezier Patch.png
-  file: SP NodeLib.blend
+- id: SP - Trim Patch with Segment
   type: modifier
   author: Romain Guimbal
-- id: SP - Trim Patch with Segment
   catalog: null
+  file: SP NodeLib.blend
+  icon filename: SP - Trim Patch with Segment.png
   tags:
     - bezier
     - surface
   testing: none
-  icon filename: SP - Trim Patch with Segment.png
-  file: SP NodeLib.blend
+- id: SP - Flatten Patch Side
   type: modifier
   author: Romain Guimbal
-- id: SP - Flatten Patch Side
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Flatten Patch Side.png
   tags:
     - utility
     - bezier
     - surface
   testing: none
-  icon filename: SP - Flatten Patch Side.png
-  file: SP NodeLib.blend
+- id: SP - Flatten Patch
   type: modifier
   author: Romain Guimbal
-- id: SP - Flatten Patch
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Flatten Patch.png
   tags:
     - utility
     - transform
     - bezier
     - surface
   testing: none
-  icon filename: SP - Flatten Patch.png
-  file: SP NodeLib.blend
+- id: SP - Reparametrize Bezier Patch
   type: modifier
   author: Romain Guimbal
-- id: SP - Reparametrize Bezier Patch
   catalog: rebuild
+  file: SP NodeLib.blend
+  icon filename: SP - Reparametrize Bezier Patch.png
   tags:
     - rebuild
     - bezier
     - surface
   testing: none
-  icon filename: SP - Reparametrize Bezier Patch.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Set Knot NURBS Patch
+  type: nodegroup
+  author: Romain Guimbal
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Set Knot NURBS Patch.png
   tags:
     - utility
     - set property
     - nurbs
     - surface
   testing: none
-  icon filename: SP - Set Knot NURBS Patch.png
-  file: SP NodeLib.blend
-  type: nodegroup
-  author: Romain Guimbal
 - id: SP - Continuity Analysis
+  type: modifier
+  author: Romain Guimbal
   catalog: analyse
-  tags:
-    - analyse
-    - nurbs
-    - surface
-  testing: none
   file: SP NodeLib.blend
   icon filename: SP - Continuity Analysis.png
-  type: modifier
-  author: Romain Guimbal
-- id: SP - Curvature Analysis
-  catalog: analyse
   tags:
     - analyse
     - nurbs
     - surface
   testing: none
-  icon filename: SP - Curvature Analysis.png
-  file: SP NodeLib.blend
+- id: SP - Curvature Analysis
   type: modifier
   author: Romain Guimbal
+  catalog: analyse
+  file: SP NodeLib.blend
+  icon filename: SP - Curvature Analysis.png
+  tags:
+    - analyse
+    - nurbs
+    - surface
+  testing: none
 - id: SP - Convert Contour
+  type: modifier
+  author: Romain Guimbal
   catalog: convert
+  file: SP NodeLib.blend
+  icon filename: SP - Convert Contour.png
   tags:
     - convert
     - nurbs
     - surface
   testing: none
-  icon filename: SP - Convert Contour.png
-  file: SP NodeLib.blend
+- id: SP - Interpolate Patch
   type: modifier
   author: Romain Guimbal
-- id: SP - Interpolate Patch
   catalog: rebuild
+  file: SP NodeLib.blend
+  icon filename: SP - Interpolate Patch.png
   tags:
     - rebuild
     - nurbs
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Interpolate Patch.png
+- id: SP - NURBS Weighting
   type: modifier
   author: Romain Guimbal
-- id: SP - NURBS Weighting
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - NURBS Weighting.png
   tags:
     - utility
     - set property
     - nurbs
     - surface
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - NURBS Weighting.png
+- id: SP - Fit Patch
   type: modifier
   author: Romain Guimbal
-- id: SP - Fit Patch
   catalog: rebuild
+  file: SP NodeLib.blend
+  icon filename: SP - Fit Patch.png
   tags:
     - rebuild
     - nurbs
     - surface
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Fit Patch.png
+- id: SP - Sweep
   type: modifier
   author: Romain Guimbal
-- id: SP - Sweep
   catalog: blend & fill
+  file: SP NodeLib.blend
+  icon filename: SP - Sweep.png
   tags:
     - nurbs
     - surface
   testing: none
-  icon filename: SP - Sweep.png
-  file: SP NodeLib.blend
+- id: SP - Insert Knot NURBS Patch
   type: modifier
   author: Romain Guimbal
-- id: SP - Insert Knot NURBS Patch
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Insert Knot NURBS Patch.png
   tags:
     - utility
     - nurbs
     - surface
   testing: none
-  icon filename: SP - Insert Knot NURBS Patch.png
-  file: SP NodeLib.blend
+- id: SP - Crop or Extend Patch
   type: modifier
   author: Romain Guimbal
-- id: SP - Crop or Extend Patch
   catalog: trim
+  file: SP NodeLib.blend
+  icon filename: SP - Crop or Extend Patch.png
   tags:
     - trim
     - nurbs
     - surface
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Crop or Extend Patch.png
+- id: SP - NURBS Patch Meshing
   type: modifier
   author: Romain Guimbal
-- id: SP - NURBS Patch Meshing
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - NURBS Patch Meshing.png
   tags:
     - shape
     - meshing
     - nurbs
     - surface
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - NURBS Patch Meshing.png
+- id: SP - Plot Distance from Mesh
   type: modifier
   author: Romain Guimbal
-- id: SP - Plot Distance from Mesh
   catalog: analyse
+  file: SP NodeLib.blend
+  icon filename: SP - Plot Distance from Mesh.png
   tags:
     - analyse
     - surface
   testing: none
-  icon filename: SP - Plot Distance from Mesh.png
-  file: SP NodeLib.blend
+- id: SP - Copy Geometry
   type: modifier
   author: Romain Guimbal
-- id: SP - Copy Geometry
   catalog: copy
+  file: SP NodeLib.blend
+  icon filename: SP - Copy Geometry.png
   tags:
     - copy
     - surface
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Copy Geometry.png
+- id: SP - Compare Mesh
   type: modifier
   author: Romain Guimbal
-- id: SP - Compare Mesh
   catalog: analyse
+  file: SP NodeLib.blend
+  icon filename: SP - Compare Mesh.png
   tags:
     - analyse
     - surface
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Compare Mesh.png
+- id: SP - Surface of Revolution Meshing
   type: modifier
   author: Romain Guimbal
-- id: SP - Surface of Revolution Meshing
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Surface of Revolution Meshing.png
   tags:
     - shape
     - meshing
     - surface
   testing: none
-  icon filename: SP - Surface of Revolution Meshing.png
-  file: SP NodeLib.blend
+- id: SP - Symmetrize
   type: modifier
   author: Romain Guimbal
-- id: SP - Symmetrize
   catalog: symmetry
+  file: SP NodeLib.blend
+  icon filename: SP - Symmetrize.png
   tags:
     - symmetry
     - surface
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Symmetrize.png
-  type: modifier
-  author: Romain Guimbal
 - id: SP_OT_explode_compound
-  catalog: null
-  icon filename: null
-  file: null
   type: operator
-  testing: none
   author: Romain Guimbal
+  catalog: null
+  file: null
+  icon filename: null
+  testing: none
 - id: SP - Isoparametric Curve
+  type: modifier
+  author: Romain Guimbal
   catalog: shape
-  tags:
-    - shape
-    - surface
-  testing: none
+  file: SP NodeLib.blend
   icon filename: SP - Isoparametric Curve.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
+  tags:
+    - shape
+    - surface
+  testing: none
 - id: SP - Surface of Extrusion Meshing
+  type: modifier
+  author: Romain Guimbal
   catalog: shape
-  tags:
-    - shape
-    - meshing
-    - surface
-  testing: none
+  file: SP NodeLib.blend
   icon filename: SP - Surface of Extrusion Meshing.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
-- id: SP - Spherical Meshing
-  catalog: shape
   tags:
     - shape
     - meshing
     - surface
   testing: none
-  icon filename: SP - Spherical Meshing.png
-  file: SP NodeLib.blend
+- id: SP - Spherical Meshing
   type: modifier
   author: Romain Guimbal
+  catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Spherical Meshing.png
+  tags:
+    - shape
+    - meshing
+    - surface
+  testing: none
 - id: SP - Adjust Revolution Sweep Angle
+  type: modifier
+  author: Romain Guimbal
   catalog: trim
+  file: SP NodeLib.blend
+  icon filename: SP - Adjust Revolution Sweep Angle.png
   tags:
     - trim
     - surface
     - revolution
   testing: none
-  icon filename: SP - Adjust Revolution Sweep Angle.png
-  file: SP NodeLib.blend
+- id: SP - Connect Flat Patch
   type: modifier
   author: Romain Guimbal
-- id: SP - Connect Flat Patch
   catalog: connect
+  file: SP NodeLib.blend
+  icon filename: SP - Connect Flat Patch.png
   tags:
     - connect
     - surface
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Connect Flat Patch.png
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Conical Meshing
+  type: modifier
+  author: Romain Guimbal
   catalog: shape
-  tags:
-    - shape
-    - meshing
-    - surface
-  testing: none
+  file: SP NodeLib.blend
   icon filename: SP - Conical Meshing.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
+  tags:
+    - shape
+    - meshing
+    - surface
+  testing: none
 - id: SP - Toroidal Meshing
+  type: modifier
+  author: Romain Guimbal
   catalog: shape
-  tags:
-    - shape
-    - meshing
-    - surface
-  testing: none
+  file: SP NodeLib.blend
   icon filename: SP - Toroidal Meshing.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
-- id: SP - Patch Normal to Side
-  catalog: shape
-  tags:
-    - shape
-    - surface
-  testing: none
-  icon filename: SP - Patch Normal to Side.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
-- id: SP - Cylindrical Meshing
-  catalog: shape
   tags:
     - shape
     - meshing
     - surface
   testing: none
-  icon filename: SP - Cylindrical Meshing.png
-  file: SP NodeLib.blend
+- id: SP - Patch Normal to Side
   type: modifier
   author: Romain Guimbal
-- id: SP - Fill Patch
-  catalog: blend & fill
+  catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Patch Normal to Side.png
   tags:
+    - shape
     - surface
   testing: none
+- id: SP - Cylindrical Meshing
+  type: modifier
+  author: Romain Guimbal
+  catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Cylindrical Meshing.png
+  tags:
+    - shape
+    - meshing
+    - surface
+  testing: none
+- id: SP - Fill Patch
+  type: modifier
+  author: Romain Guimbal
+  catalog: blend & fill
   file: SP NodeLib.blend
   icon filename: SP - Fill Patch.png
+  tags:
+    - surface
+  testing: none
+- id: SP - Square Fill
   type: modifier
   author: Romain Guimbal
-- id: SP - Square Fill
   catalog: blend & fill
+  file: SP NodeLib.blend
+  icon filename: SP - Square Fill.png
   tags:
     - surface
   testing: light
-  file: SP NodeLib.blend
-  icon filename: SP - Square Fill.png
+- id: SP - Transform UVMap
   type: modifier
   author: Romain Guimbal
-- id: SP - Transform UVMap
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Transform UVMap.png
   tags:
     - utility
     - transform
     - surface
   testing: none
-  icon filename: SP - Transform UVMap.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Cylinder Compound
+  type: modifier
+  author: Romain Guimbal
   catalog: shape
-  tags:
-    - shape
-    - solid
-    - compound
-  testing: none
+  file: SP NodeLib.blend
   icon filename: SP - Cylinder Compound.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
-- id: SP - Tubes Compound
-  catalog: shape
   tags:
     - shape
     - solid
     - compound
   testing: none
-  icon filename: SP - Tubes Compound.png
-  file: SP NodeLib.blend
+- id: SP - Tubes Compound
   type: modifier
   author: Romain Guimbal
-- id: SP - Pipe Compound
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Tubes Compound.png
+  tags:
+    - shape
+    - solid
+    - compound
+  testing: none
+- id: SP - Pipe Compound
+  type: modifier
+  author: Romain Guimbal
+  catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Pipe Compound.png
   tags:
     - shape
     - surface
     - compound
   testing: none
-  icon filename: SP - Pipe Compound.png
-  file: SP NodeLib.blend
+- id: SP - Slab Compound
   type: modifier
   author: Romain Guimbal
-- id: SP - Slab Compound
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Slab Compound.png
   tags:
     - shape
     - solid
     - compound
   testing: none
-  icon filename: SP - Slab Compound.png
-  file: SP NodeLib.blend
+- id: SP - Trim Bezier Patch
   type: modifier
   author: Romain Guimbal
-- id: SP - Trim Bezier Patch
   catalog: trim
+  file: SP NodeLib.blend
+  icon filename: SP - Trim Bezier Patch.png
   tags:
     - trim
     - compound
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Trim Bezier Patch.png
+- id: SP - Set Patch Instance Type
   type: modifier
   author: Romain Guimbal
-- id: SP - Set Patch Instance Type
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Set Patch Instance Type.png
   tags:
     - compound
   testing: none
-  icon filename: SP - Set Patch Instance Type.png
-  file: SP NodeLib.blend
+- id: SP - Extrude Compound
   type: modifier
   author: Romain Guimbal
-- id: SP - Extrude Compound
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Extrude Compound.png
   tags:
     - shape
     - compound
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Extrude Compound.png
+- id: SP - Copy Compound Nearest Edges
   type: modifier
   author: Romain Guimbal
-- id: SP - Copy Compound Nearest Edges
   catalog: copy
+  file: SP NodeLib.blend
+  icon filename: SP - Copy Compound Nearest Edges.png
   tags:
     - copy
     - compound
   testing: none
-  icon filename: SP - Copy Compound Nearest Edges.png
-  file: SP NodeLib.blend
+- id: SP - SubD to Compound
   type: modifier
   author: Romain Guimbal
-- id: SP - SubD to Compound
   catalog: convert
+  file: SP NodeLib.blend
+  icon filename: SP - SubD to Compound.png
   tags:
     - convert
     - compound
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - SubD to Compound.png
+- id: SP - Patch-Patch Intersection Curves
   type: modifier
   author: Romain Guimbal
-- id: SP - Patch-Patch Intersection Curves
   catalog: null
+  file: SP NodeLib.blend
+  icon filename: SP - Patch-Patch Intersection Curves.png
   tags:
     - compound
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Patch-Patch Intersection Curves.png
+- id: SP - Trim Bezier Patch as Compound
   type: modifier
   author: Romain Guimbal
-- id: SP - Trim Bezier Patch as Compound
   catalog: trim
+  file: SP NodeLib.blend
+  icon filename: SP - Trim Bezier Patch as Compound.png
   tags:
     - trim
     - compound
   testing: none
-  icon filename: SP - Trim Bezier Patch as Compound.png
-  file: SP NodeLib.blend
+- id: SP - Poly to Compound
   type: modifier
   author: Romain Guimbal
-- id: SP - Poly to Compound
   catalog: convert
+  file: SP NodeLib.blend
+  icon filename: SP - Poly to Compound.png
   tags:
     - convert
     - compound
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Poly to Compound.png
+- id: SP - Flip Compound Face
   type: modifier
   author: Romain Guimbal
-- id: SP - Flip Compound Face
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Flip Compound Face.png
   tags:
     - utility
     - compound
   testing: none
-  icon filename: SP - Flip Compound Face.png
-  file: SP NodeLib.blend
+- id: SP - NURBS to Bezier Patch
   type: modifier
   author: Romain Guimbal
-- id: SP - NURBS to Bezier Patch
   catalog: convert
+  file: SP NodeLib.blend
+  icon filename: SP - NURBS to Bezier Patch.png
   tags:
     - convert
     - compound
   testing: none
-  icon filename: SP - NURBS to Bezier Patch.png
-  file: SP NodeLib.blend
+- id: SP - Cable Compound
   type: modifier
   author: Romain Guimbal
-- id: SP - Cable Compound
   catalog: null
+  file: SP NodeLib.blend
+  icon filename: SP - Cable Compound.png
   tags:
     - compound
   testing: none
-  icon filename: SP - Cable Compound.png
-  file: SP NodeLib.blend
+- id: SP - Compound Meshing
   type: modifier
   author: Romain Guimbal
-- id: SP - Compound Meshing
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Compound Meshing.png
   tags:
     - shape
     - meshing
     - compound
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Compound Meshing.png
+- id: SP - Copy Compound Nearest Shapes
   type: modifier
   author: Romain Guimbal
-- id: SP - Copy Compound Nearest Shapes
   catalog: copy
+  file: SP NodeLib.blend
+  icon filename: SP - Copy Compound Nearest Shapes.png
   tags:
     - copy
     - compound
   testing: none
-  icon filename: SP - Copy Compound Nearest Shapes.png
-  file: SP NodeLib.blend
+- id: SP - Text to Compound
   type: modifier
   author: Romain Guimbal
-- id: SP - Text to Compound
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Text to Compound.png
   tags:
     - shape
     - compound
   testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Text to Compound.png
+- id: SP - Oblong Extrusion Compound
   type: modifier
   author: Romain Guimbal
-- id: SP - Oblong Extrusion Compound
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Oblong Extrusion Compound.png
   tags:
     - shape
     - solid
     - compound
   testing: none
-  icon filename: SP - Oblong Extrusion Compound.png
-  file: SP NodeLib.blend
+- id: SP - Split to Patches
   type: modifier
   author: Romain Guimbal
-- id: SP - Split to Patches
   catalog: convert
+  file: SP NodeLib.blend
+  icon filename: SP - Split to Patches.png
   tags:
     - convert
     - compound
   testing: none
-  icon filename: SP - Split to Patches.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Disc CP
-  catalog: shape
-  tags:
-    - shape
-    - compound
-  testing: none
-  icon filename: SP - Disc CP.png
-  file: SP NodeLib.blend
   type: modifier
   author: Romain Guimbal
-- id: SP - Interval Curves
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Disc CP.png
   tags:
     - shape
     - compound
   testing: none
+- id: SP - Interval Curves
+  type: modifier
+  author: Romain Guimbal
+  catalog: shape
   file: SP NodeLib.blend
   icon filename: SP - Interval Curves.png
+  tags:
+    - shape
+    - compound
+  testing: none
+- id: SP - Add Shape to Compound
   type: modifier
   author: Romain Guimbal
-- id: SP - Add Shape to Compound
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Add Shape to Compound.png
   tags:
     - utility
     - compound
   testing: none
-  icon filename: SP - Add Shape to Compound.png
-  file: SP NodeLib.blend
+- id: SP - Profile Revolution Compound
   type: modifier
   author: Romain Guimbal
-- id: SP - Profile Revolution Compound
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Profile Revolution Compound.png
   tags:
     - shape
     - surface
     - compound
   testing: none
-  icon filename: SP - Profile Revolution Compound.png
-  file: SP NodeLib.blend
+- id: SP - Frame Compound
   type: modifier
   author: Romain Guimbal
-- id: SP - Frame Compound
   catalog: shape
+  file: SP NodeLib.blend
+  icon filename: SP - Frame Compound.png
   tags:
     - shape
     - solid
     - compound
   testing: none
-  icon filename: SP - Frame Compound.png
-  file: SP NodeLib.blend
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Reorder Grid Index [Tool]
+  type: tool
+  author: Romain Guimbal
   catalog: utility
+  file: SP NodeLib.blend
+  icon filename: SP - Reorder Grid Index [Tool].png
   tags:
     - utility
     - index
     - tool
   testing: none
-  icon filename: SP - Reorder Grid Index [Tool].png
-  file: SP NodeLib.blend
-  type: tool
-  author: Romain Guimbal
 - id: SP - Trim Bezier Patches as Compound
+  type: modifier
+  author: Romain Guimbal
   catalog: trim
   file: SP NodeLib.blend
-  type: modifier
   tags:
     - compound
     - trim
     - bezier
-  author: Romain Guimbal
 - id: SP - Curvatures Probe
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: Principal curvature.blend
   tags:
     - analyse
     - surface
   testing: none
-  file: Principal curvature.blend
-  type: object
-  author: Romain Guimbal
 - id: FlatPatch
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Curve and FlatPatch.blend
   tags:
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
-  type: object
-  author: Romain Guimbal
 - id: PsychoCurve
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Curve and FlatPatch.blend
   tags:
     - curve
     - flat
   testing: none
-  file: SP - Curve and FlatPatch.blend
+- id: Bezier Patch
   type: object
   author: Romain Guimbal
-- id: Bezier Patch
   catalog: null
+  file: SP - Bezier surface.blend
   tags:
     - bezier
     - surface
   testing: none
-  file: SP - Bezier surface.blend
+- id: Internal Curve For Patch
   type: object
   author: Romain Guimbal
-- id: Internal Curve For Patch
   catalog: null
+  file: SP - Bezier surface.blend
   tags:
     - bezier
     - curve
     - surface
   testing: none
-  file: SP - Bezier surface.blend
+- id: NURBS Patch
   type: object
   author: Romain Guimbal
-- id: NURBS Patch
   catalog: null
+  file: SP - NURBS.blend
   tags:
     - nurbs
     - surface
   testing: none
-  file: SP - NURBS.blend
-  type: object
-  author: Romain Guimbal
 - id: Compound
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
     - preset
   testing: none
-  file: SP - Shapes presets.blend
-  type: object
-  author: Romain Guimbal
 - id: Text Compound
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
   testing: none
-  file: SP - Shapes presets.blend
-  type: object
-  author: Romain Guimbal
 - id: Quadratic Dome
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
   testing: none
-  file: SP - Shapes presets.blend
-  type: object
-  author: Romain Guimbal
 - id: Cubic Dome
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
   testing: none
-  file: SP - Shapes presets.blend
-  type: object
-  author: Romain Guimbal
 - id: Torus
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
   testing: none
-  file: SP - Shapes presets.blend
-  type: object
-  author: Romain Guimbal
 - id: Sphere
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
   testing: none
-  file: SP - Shapes presets.blend
-  type: object
-  author: Romain Guimbal
 - id: Cone
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
     - preset
   testing: none
-  file: SP - Shapes presets.blend
-  type: object
-  author: Romain Guimbal
 - id: Cube
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
     - preset
   testing: none
-  file: SP - Shapes presets.blend
-  type: object
-  author: Romain Guimbal
 - id: Cylinder
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
     - preset
   testing: none
-  file: SP - Shapes presets.blend
-  type: object
-  author: Romain Guimbal
 - id: Tube
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
     - preset
   testing: none
-  file: SP - Shapes presets.blend
-  type: object
-  author: Romain Guimbal
 - id: Slab
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
     - preset
   testing: none
-  file: SP - Shapes presets.blend
-  type: object
-  author: Romain Guimbal
 - id: Frame
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
     - preset
   testing: none
-  file: SP - Shapes presets.blend
-  type: object
-  author: Romain Guimbal
 - id: Oblong Tube
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
   testing: none
-  file: SP - Shapes presets.blend
-  type: object
-  author: Romain Guimbal
 - id: Oblong Slab
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
     - preset
   testing: none
-  file: SP - Shapes presets.blend
-  type: object
-  author: Romain Guimbal
 - id: Revolution
+  type: object
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
     - preset
   testing: none
-  file: SP - Shapes presets.blend
-  type: object
-  author: Romain Guimbal
 - id: Cable
-  catalog: null
-  tags:
-    - shape
-    - preset
-  testing: none
-  file: SP - Shapes presets.blend
   type: object
   author: Romain Guimbal
+  catalog: null
+  file: SP - Shapes presets.blend
+  tags:
+    - shape
+    - preset
+  testing: none
 - id: Corner
+  type: collection
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
     - preset
   testing: none
-  file: SP - Shapes presets.blend
-  type: collection
-  author: Romain Guimbal
 - id: Step
+  type: collection
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
     - preset
   testing: none
-  file: SP - Shapes presets.blend
-  type: collection
-  author: Romain Guimbal
 - id: Thick Arch
+  type: collection
+  author: Romain Guimbal
   catalog: null
+  file: SP - Shapes presets.blend
   tags:
     - shape
     - preset
   testing: none
-  file: SP - Shapes presets.blend
-  type: collection
-  author: Romain Guimbal
 - id: SP - Flat Noodle
   type: modifier
-  file: SP NodeLib.blend
+  author: Romain Guimbal
   catalog: shape
-  testing: none
+  file: SP NodeLib.blend
   tags:
     - curve
     - flat
     - shape
-  author: Romain Guimbal
+  testing: none

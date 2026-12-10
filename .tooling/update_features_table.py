@@ -21,55 +21,25 @@ TYPE_KEY = "  type:"
 UNSCANNED_TYPES = ("object", "collection")
 
 
-def scan_files():
-    """Map a node group name to the files owning it locally.
-
-    Returns ({name: {file name: is marked as an asset}}, names only seen linked).
-    """
-    owners = {}
+def scan_lib():
+    """Return the node group names owned by the lib, and those only seen linked."""
+    owned = set()
     linked = set()
 
     try:
         bpy.ops.wm.open_mainfile(filepath=str(LIB_PATH), load_ui=False)
     except RuntimeError as error:
         print(f"  ! {LIB_PATH.name}: cannot open ({error})")
-        return
+        return set(), set()
 
-    local_count = 0
     for node_group in bpy.data.node_groups:
         if node_group.library is not None:  # linked from another file
             linked.add(node_group.name)
-            continue
-        local_count += 1
-        owners.setdefault(node_group.name, {})[LIB_PATH.name] = (
-            node_group.asset_data is not None
-        )
-    print(f"  {LIB_PATH.name}: {local_count} local node groups")
+        else:
+            owned.add(node_group.name)
+    print(f"  {LIB_PATH.name}: {len(owned)} local node groups")
 
-    return owners, linked
-
-
-def pick_file(asset_id, candidates, current):
-    """Choose the file that owns the asset.
-
-    Prefers the file already recorded in the table, then a curated file (the
-    experiments and tests also hold copies of the assets but are not where they
-    belong), then a file where the node group is marked as an asset.
-    """
-    if not candidates:
-        return None
-    best = sorted(
-        candidates,
-        key=lambda name: (
-            name != current,
-            not name.startswith("SP"),
-            not candidates[name],
-            name,
-        ),
-    )
-    if len(best) > 1:
-        print(f"  ? {asset_id}: found in {best}, took {best[0]}")
-    return best[0]
+    return owned, linked
 
 
 def split_entries(lines):
@@ -92,7 +62,7 @@ def yaml_value(text):
     return text
 
 
-def update_table(owners):
+def update_table(owned):
     text = TABLE_PATH.read_bytes().decode("utf-8")
     eol = "\r\n" if "\r\n" in text else "\n"
     lines = text.split(eol)
@@ -121,13 +91,7 @@ def update_table(owners):
             ),
             None,
         )
-        current = None
-        if key_index is not None:
-            current = lines[key_index][len(FILE_KEY) :].strip().strip('"')
-            if current == "null":
-                current = None
-
-        file_name = pick_file(asset_id, owners.get(asset_id, {}), current)
+        file_name = LIB_PATH.name if asset_id in owned else None
         if file_name is None:
             missing.append(asset_id)
         else:
@@ -154,9 +118,9 @@ def update_table(owners):
 
 if __name__ == "__main__":
     print(f"Scanning {REPO_ROOT}")
-    owners, linked = scan_files()
+    owned, linked = scan_lib()
 
-    found, missing = update_table(owners)
+    found, missing = update_table(owned)
 
     print(f"\nWrote {TABLE_PATH}")
     print(f"{found} assets located")
