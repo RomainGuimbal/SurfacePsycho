@@ -1,14 +1,4 @@
 """Fill the `file:` column of docs/features_table.yaml.
-
-Every .blend file at the top level of the quest folder is opened to record the
-node groups it owns locally (node groups linked from another file are ignored).
-Each node group asset of the table then gets the name of the file it lives in, or
-`null` when no file owns it. Object and collection assets are skipped: their
-`file:` is set by hand.
-
-Run with:
-    blender --background --factory-startup --disable-autoexec \
-        --python .tooling/update_features_table.py
 """
 
 from pathlib import Path
@@ -19,8 +9,8 @@ import bpy
 
 SCRIPT_PATH = Path(__file__).resolve()
 REPO_ROOT = SCRIPT_PATH.parent.parent  # surfacepsycho/
-QUEST_ROOT = REPO_ROOT.parent  # folder holding the source .blend files
 TABLE_PATH = REPO_ROOT / "docs" / "features_table.yaml"
+LIB_PATH = REPO_ROOT / "SP NodeLib.blend"
 
 ID_PREFIX = "- id: "
 FILE_KEY = "  file:"
@@ -39,23 +29,22 @@ def scan_files():
     owners = {}
     linked = set()
 
-    for blend_path in sorted(QUEST_ROOT.glob("*.blend")):
-        try:
-            bpy.ops.wm.open_mainfile(filepath=str(blend_path), load_ui=False)
-        except RuntimeError as error:
-            print(f"  ! {blend_path.name}: cannot open ({error})")
-            continue
+    try:
+        bpy.ops.wm.open_mainfile(filepath=str(LIB_PATH), load_ui=False)
+    except RuntimeError as error:
+        print(f"  ! {LIB_PATH.name}: cannot open ({error})")
+        return
 
-        local_count = 0
-        for node_group in bpy.data.node_groups:
-            if node_group.library is not None:  # linked from another file
-                linked.add(node_group.name)
-                continue
-            local_count += 1
-            owners.setdefault(node_group.name, {})[blend_path.name] = (
-                node_group.asset_data is not None
-            )
-        print(f"  {blend_path.name}: {local_count} local node groups")
+    local_count = 0
+    for node_group in bpy.data.node_groups:
+        if node_group.library is not None:  # linked from another file
+            linked.add(node_group.name)
+            continue
+        local_count += 1
+        owners.setdefault(node_group.name, {})[LIB_PATH.name] = (
+            node_group.asset_data is not None
+        )
+    print(f"  {LIB_PATH.name}: {local_count} local node groups")
 
     return owners, linked
 
@@ -164,7 +153,7 @@ def update_table(owners):
 ################################
 
 if __name__ == "__main__":
-    print(f"Scanning {QUEST_ROOT}")
+    print(f"Scanning {REPO_ROOT}")
     owners, linked = scan_files()
 
     found, missing = update_table(owners)

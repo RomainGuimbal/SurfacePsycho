@@ -255,17 +255,6 @@
   file: SP NodeLib.blend
   type: nodegroup
   author: Romain Guimbal
-- id: SP - Plot Curve Torsion
-  catalog: analyse
-  tags:
-    - analyse
-    - curve
-    - flat
-  testing: none
-  file: SP NodeLib.blend
-  icon filename: SP - Plot Curve Torsion.png
-  type: modifier
-  author: Romain Guimbal
 - id: SP - Sample Curve Per Degree
   catalog: rebuild
   tags:
