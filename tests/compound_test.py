@@ -1,12 +1,11 @@
 # Test plan :
-# - 1. Two plain mesh objects, then object.sp_mesh_to_compound: nothing happens. The
-#      operator only acts on objects whose SP type is None, and sp_type_of_object
-#      reports SP_obj_type.INVALID for a plain mesh, so both are left without any
-#      modifier and no collection is created.
-# - 2. Apply the two modifiers that operator adds (Poly to Compound, then Compound
-#      Meshing) by hand: each object becomes its own compound, and exploding it gives
-#      one patch per polygon of its mesh. Two objects in the selection give two
-#      compounds, not one compound holding both.
+# - 1. Two plain mesh objects, then object.sp_mesh_to_compound: each one gets the two
+#      modifiers that make a compound (Poly to Compound, then Compound Meshing pinned)
+#      and reports SP_obj_type.COMPOUND. The mesh data is untouched. An object that
+#      already is an SP compound is skipped, so running it twice adds nothing.
+# - 2. Each compound is its own object, and exploding it gives one patch per polygon
+#      of its mesh. Two objects in the selection give two compounds, not one compound
+#      holding both.
 # - 3. object.sp_explode_compound on those compounds puts one patch per polygon in a
 #      collection named after the compound. Each patch carries the world matrix of the
 #      object it comes from and the same bounding box dimensions, so the explosion is
@@ -32,11 +31,13 @@ except ImportError:
     from sp_test_env import bpy, clear_scene, reset_last_used_options
 
 from surfacepsycho.common.enums import SP_obj_type
-from surfacepsycho.common.modifier_utils import add_modifier_asset, get_modifier_value
+from surfacepsycho.common.modifier_utils import get_modifier_value
 from surfacepsycho.common.utils import sp_type_of_object
 
 MESH_TO_COMPOUND = "object.sp_mesh_to_compound"
 EXPLODE_COMPOUND = "object.sp_explode_compound"
+POLY_TO_COMPOUND = "SP - Poly to Compound"
+COMPOUND_MESHING = "SP - Compound Meshing"
 
 
 def add_mesh_object(name, vertices, faces, location=(0.0, 0.0, 0.0), rotation_z=0.0):
@@ -85,16 +86,12 @@ def select_only(*objects):
     bpy.context.view_layer.objects.active = objects[0]
 
 
-def make_compound(obj):
-    """The two modifiers object.sp_mesh_to_compound should add.
-
-    Its type test never passes (see the first test), so every other test of this file
-    builds the compound by hand and only explode_compound runs as the user would run it.
-    """
-    add_modifier_asset(obj, "SP - Poly to Compound", append=True)
-    add_modifier_asset(obj, "SP - Compound Meshing", pin=True, append=True)
+def make_compound(*objects):
+    """Turn plain meshes into compounds with the operator the panel calls."""
+    select_only(*objects)
+    bpy.ops.object.sp_mesh_to_compound()
     bpy.context.view_layer.update()
-    return obj
+    return objects[0] if len(objects) == 1 else objects
 
 
 def exploded_patches(compound_name):
@@ -110,30 +107,41 @@ class CompoundTest(unittest.TestCase):
         reset_last_used_options(MESH_TO_COMPOUND)
         reset_last_used_options(EXPLODE_COMPOUND)
 
-    def test_mesh_to_compound_leaves_plain_meshes_untouched(self):
+    def test_mesh_to_compound_turns_each_plain_mesh_into_a_compound(self):
         quad = add_quad("Quad", 1.0, 1.0)
         pair = add_pair("Pair")
         select_only(quad, pair)
-        # KNOWN DEFECT: the operator only acts on objects whose SP type is None and a plain
-        # mesh reports INVALID, so it adds nothing and still answers FINISHED. Fixing it
-        # makes this test fail, which is the point.
         self.assertEqual(sp_type_of_object(quad), SP_obj_type.INVALID)
 
         result = bpy.ops.object.sp_mesh_to_compound()
 
         self.assertEqual(result, {"FINISHED"})
         for obj in (quad, pair):
-            self.assertEqual(list(obj.modifiers), [])
-            self.assertEqual(sp_type_of_object(obj), SP_obj_type.INVALID)
+            self.assertEqual(
+                [m.node_group.name for m in obj.modifiers],
+                [POLY_TO_COMPOUND, COMPOUND_MESHING],
+            )
+            self.assertTrue(obj.modifiers[-1].use_pin_to_last)
+            self.assertEqual(sp_type_of_object(obj), SP_obj_type.COMPOUND)
+        # The compound lives in the modifiers only: the mesh data is untouched.
         self.assertEqual(len(quad.data.polygons), 1)
         self.assertEqual(len(pair.data.polygons), 2)
-        self.assertEqual(len(bpy.data.collections), 0)
+
+    def test_mesh_to_compound_skips_objects_that_already_are_sp(self):
+        quad = add_quad("Quad", 1.0, 1.0)
+        make_compound(quad)
+        self.assertEqual(sp_type_of_object(quad), SP_obj_type.COMPOUND)
+
+        select_only(quad)
+        bpy.ops.object.sp_mesh_to_compound()
+
+        self.assertEqual(len(quad.modifiers), 2)
 
     def test_each_polygon_of_a_mesh_becomes_its_own_patch(self):
         pair = add_pair("Pair")
         quad = add_quad("Quad", 1.0, 1.0)
+        make_compound(pair, quad)
         for obj in (pair, quad):
-            make_compound(obj)
             self.assertEqual(sp_type_of_object(obj), SP_obj_type.COMPOUND)
 
         select_only(pair, quad)
@@ -161,8 +169,9 @@ class CompoundTest(unittest.TestCase):
             obj.name: (obj.matrix_world.copy(), tuple(obj.dimensions))
             for obj in (rect, square)
         }
+        make_compound(rect, square)
         for obj in (rect, square):
-            make_compound(obj)
+            self.assertEqual(sp_type_of_object(obj), SP_obj_type.COMPOUND)
         select_only(rect, square)
 
         bpy.ops.object.sp_explode_compound(keep_original=True)

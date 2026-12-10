@@ -1411,14 +1411,14 @@ class SP_OT_mesh_to_compound(Operator):
 
     def execute(self, context):
         for o in context.selected_objects:
-            if o.type == "MESH" and sp_type_of_object(o) == None:
+            if o.type == "MESH" and sp_type_of_object(o) is SP_obj_type.INVALID:
                 add_modifier_asset(o, "SP - Poly to Compound", append=True)
                 add_modifier_asset(o, "SP - Compound Meshing", pin=True, append=True)
         return {"FINISHED"}
 
     def invoke(self, context, event):
         for o in context.selected_objects:
-            if o.type == "MESH" and sp_type_of_object(o) == None:
+            if o.type == "MESH" and sp_type_of_object(o) is SP_obj_type.INVALID:
                 ob = o.evaluated_get(context.evaluated_depsgraph_get())
                 if len(ob.data.polygons) > 5000:
                     return context.window_manager.invoke_props_dialog(self)
