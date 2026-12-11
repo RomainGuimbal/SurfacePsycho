@@ -64,3 +64,39 @@ class SPPrepareNURBSCurveEval(CustomGeometryGroup):
         switch_1 >> parametric_space_support
         integer_math >> t_count
         sample_index >> t
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Boolean Math": ("FunctionNodeBooleanMath", (144.21, -61.99), "Frame.003", (("Boolean", "Boolean Math.003", "Boolean"), ("Boolean#1", "Reroute", "Output"), )),
+            "Boolean Math.003": ("FunctionNodeBooleanMath", (30.03, -40.04), "Frame.003", (("Boolean", "Reroute.021", "Output"), )),
+            "Clamp": ("ShaderNodeClamp", (212.07, -293.06), "Frame.004", (("Max", "Reroute.004", "Output"), ("Min", "Reroute.005", "Output"), ("Value", "Reroute.003", "Output"), )),
+            "Domain Size": ("GeometryNodeAttributeDomainSize", (-432.57, 102.51), None, (("Geometry", "Group Input", "Control Geom"), )),
+            "Frame": ("NodeFrame", (255.71, -67.15), None, ()),
+            "Frame.003": ("NodeFrame", (-221.82, -112.94), None, ()),
+            "Frame.004": ("NodeFrame", (29.12, -299.08), None, ()),
+            "Group": ("GeometryNodeGroup", (-155.36, 193.56), None, (("CP Count", "Domain Size", "Point Count"), ("Clamped", "Group Input", "Clamped"), ("Cyclic", "Group Input", "Cyclic"), ("Degree", "Group Input", "Degree"), )),
+            "Group Input": ("NodeGroupInput", (-758.96, 31.38), None, ()),
+            "Group Output": ("NodeGroupOutput", (1015.12, -69.14), None, (("CP index", "Integer Math", "Value"), ("Parametric space support", "Switch.004", "Output"), ("Virtual CP Count", "Group", "Virtual CP Count"), ("t", "Sample Index.003", "Value"), ("t count", "Integer Math.001", "Value"), ("t index", "Reroute.018", "Output"), )),
+            "Index": ("GeometryNodeInputIndex", (30.34, -44.57), "Frame.004", ()),
+            "Index.001": ("GeometryNodeInputIndex", (708.89, -258.68), "Frame.004", ()),
+            "Integer Math": ("FunctionNodeIntegerMath", (696.68, 126.51), None, (("Value", "Reroute.016", "Output"), ("Value#1", "Domain Size", "Point Count"), )),
+            "Integer Math.001": ("FunctionNodeIntegerMath", (256.75, -86.87), "Frame.003", (("Value", "Boolean Math", "Boolean"), ("Value#1", "Reroute.026", "Output"), )),
+            "Map Range.001": ("ShaderNodeMapRange", (213.69, -36.11), "Frame.004", (("From Max", "Reroute.026", "Output"), ("To Max", "Group Input", "Max Parameter"), ("To Min", "Group Input", "Min Parameter"), ("Value", "Index", "Index"), )),
+            "Map Range.003": ("ShaderNodeMapRange", (218.77, -457.76), "Frame.004", (("To Max", "Reroute.004", "Output"), ("To Min", "Reroute.005", "Output"), ("Value", "Reroute.003", "Output"), )),
+            "Mesh Circle": ("GeometryNodeMeshCircle", (31.84, -84.78), "Frame", (("Vertices", "Integer Math.001", "Value"), )),
+            "Mesh Line": ("GeometryNodeMeshLine", (30.38, -45.27), "Frame", (("Count", "Integer Math.001", "Value"), )),
+            "Reroute": ("NodeReroute", (37.6, -80.52), "Frame.003", (("Input", "Group Input", "Use Custom t"), )),
+            "Reroute.003": ("NodeReroute", (58.4, -425.6), "Frame.004", (("Input", "Group Input", "Custom t"), )),
+            "Reroute.004": ("NodeReroute", (44.9, -462.29), "Frame.004", (("Input", "Group Input", "Max Parameter"), )),
+            "Reroute.005": ("NodeReroute", (51.34, -442.87), "Frame.004", (("Input", "Group Input", "Min Parameter"), )),
+            "Reroute.016": ("NodeReroute", (583.24, 208.97), None, (("Input", "SP - Grid Coordinates", "Index U"), )),
+            "Reroute.018": ("NodeReroute", (578.25, 175.63), None, (("Input", "SP - Grid Coordinates", "Index V"), )),
+            "Reroute.021": ("NodeReroute", (-234.64, -94.18), None, (("Input", "Group Input", "Cyclic"), )),
+            "Reroute.026": ("NodeReroute", (37.81, -103.03), "Frame.003", (("Input", "Group Input", "Resolution"), )),
+            "SP - Grid Coordinates": ("GeometryNodeGroup", (275.75, 366.34), None, (("U Count", "Group", "Virtual CP Count"), )),
+            "Sample Index.003": ("GeometryNodeSampleIndex", (702.67, -48.89), "Frame.004", (("Geometry", "Switch.004", "Output"), ("Index", "Index.001", "Index"), ("Value", "Switch", "Output"), )),
+            "Switch": ("GeometryNodeSwitch", (518.36, -374.78), "Frame.004", (("False", "Switch.003", "Output"), ("Switch", "Group Input", "Switch"), ("True", "Map Range.003", "Result"), )),
+            "Switch.003": ("GeometryNodeSwitch", (413.99, -79.1), "Frame.004", (("False", "Map Range.001", "Result"), ("Switch", "Reroute", "Output"), ("True", "Clamp", "Result"), )),
+            "Switch.004": ("GeometryNodeSwitch", (490.14, -4.74), None, (("False", "Mesh Line", "Mesh"), ("Switch", "Reroute.021", "Output"), ("True", "Mesh Circle", "Mesh"), )),
+        }

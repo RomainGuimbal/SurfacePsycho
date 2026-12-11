@@ -55,3 +55,43 @@ class SPNearestPointOnBezierPatchIteration(CustomGeometryGroup):
 
         combine_xyz >> step
         sp_evaluate_bezier_patch_loop.o.position >> position
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Combine XYZ.001": ("ShaderNodeCombineXYZ", (1857.32, -416.84), "Frame.010", (("X", "Group.002", "a"), ("Y", "Group.002", "b"), )),
+            "Frame": ("NodeFrame", (662.89, -438.04), "Frame.010", ()),
+            "Frame.001": ("NodeFrame", (413.26, -64.35), "Frame", ()),
+            "Frame.002": ("NodeFrame", (1223.01, -388.59), "Frame.010", ()),
+            "Frame.003": ("NodeFrame", (670.31, -30.18), "Frame.010", ()),
+            "Frame.010": ("NodeFrame", (-923.89, 329.86), None, ()),
+            "Group": ("GeometryNodeGroup", (133.01, -456.37), "Frame.010", (("Control Geom", "Reroute.002", "Output"), ("U Count", "Reroute.001", "Output"), ("UV Mesh", "Reroute.003", "Output"), ("V Count", "Reroute.004", "Output"), )),
+            "Group Input": ("NodeGroupInput", (-1230.13, -121.24), None, ()),
+            "Group Output": ("NodeGroupOutput", (1219.52, -145.75), None, (("Normal", "Vector Math.030", "Vector"), ("Position", "Group.019", "Position"), ("Step", "Combine XYZ.001", "Vector"), )),
+            "Group.002": ("GeometryNodeGroup", (271.7, -37.1), "Frame.002", (("a", "Group.004", "a"), ("b", "Group.004", "b"), ("c", "Group.004", "c"), ("d", "Group.004", "d"), ("x", "Math.005", "Value"), ("y", "Math.006", "Value"), )),
+            "Group.004": ("GeometryNodeGroup", (30.35, -36.09), "Frame.002", (("a", "Reroute.005", "Output"), ("b", "Reroute.007", "Output"), ("c", "Reroute.008", "Output"), ("d", "Reroute.006", "Output"), )),
+            "Group.019": ("GeometryNodeGroup", (149.01, -198.3), "Frame.010", (("Control Grid", "Reroute.002", "Output"), ("U Count", "Reroute.001", "Output"), ("UV Space Geometry", "Reroute.003", "Output"), ("V Count", "Reroute.004", "Output"), )),
+            "Math.001": ("ShaderNodeMath", (218.86, -67.95), "Frame", (("Value", "Vector Math", "Value"), ("Value#1", "Vector Math.001", "Value"), )),
+            "Math.002": ("ShaderNodeMath", (211.2, -208.26), "Frame", (("Value", "Vector Math.004", "Value"), ("Value#1", "Vector Math.003", "Value"), )),
+            "Math.003": ("ShaderNodeMath", (212.05, -138.22), "Frame", (("Value", "Vector Math.005", "Value"), ("Value#1", "Vector Math.006", "Value"), )),
+            "Math.005": ("ShaderNodeMath", (208.56, -82.41), "Frame.003", (("Value#1", "Vector Math.007", "Value"), )),
+            "Math.006": ("ShaderNodeMath", (205.15, -240.88), "Frame.003", (("Value#1", "Vector Math.008", "Value"), )),
+            "Reroute.001": ("NodeReroute", (41.95, -393.35), "Frame.010", (("Input", "Group Input", "U Count"), )),
+            "Reroute.002": ("NodeReroute", (45.84, -370.5), "Frame.010", (("Input", "Group Input", "Control Geom"), )),
+            "Reroute.003": ("NodeReroute", (35.21, -455.38), "Frame.010", (("Input", "Group Input", "To Project"), )),
+            "Reroute.004": ("NodeReroute", (37.75, -416.25), "Frame.010", (("Input", "Group Input", "V Count"), )),
+            "Reroute.005": ("NodeReroute", (35.21, -35.21), "Frame.001", (("Input", "Math.001", "Value"), )),
+            "Reroute.006": ("NodeReroute", (35.21, -136.88), "Frame.001", (("Input", "Math.002", "Value"), )),
+            "Reroute.007": ("NodeReroute", (35.21, -69.1), "Frame.001", (("Input", "Math.003", "Value"), )),
+            "Reroute.008": ("NodeReroute", (35.21, -102.99), "Frame.001", (("Input", "Math.003", "Value"), )),
+            "Vector Math": ("ShaderNodeVectorMath", (30.19, -40.11), "Frame", (("Vector", "Group", "Su"), ("Vector#1", "Group", "Su"), )),
+            "Vector Math.001": ("ShaderNodeVectorMath", (30.19, -76.34), "Frame", (("Vector", "Vector Math.002", "Vector"), ("Vector#1", "Group", "Suu"), )),
+            "Vector Math.002": ("ShaderNodeVectorMath", (412.15, -312.23), "Frame.010", (("Vector", "Group.019", "Position"), ("Vector#1", "Group Input", "Target Position"), )),
+            "Vector Math.003": ("ShaderNodeVectorMath", (30.19, -221.25), "Frame", (("Vector", "Group", "Sv"), ("Vector#1", "Group", "Sv"), )),
+            "Vector Math.004": ("ShaderNodeVectorMath", (30.19, -185.02), "Frame", (("Vector", "Vector Math.002", "Vector"), ("Vector#1", "Group", "Svv"), )),
+            "Vector Math.005": ("ShaderNodeVectorMath", (30.19, -112.57), "Frame", (("Vector", "Group", "Su"), ("Vector#1", "Group", "Sv"), )),
+            "Vector Math.006": ("ShaderNodeVectorMath", (30.19, -148.8), "Frame", (("Vector", "Vector Math.002", "Vector"), ("Vector#1", "Group", "Suv"), )),
+            "Vector Math.007": ("ShaderNodeVectorMath", (34.09, -36.15), "Frame.003", (("Vector", "Vector Math.002", "Vector"), ("Vector#1", "Group", "Su"), )),
+            "Vector Math.008": ("ShaderNodeVectorMath", (30.41, -185.26), "Frame.003", (("Vector", "Vector Math.002", "Vector"), ("Vector#1", "Group", "Sv"), )),
+            "Vector Math.030": ("ShaderNodeVectorMath", (442.64, -668.29), "Frame.010", (("Vector", "Group", "Su"), ("Vector#1", "Group", "Sv"), )),
+        }

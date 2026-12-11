@@ -23,3 +23,16 @@ class SPProjectOnNormalPlane(CustomGeometryGroup):
         vector_math * vector_math.dot(vector) >> projected_vector
 
         vector_math >> normalized_vector
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Group Input": ("NodeGroupInput", (-583.64, 0.0), None, ()),
+            "Group Output": ("NodeGroupOutput", (591.36, 52.38), None, (("Normalized Vector", "Vector Math.017", "Vector"), ("Projected Vector", "Vector Math.019", "Vector"), )),
+            "Reroute.002": ("NodeReroute", (-346.42, 10.84), None, (("Input", "Group Input", "Normal"), )),
+            "Vector Math.015": ("ShaderNodeVectorMath", (-293.52, -9.86), None, (("Vector", "Reroute.002", "Output"), ("Vector#1", "Group Input", "Vector"), )),
+            "Vector Math.016": ("ShaderNodeVectorMath", (-140.88, -10.23), None, (("Vector", "Vector Math.015", "Vector"), )),
+            "Vector Math.017": ("ShaderNodeVectorMath", (22.25, 13.48), None, (("Vector", "Reroute.002", "Output"), ("Vector#1", "Vector Math.016", "Vector"), )),
+            "Vector Math.018": ("ShaderNodeVectorMath", (191.62, -32.05), None, (("Vector", "Vector Math.017", "Vector"), ("Vector#1", "Group Input", "Vector"), )),
+            "Vector Math.019": ("ShaderNodeVectorMath", (385.69, -2.87), None, (("Scale", "Vector Math.018", "Value"), ("Vector", "Vector Math.017", "Vector"), )),
+        }

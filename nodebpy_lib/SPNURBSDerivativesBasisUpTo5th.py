@@ -65,3 +65,35 @@ class SPNURBSDerivativesBasisUpTo5th(CustomGeometryGroup):
         sp_prepare_nurbs_curve_eval.o.t_index >> t_index
         sp_prepare_nurbs_curve_eval.o.parametric_space_support >> parametric_space_support
         points >> basis_support
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Boolean Math": ("FunctionNodeBooleanMath", (209.0, -171.69), "Frame.002", (("Boolean", "Compare.001", "Result"), ("Boolean#1", "Named Attribute", "Exists"), )),
+            "Compare.001": ("FunctionNodeCompare", (35.78, -178.85), "Frame.002", (("A", "Named Attribute", "Attribute"), )),
+            "Frame.001": ("NodeFrame", (176.6, 89.28), None, ()),
+            "Frame.002": ("NodeFrame", (380.65, 78.39), None, ()),
+            "Group Input": ("NodeGroupInput", (-542.6, 601.58), None, ()),
+            "Group Output": ("NodeGroupOutput", (1617.31, 588.61), None, (("Basis support", "Points", "Points"), ("CP", "Group Input", "CP"), ("CP Count", "Group.003", "Virtual CP Count"), ("CP Index", "Group.003", "CP index"), ("N", "Math.002", "Value"), ("N'", "Math", "Value"), ("N''", "Math.001", "Value"), ("N'''", "Math.003", "Value"), ("N''''", "Math.004", "Value"), ("Parametric space support", "Group.003", "Parametric space support"), ("t Index", "Group.003", "t index"), )),
+            "Group.003": ("GeometryNodeGroup", (-149.29, 577.7), None, (("Clamped", "Group Input", "Clamped"), ("Control Geom", "Group Input", "CP"), ("Custom t", "Group Input", "Custom t"), ("Cyclic", "Group Input", "Cyclic"), ("Degree", "Group Input", "Degree"), ("Max Parameter", "Group Input", "Max Parameter"), ("Min Parameter", "Group Input", "Min Parameter"), ("Resolution", "Group Input", "Resolution"), ("Use Custom t", "Group Input", "Use Custom t"), )),
+            "Group.005": ("GeometryNodeGroup", (723.94, 400.72), None, (("CP Count", "Group.003", "Virtual CP Count"), ("Degree", "Group Input", "Degree"), ("Knot", "Group Input", "Knot"), ("Max Parameter", "Group Input", "Max Parameter"), ("t", "Group.003", "t"), ("t Count", "Group.003", "t count"), )),
+            "Integer Math.002": ("FunctionNodeIntegerMath", (310.71, 437.54), None, (("Value", "Group.003", "Virtual CP Count"), ("Value#1", "Group.003", "t count"), )),
+            "Math": ("ShaderNodeMath", (1119.71, 347.31), None, (("Value", "Group.005", "N'"), ("Value#1", "Sample Index.002", "Value"), )),
+            "Math.001": ("ShaderNodeMath", (1119.71, 310.05), None, (("Value", "Group.005", "N''"), ("Value#1", "Sample Index.002", "Value"), )),
+            "Math.002": ("ShaderNodeMath", (1119.71, 384.58), None, (("Value", "Group.005", "N"), ("Value#1", "Sample Index.002", "Value"), )),
+            "Math.003": ("ShaderNodeMath", (1119.71, 272.78), None, (("Value", "Group.005", "N'''"), ("Value#1", "Sample Index.002", "Value"), )),
+            "Math.004": ("ShaderNodeMath", (1119.71, 235.51), None, (("Value", "Group.005", "N''''"), ("Value#1", "Sample Index.002", "Value"), )),
+            "Named Attribute": ("GeometryNodeInputNamedAttribute", (30.03, -216.79), "Frame.002", ()),
+            "Points": ("GeometryNodePoints", (476.87, 436.35), None, (("Count", "Integer Math.002", "Value"), )),
+            "Reroute.003": ("NodeReroute", (35.21, -81.74), "Frame.001", ()),
+            "Reroute.004": ("NodeReroute", (35.21, -238.74), "Frame.001", ()),
+            "Reroute.005": ("NodeReroute", (73.13, -112.08), "Frame.001", ()),
+            "Reroute.006": ("NodeReroute", (73.13, -262.95), "Frame.001", ()),
+            "Reroute.007": ("NodeReroute", (73.13, -146.57), "Frame.001", ()),
+            "Reroute.008": ("NodeReroute", (73.13, -297.43), "Frame.001", ()),
+            "Reroute.010": ("NodeReroute", (73.13, -184.59), "Frame.001", ()),
+            "Reroute.011": ("NodeReroute", (73.13, -330.33), "Frame.001", ()),
+            "Reroute.012": ("NodeReroute", (55.01, -41.06), "Frame.001", ()),
+            "Sample Index.002": ("GeometryNodeSampleIndex", (436.69, -36.18), "Frame.002", (("Geometry", "Group Input", "CP"), ("Index", "Group.003", "CP index"), ("Value", "Switch", "Output"), )),
+            "Switch": ("GeometryNodeSwitch", (211.11, -205.36), "Frame.002", (("Switch", "Boolean Math", "Boolean"), ("True", "Named Attribute", "Attribute"), )),
+        }

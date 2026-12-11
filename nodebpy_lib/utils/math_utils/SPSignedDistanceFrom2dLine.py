@@ -21,3 +21,17 @@ class SPSignedDistanceFrom2dLine(CustomGeometryGroup):
             g.CombineXYZ(x=vector.y, y=(0.0 - vector.x).props(hide=True)).o.vector.dot((point - line_point_1).props(hide=True))
             >> signed_distance
         )
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Combine XYZ": ("ShaderNodeCombineXYZ", (363.94, 63.35), None, (("X", "Separate XYZ", "Y"), ("Y", "Math", "Value"), )),
+            "Group Input": ("NodeGroupInput", (-696.87, 0.0), None, ()),
+            "Group Output": ("NodeGroupOutput", (732.69, 34.96), None, (("Signed distance", "Vector Math.003", "Value"), )),
+            "Math": ("ShaderNodeMath", (180.2, 46.5), None, (("Value#1", "Separate XYZ", "X"), )),
+            "Separate XYZ": ("ShaderNodeSeparateXYZ", (-24.99, 55.72), None, (("Vector", "Vector Math.001", "Vector"), )),
+            "Vector Math": ("ShaderNodeVectorMath", (-375.54, 8.56), None, (("Vector", "Group Input", "Line point 2"), ("Vector#1", "Group Input", "Line Point 1"), )),
+            "Vector Math.001": ("ShaderNodeVectorMath", (-210.23, 48.54), None, (("Vector", "Vector Math", "Vector"), )),
+            "Vector Math.002": ("ShaderNodeVectorMath", (360.96, -83.26), None, (("Vector", "Group Input", "Point"), ("Vector#1", "Group Input", "Line Point 1"), )),
+            "Vector Math.003": ("ShaderNodeVectorMath", (542.25, 61.36), None, (("Vector", "Combine XYZ", "Vector"), ("Vector#1", "Vector Math.002", "Vector"), )),
+        }

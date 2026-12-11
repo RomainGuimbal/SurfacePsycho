@@ -20,3 +20,12 @@ class SPGridCoordinates(CustomGeometryGroup):
 
         index % u_count >> index_u
         index // u_count >> index_v
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Group Input": ("NodeGroupInput", (-605.63, 56.92), None, ()),
+            "Group Output": ("NodeGroupOutput", (-251.38, 49.86), None, (("Index U", "Integer Math", "Value"), ("Index V", "Integer Math.001", "Value"), )),
+            "Integer Math": ("FunctionNodeIntegerMath", (-424.27, 34.98), None, (("Value", "Group Input", "Index"), ("Value#1", "Group Input", "U Count"), )),
+            "Integer Math.001": ("FunctionNodeIntegerMath", (-424.27, -4.04), None, (("Value", "Group Input", "Index"), ("Value#1", "Group Input", "U Count"), )),
+        }

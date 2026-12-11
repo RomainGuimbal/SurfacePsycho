@@ -64,3 +64,47 @@ class SPCropAtDistanceFromPoint(CustomGeometryGroup):
         reroute_4 >> points
         sample_index_1 >> parameter
         compare >> achieved_tolerance
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Attribute Statistic": ("GeometryNodeAttributeStatistic", (607.78, -148.25), "Frame", (("Attribute", "Boolean Math", "Boolean"), ("Geometry", "Repeat Output", "Points"), )),
+            "Boolean Math": ("FunctionNodeBooleanMath", (371.04, -217.64), "Frame", (("Boolean", "Compare", "Result"), )),
+            "Capture Attribute.001": ("GeometryNodeCaptureAttribute", (148.01, -30.55), None, (("Geometry", "Repeat Input", "Points"), ("Output", "Math.004", "Value"), ("Value", "Clamp", "Result"), )),
+            "Clamp": ("ShaderNodeClamp", (29.99, -30.32), "Frame.005", (("Value", "Math.001", "Value"), )),
+            "Compare": ("FunctionNodeCompare", (207.28, -78.81), "Frame", (("A", "Math.005", "Value"), ("B", "Math.007", "Value"), )),
+            "Compare.001": ("FunctionNodeCompare", (806.48, -69.14), "Frame", (("A", "Attribute Statistic", "Sum"), )),
+            "Frame": ("NodeFrame", (524.65, -339.53), None, ()),
+            "Frame.001": ("NodeFrame", (-1179.26, 113.65), None, ()),
+            "Frame.005": ("NodeFrame", (-197.47, 3.71), None, ()),
+            "Group": ("GeometryNodeGroup", (-1534.51, 448.04), None, (("Control Geom", "Group Input", "CP"), ("Parameter", "Sample Index", "Value"), ("Parameter Support", "Group Input", "Parameter Support"), ("Segment Info", "Group Input", "Segment Info"), )),
+            "Group Input": ("NodeGroupInput", (-2879.86, 12.64), None, ()),
+            "Group Output": ("NodeGroupOutput", (1699.99, -60.64), None, (("Achieved Tolerance", "Compare", "Result"), ("Parameter", "Sample Index.004", "Value"), ("Points", "Reroute.017", "Output"), )),
+            "Index.002": ("GeometryNodeInputIndex", (-1726.79, 57.24), None, ()),
+            "Index.004": ("GeometryNodeInputIndex", (1258.88, -239.51), None, ()),
+            "Join Strings": ("GeometryNodeStringJoin", (1017.77, -187.68), "Frame", (("Strings", "String", "String"), ("Strings", "Value to String", "String"), )),
+            "Math.001": ("ShaderNodeMath", (-369.72, 50.87), None, (("Value", "Reroute.001", "Output"), ("Value#1", "Math.009", "Value"), )),
+            "Math.004": ("ShaderNodeMath", (159.99, -178.75), "Frame.005", (("Value", "Clamp", "Result"), ("Value#1", "Reroute.001", "Output"), )),
+            "Math.005": ("ShaderNodeMath", (35.68, -40.06), "Frame", (("Value", "Repeat Output", "Marching step"), )),
+            "Math.006": ("ShaderNodeMath", (465.96, -63.4), "Frame.001", (("Value", "Vector Math", "Value"), ("Value#1", "Math.008", "Value"), )),
+            "Math.007": ("ShaderNodeMath", (30.04, -86.11), "Frame", (("Value#1", "Reroute.002", "Output"), )),
+            "Math.008": ("ShaderNodeMath", (300.51, -86.35), "Frame.001", (("Value", "Vector Math.008", "Value"), ("Value#1", "Group Input", "Distance from Origin"), )),
+            "Math.009": ("ShaderNodeMath", (636.08, -109.7), "Frame.001", (("Value", "Math.006", "Value"), ("Value#1", "Vector Math.005", "Value"), )),
+            "Repeat Input": ("GeometryNodeRepeatInput", (-2132.6, -81.2), None, (("Iterations", "Group Input", "Iterations"), ("Parameter Guess", "Group Input", "Initial Guess"), ("Points", "Group Input", "Parameter Support"), )),
+            "Repeat Output": ("GeometryNodeRepeatOutput", (347.6, -50.03), None, (("Marching step", "Capture Attribute.001", "Output"), ("Parameter Guess", "Capture Attribute.001", "Value"), ("Points", "Capture Attribute.001", "Geometry"), )),
+            "Reroute.001": ("NodeReroute", (-525.4, -192.64), None, (("Input", "Repeat Input", "Parameter Guess"), )),
+            "Reroute.002": ("NodeReroute", (-2117.03, -434.13), None, (("Input", "Group Input", "Tolerence Exponent"), )),
+            "Reroute.003": ("NodeReroute", (35.21, -97.75), "Frame.001", (("Input", "Group Input", "Origin"), )),
+            "Reroute.005": ("NodeReroute", (37.95, -45.53), "Frame.001", (("Input", "Group", "Position"), )),
+            "Reroute.017": ("NodeReroute", (1259.97, -82.19), None, (("Input", "Repeat Output", "Points"), )),
+            "Sample Index": ("GeometryNodeSampleIndex", (-1722.73, 102.65), None, (("Geometry", "Repeat Input", "Points"), ("Index", "Index.002", "Index"), ("Value", "Repeat Input", "Parameter Guess"), )),
+            "Sample Index.004": ("GeometryNodeSampleIndex", (1465.22, -99.48), None, (("Geometry", "Reroute.017", "Output"), ("Index", "Index.004", "Index"), ("Value", "Repeat Output", "Parameter Guess"), )),
+            "String": ("FunctionNodeInputString", (814.2, -342.77), "Frame", ()),
+            "Value to String": ("FunctionNodeValueToString", (815.7, -227.47), "Frame", (("Value", "Attribute Statistic", "Sum"), )),
+            "Vector Math": ("ShaderNodeVectorMath", (300.24, -45.72), "Frame.001", (("Vector", "Vector Math.004", "Vector"), ("Vector#1", "Vector Math.004", "Vector"), )),
+            "Vector Math.004": ("ShaderNodeVectorMath", (79.35, -40.23), "Frame.001", (("Vector", "Reroute.005", "Output"), ("Vector#1", "Reroute.003", "Output"), )),
+            "Vector Math.005": ("ShaderNodeVectorMath", (299.66, -127.59), "Frame.001", (("Vector", "Group", "Velocity"), ("Vector#1", "Vector Math.004", "Vector"), )),
+            "Vector Math.008": ("ShaderNodeVectorMath", (78.3, -77.78), "Frame.001", (("Vector", "Reroute.005", "Output"), ("Vector#1", "Reroute.003", "Output"), )),
+            "Viewer": ("GeometryNodeViewer", (-2644.0, 149.58), None, (("Geometry", "Group Input", "CP"), )),
+            "Warning": ("GeometryNodeWarning", (1170.36, -64.8), "Frame", (("Message", "Join Strings", "String"), ("Show", "Compare.001", "Result"), )),
+        }

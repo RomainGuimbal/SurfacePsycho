@@ -34,3 +34,20 @@ class SPEvaluateEllipse(CustomGeometryGroup):
         sp_ellipse_info.o.scaled_basis >> scaled_basis
         sp_ellipse_info.o.a_radius >> a_radius
         sp_ellipse_info.o.b_radius >> b_radius
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Combine XYZ": ("ShaderNodeCombineXYZ", (-208.07, -389.53), None, ()),
+            "Combine XYZ.001": ("ShaderNodeCombineXYZ", (-199.39, -538.09), None, (("Z", "Group Input", "Custom t"), )),
+            "Euler to Rotation": ("FunctionNodeEulerToRotation", (-40.22, -505.4), None, (("Euler", "Combine XYZ.001", "Vector"), )),
+            "Group": ("GeometryNodeGroup", (-139.56, -110.5), None, (("Input", "Group Input", "Segment CP"), )),
+            "Group Input": ("NodeGroupInput", (-469.01, 113.0), None, ()),
+            "Group Output": ("NodeGroupOutput", (1190.57, 133.47), None, (("Basis", "Group", "Basis"), ("Meshed Ellipse", "Switch.001", "Output"), ("Scaled Basis", "Group", "Scaled Basis"), ("a radius", "Group", "a radius"), ("b radius", "Group", "b radius"), )),
+            "Mesh Circle": ("GeometryNodeMeshCircle", (206.51, 173.2), None, (("Vertices", "Group Input", "Resolution"), )),
+            "Rotate Vector": ("FunctionNodeRotateVector", (141.61, -431.54), None, (("Rotation", "Euler to Rotation", "Rotation"), ("Vector", "Combine XYZ", "Vector"), )),
+            "Set Position": ("GeometryNodeSetPosition", (607.28, 205.33), None, (("Geometry", "Transform Geometry.002", "Geometry"), ("Position", "Transform Point", "Vector"), )),
+            "Switch.001": ("GeometryNodeSwitch", (786.75, 194.7), None, (("False", "Transform Geometry.002", "Geometry"), ("Switch", "Group Input", "Use Custom t"), ("True", "Set Position", "Geometry"), )),
+            "Transform Geometry.002": ("GeometryNodeTransform", (401.51, 216.63), None, (("Geometry", "Mesh Circle", "Mesh"), ("Transform", "Group", "Perspective Like Deformation"), )),
+            "Transform Point": ("FunctionNodeTransformPoint", (333.89, -419.96), None, (("Transform", "Group", "Scaled Basis"), ("Vector", "Rotate Vector", "Vector"), )),
+        }

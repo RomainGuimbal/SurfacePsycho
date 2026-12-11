@@ -23,3 +23,12 @@ class SPParameterRangeFromKnot(CustomGeometryGroup):
 
         sample_index_1 >> min
         sample_index >> max
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Group Input": ("NodeGroupInput", (140.33, -73.44), None, ()),
+            "Group Output": ("NodeGroupOutput", (595.06, 0.0), None, (("Max", "Sample Index", "Value"), ("Min", "Sample Index.001", "Value"), )),
+            "Sample Index": ("GeometryNodeSampleIndex", (374.64, -136.19), None, (("Geometry", "Group Input", "Support"), ("Index", "Group Input", "P Count (virtual)"), ("Value", "Group Input", "Knot"), )),
+            "Sample Index.001": ("GeometryNodeSampleIndex", (374.8, 85.04), None, (("Geometry", "Group Input", "Support"), ("Index", "Group Input", "Degree"), ("Value", "Group Input", "Knot"), )),
+        }

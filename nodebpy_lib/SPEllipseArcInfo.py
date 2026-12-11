@@ -58,3 +58,39 @@ class SPEllipseArcInfo(CustomGeometryGroup):
         sp_ellipse_info.o.b_radius >> b_radius
         sample_index >> start_angle_before_perspective
         sample_index_1 >> start_pseudo_angle
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Compare": ("FunctionNodeCompare", (762.08, -91.6), "Frame.001", (("A", "Reroute.003", "Output"), ("B", "Reroute", "Output"), )),
+            "Frame.001": ("NodeFrame", (1021.24, -104.82), None, ()),
+            "Frame.003": ("NodeFrame", (1447.94, -446.24), None, ()),
+            "Frame.004": ("NodeFrame", (902.65, -670.2), None, ()),
+            "Group Input": ("NodeGroupInput", (123.29, -174.82), None, ()),
+            "Group Output": ("NodeGroupOutput", (2445.79, 96.1), None, (("Basis", "Group.002", "Basis"), ("Perspective Like Deformation", "Group.002", "Perspective Like Deformation"), ("Range (Pseudo Angle)", "Math.007", "Value"), ("Range Angle before perspective", "Switch.002", "Output"), ("Scaled Basis", "Group.002", "Scaled Basis"), ("Start (Pseudo angle)", "Sample Index.011", "Value"), ("Start Angle before perspective", "Sample Index.009", "Value"), ("a radius", "Group.002", "a radius"), ("b radius", "Group.002", "b radius"), )),
+            "Group.002": ("GeometryNodeGroup", (388.68, 96.1), None, (("Input", "Group Input", "CP"), )),
+            "Group.005": ("GeometryNodeGroup", (656.99, -151.46), "Frame.004", (("Vector", "Sample Index.004", "Value"), ("Vector#1", "Sample Index.012", "Value"), )),
+            "Group.020": ("GeometryNodeGroup", (203.74, -148.81), "Frame.001", (("Scaled Basis", "Group.002", "Perspective Like Deformation"), ("Vector", "Position.003", "Position"), )),
+            "Group.021": ("GeometryNodeGroup", (203.97, -47.63), "Frame.003", (("Scaled Basis", "Reroute.002", "Output"), ("Vector", "Position.004", "Position"), )),
+            "Invert Matrix.001": ("FunctionNodeInvertMatrix", (35.13, -318.81), "Frame.004", (("Matrix", "Reroute.002", "Output"), )),
+            "Math.001": ("ShaderNodeMath", (759.68, -125.87), "Frame.001", (("Value", "Reroute", "Output"), ("Value#1", "Reroute.003", "Output"), )),
+            "Math.002": ("ShaderNodeMath", (876.32, -147.18), "Frame.001", (("Value#1", "Math.003", "Value"), )),
+            "Math.003": ("ShaderNodeMath", (758.92, -162.2), "Frame.001", (("Value", "Reroute.003", "Output"), ("Value#1", "Reroute", "Output"), )),
+            "Math.007": ("ShaderNodeMath", (903.57, -107.29), "Frame.004", (("Value", "Group.005", "Angle"), )),
+            "Position.002": ("GeometryNodeInputPosition", (30.0, -241.79), "Frame.004", ()),
+            "Position.003": ("GeometryNodeInputPosition", (29.96, -166.73), "Frame.001", ()),
+            "Position.004": ("GeometryNodeInputPosition", (30.19, -65.55), "Frame.003", ()),
+            "Project Point.006": ("FunctionNodeProjectPoint", (250.19, -281.63), "Frame.004", (("Transform", "Invert Matrix.001", "Matrix"), ("Vector", "Position.002", "Position"), )),
+            "Reroute": ("NodeReroute", (715.26, -154.54), "Frame.001", (("Input", "Sample Index.013", "Value"), )),
+            "Reroute.001": ("NodeReroute", (438.36, -168.91), "Frame.004", (("Input", "Reroute.005", "Output"), )),
+            "Reroute.002": ("NodeReroute", (821.49, -597.57), None, (("Input", "Group.002", "Scaled Basis"), )),
+            "Reroute.003": ("NodeReroute", (734.37, -94.92), "Frame.001", (("Input", "Sample Index.009", "Value"), )),
+            "Reroute.004": ("NodeReroute", (468.43, -113.5), "Frame.001", (("Input", "Group Input", "CP"), )),
+            "Reroute.005": ("NodeReroute", (1087.32, -473.18), None, (("Input", "Group Input", "CP"), )),
+            "Sample Index.004": ("GeometryNodeSampleIndex", (480.9, -35.81), "Frame.004", (("Geometry", "Reroute.001", "Output"), ("Value", "Project Point.006", "Vector"), )),
+            "Sample Index.009": ("GeometryNodeSampleIndex", (538.68, -90.16), "Frame.001", (("Geometry", "Reroute.004", "Output"), ("Value", "Group.020", "Parameter Angle"), )),
+            "Sample Index.011": ("GeometryNodeSampleIndex", (550.66, -39.49), "Frame.003", (("Geometry", "Reroute.005", "Output"), ("Value", "Group.021", "Parameter Angle"), )),
+            "Sample Index.012": ("GeometryNodeSampleIndex", (485.9, -252.52), "Frame.004", (("Geometry", "Reroute.001", "Output"), ("Value", "Project Point.006", "Vector"), )),
+            "Sample Index.013": ("GeometryNodeSampleIndex", (534.52, -140.13), "Frame.001", (("Geometry", "Reroute.004", "Output"), ("Value", "Group.020", "Parameter Angle"), )),
+            "Switch.002": ("GeometryNodeSwitch", (1041.26, -29.99), "Frame.001", (("False", "Math.001", "Value"), ("Switch", "Compare", "Result"), ("True", "Math.002", "Value"), )),
+        }

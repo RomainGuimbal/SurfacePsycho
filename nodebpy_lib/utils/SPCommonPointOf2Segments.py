@@ -48,3 +48,43 @@ class SPCommonPointOf2Segments(CustomGeometryGroup):
             compare = g.Compare.float.not_equal(math_1.min(math_3), 0.0, max_distance)
             ~compare.o.result >> are_connected
             _warning = g.Warning.warning(compare, "Segments NOT connected").props(width=245.62)
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Boolean Math": ("FunctionNodeBooleanMath", (446.27, -190.46), "Frame.002", (("Boolean", "Compare.002", "Result"), )),
+            "Compare": ("FunctionNodeCompare", (30.32, -236.36), "Frame.004", (("A", "Math", "Value"), ("B", "Math.002", "Value"), )),
+            "Compare.001": ("FunctionNodeCompare", (38.01, -30.18), "Frame.004", (("A", "Math.001", "Value"), ("B", "Math.003", "Value"), )),
+            "Compare.002": ("FunctionNodeCompare", (215.27, -31.4), "Frame.002", (("A", "Math.004", "Value"), ("Epsilon", "Group Input", "Max Distance"), )),
+            "Domain Size": ("GeometryNodeAttributeDomainSize", (30.18, -357.62), "Frame", (("Geometry", "Group Input", "Segment 1"), )),
+            "Domain Size.001": ("GeometryNodeAttributeDomainSize", (30.25, -358.96), "Frame.001", (("Geometry", "Group Input", "Segment 2"), )),
+            "Frame": ("NodeFrame", (-846.53, 522.56), None, ()),
+            "Frame.001": ("NodeFrame", (-851.29, -41.79), None, ()),
+            "Frame.002": ("NodeFrame", (470.12, 633.71), None, ()),
+            "Frame.003": ("NodeFrame", (-146.65, 344.12), None, ()),
+            "Frame.004": ("NodeFrame", (511.94, 99.53), None, ()),
+            "Group Input": ("NodeGroupInput", (-1226.0, -6.05), None, ()),
+            "Group Output": ("NodeGroupOutput", (1284.92, 119.27), None, (("Are Connected", "Boolean Math", "Boolean"), ("Index on Segment 1", "Switch.001", "Output"), ("Index on Segment 2", "Switch", "Output"), )),
+            "Integer Math": ("FunctionNodeIntegerMath", (211.33, -442.69), "Frame", (("Value", "Domain Size", "Point Count"), )),
+            "Integer Math.001": ("FunctionNodeIntegerMath", (208.35, -468.74), "Frame.001", (("Value", "Domain Size.001", "Point Count"), )),
+            "Math": ("ShaderNodeMath", (275.58, -380.42), "Frame.003", (("Value", "Vector Math", "Value"), ("Value#1", "Vector Math.001", "Value"), )),
+            "Math.001": ("ShaderNodeMath", (268.69, -29.93), "Frame.003", (("Value", "Vector Math", "Value"), ("Value#1", "Vector Math.002", "Value"), )),
+            "Math.002": ("ShaderNodeMath", (276.0, -538.11), "Frame.003", (("Value", "Vector Math.002", "Value"), ("Value#1", "Vector Math.003", "Value"), )),
+            "Math.003": ("ShaderNodeMath", (269.11, -187.62), "Frame.003", (("Value", "Vector Math.001", "Value"), ("Value#1", "Vector Math.003", "Value"), )),
+            "Math.004": ("ShaderNodeMath", (29.99, -30.28), "Frame.002", (("Value", "Math", "Value"), ("Value#1", "Math.002", "Value"), )),
+            "Position": ("GeometryNodeInputPosition", (186.39, -269.06), "Frame", ()),
+            "Position.001": ("GeometryNodeInputPosition", (188.26, -272.02), "Frame.001", ()),
+            "Reroute": ("NodeReroute", (322.46, -252.16), "Frame", (("Input", "Group Input", "Segment 1"), )),
+            "Reroute.001": ("NodeReroute", (330.9, -253.94), "Frame.001", (("Input", "Group Input", "Segment 2"), )),
+            "Sample Index": ("GeometryNodeSampleIndex", (413.21, -36.21), "Frame", (("Geometry", "Reroute", "Output"), ("Value", "Position", "Position"), )),
+            "Sample Index.001": ("GeometryNodeSampleIndex", (413.21, -254.45), "Frame", (("Geometry", "Reroute", "Output"), ("Index", "Integer Math", "Value"), ("Value", "Position", "Position"), )),
+            "Sample Index.002": ("GeometryNodeSampleIndex", (412.47, -35.78), "Frame.001", (("Geometry", "Reroute.001", "Output"), ("Value", "Position.001", "Position"), )),
+            "Sample Index.003": ("GeometryNodeSampleIndex", (412.47, -252.95), "Frame.001", (("Geometry", "Reroute.001", "Output"), ("Index", "Integer Math.001", "Value"), ("Value", "Position.001", "Position"), )),
+            "Switch": ("GeometryNodeSwitch", (250.84, -271.54), "Frame.004", (("Switch", "Compare", "Result"), ("True", "Integer Math.001", "Value"), )),
+            "Switch.001": ("GeometryNodeSwitch", (254.82, -94.39), "Frame.004", (("Switch", "Compare.001", "Result"), ("True", "Integer Math", "Value"), )),
+            "Vector Math": ("ShaderNodeVectorMath", (30.03, -56.04), "Frame.003", (("Vector", "Sample Index", "Value"), ("Vector#1", "Sample Index.002", "Value"), )),
+            "Vector Math.001": ("ShaderNodeVectorMath", (30.03, -204.4), "Frame.003", (("Vector", "Sample Index.001", "Value"), ("Vector#1", "Sample Index.002", "Value"), )),
+            "Vector Math.002": ("ShaderNodeVectorMath", (30.03, -352.22), "Frame.003", (("Vector", "Sample Index", "Value"), ("Vector#1", "Sample Index.003", "Value"), )),
+            "Vector Math.003": ("ShaderNodeVectorMath", (30.03, -499.51), "Frame.003", (("Vector", "Sample Index.001", "Value"), ("Vector#1", "Sample Index.003", "Value"), )),
+            "Warning": ("GeometryNodeWarning", (501.89, -65.04), "Frame.002", (("Show", "Compare.002", "Result"), )),
+        }

@@ -24,3 +24,13 @@ class SPParameterRangeFromKnotALT(CustomGeometryGroup):
             t.map_range(from_min, from_max, g.SampleIndex.point.float(knot_support, knot, degree), g.SampleIndex.point.float(knot_support, knot, cp_count))
             >> t_1
         )
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Group Input": ("NodeGroupInput", (-543.56, 0.0), None, ()),
+            "Group Output": ("NodeGroupOutput", (290.93, 9.34), None, (("t", "Map Range", "Result"), )),
+            "Map Range": ("ShaderNodeMapRange", (50.95, 76.85), None, (("From Max", "Group Input", "From Max"), ("From Min", "Group Input", "From Min"), ("To Max", "Sample Index.006", "Value"), ("To Min", "Sample Index.001", "Value"), ("Value", "Group Input", "t"), )),
+            "Sample Index.001": ("GeometryNodeSampleIndex", (-159.78, 51.83), None, (("Geometry", "Group Input", "Knot Support"), ("Index", "Group Input", "Degree"), ("Value", "Group Input", "Knot"), )),
+            "Sample Index.006": ("GeometryNodeSampleIndex", (-161.96, -170.07), None, (("Geometry", "Group Input", "Knot Support"), ("Index", "Group Input", "CP Count"), ("Value", "Group Input", "Knot"), )),
+        }

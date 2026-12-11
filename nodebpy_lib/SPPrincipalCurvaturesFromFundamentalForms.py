@@ -76,3 +76,34 @@ class SPPrincipalCurvaturesFromFundamentalForms(CustomGeometryGroup):
         sp_eigen_values_of_2x2_matrix.o._2 >> min_curvature
         reroute >> u_derivative
         reroute_1 >> v_derivative
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Frame": ("NodeFrame", (-590.72, -329.82), None, ()),
+            "Frame.005": ("NodeFrame", (266.3, 76.02), None, ()),
+            "Group Input": ("NodeGroupInput", (-1487.77, 115.86), None, ()),
+            "Group Output": ("NodeGroupOutput", (1089.33, 143.12), None, (("Gaussian Curvature", "Group.001", "K"), ("Max Curvature", "Group.005", "λ1"), ("Max Principal Direction", "Vector Math.002", "Vector"), ("Mean Curvature", "Math", "Value"), ("Min Curvature", "Group.005", "λ2"), ("Min Principal Direction", "Vector Math.006", "Vector"), ("Normal", "Separate Bundle", "Normal"), ("U Derivative", "Reroute", "Output"), ("V Derivative", "Reroute.002", "Output"), ("e", "Group.007", "e"), )),
+            "Group.001": ("GeometryNodeGroup", (134.27, -245.05), "Frame", (("E", "Reroute.004", "Output"), ("F", "Reroute.003", "Output"), ("G", "Reroute.007", "Output"), ("L", "Reroute.006", "Output"), ("M", "Reroute.005", "Output"), ("N", "Reroute.001", "Output"), )),
+            "Group.002": ("GeometryNodeGroup", (133.88, -30.03), "Frame", (("E", "Reroute.004", "Output"), ("F", "Reroute.003", "Output"), ("G", "Reroute.007", "Output"), ("L", "Reroute.006", "Output"), ("M", "Reroute.005", "Output"), ("N", "Reroute.001", "Output"), )),
+            "Group.004": ("GeometryNodeGroup", (-811.85, 466.55), None, (("E", "Separate Bundle", "E"), ("F", "Separate Bundle", "F"), ("G", "Separate Bundle", "G"), ("L", "Separate Bundle", "L"), ("M", "Separate Bundle", "M"), ("N", "Separate Bundle", "N"), )),
+            "Group.005": ("GeometryNodeGroup", (-392.22, 566.81), None, (("a", "Group.004", "S11"), ("b", "Group.004", "S12"), ("c", "Group.004", "S21"), ("d", "Group.004", "S22"), )),
+            "Group.006": ("GeometryNodeGroup", (-85.22, 394.76), None, (("a", "Group.004", "S11"), ("b", "Group.004", "S12"), ("c", "Group.004", "S21"), ("d", "Group.004", "S22"), ("λ1", "Group.005", "λ1"), ("λ2", "Group.005", "λ2"), )),
+            "Group.007": ("GeometryNodeGroup", (-434.08, -93.68), None, (("1,1", "Group.004", "S11"), ("1,2", "Group.004", "S12"), ("2,1", "Group.004", "S21"), ("2,2", "Group.004", "S22"), )),
+            "Math": ("ShaderNodeMath", (64.45, -264.8), None, (("Value#1", "Group.002", "H"), )),
+            "Reroute": ("NodeReroute", (37.44, -115.46), "Frame.005", (("Input", "Separate Bundle", "U Derivative"), )),
+            "Reroute.001": ("NodeReroute", (35.21, -230.21), "Frame", (("Input", "Separate Bundle", "N"), )),
+            "Reroute.002": ("NodeReroute", (35.21, -145.59), "Frame.005", (("Input", "Separate Bundle", "V Derivative"), )),
+            "Reroute.003": ("NodeReroute", (40.04, -150.92), "Frame", (("Input", "Separate Bundle", "F"), )),
+            "Reroute.004": ("NodeReroute", (41.61, -131.26), "Frame", (("Input", "Separate Bundle", "E"), )),
+            "Reroute.005": ("NodeReroute", (37.21, -210.94), "Frame", (("Input", "Separate Bundle", "M"), )),
+            "Reroute.006": ("NodeReroute", (38.98, -191.52), "Frame", (("Input", "Separate Bundle", "L"), )),
+            "Reroute.007": ("NodeReroute", (39.63, -171.33), "Frame", (("Input", "Separate Bundle", "G"), )),
+            "Separate Bundle": ("NodeSeparateBundle", (-1264.12, 329.74), None, (("Bundle", "Group Input", "Fundamental Forms"), )),
+            "Vector Math.001": ("ShaderNodeVectorMath", (145.92, -34.06), "Frame.005", (("Scale", "Group.006", "x1"), ("Vector", "Reroute", "Output"), )),
+            "Vector Math.002": ("ShaderNodeVectorMath", (306.81, -53.56), "Frame.005", (("Vector", "Vector Math.001", "Vector"), ("Vector#1", "Vector Math.003", "Vector"), )),
+            "Vector Math.003": ("ShaderNodeVectorMath", (148.26, -69.14), "Frame.005", (("Scale", "Group.006", "y1"), ("Vector", "Reroute.002", "Output"), )),
+            "Vector Math.005": ("ShaderNodeVectorMath", (134.4, -147.89), "Frame.005", (("Scale", "Group.006", "x2"), ("Vector", "Reroute", "Output"), )),
+            "Vector Math.006": ("ShaderNodeVectorMath", (309.73, -167.44), "Frame.005", (("Vector", "Vector Math.005", "Vector"), ("Vector#1", "Vector Math.010", "Vector"), )),
+            "Vector Math.010": ("ShaderNodeVectorMath", (135.41, -185.64), "Frame.005", (("Scale", "Group.006", "y2"), ("Vector", "Reroute.002", "Output"), )),
+        }

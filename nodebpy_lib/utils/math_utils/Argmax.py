@@ -6,7 +6,7 @@ from nodebpy.builder import CustomGeometryGroup
 class Argmax(CustomGeometryGroup):
     _name = "Argmax"
     _color_tag = "CONVERTER"
-    _tree_properties = {"node_tool_idname": "geometry.argmax", "show_modifier_manage_panel": False, "is_modifier": True}
+    _tree_properties = {"default_group_node_width": 100, "node_tool_idname": "geometry.argmax", "show_modifier_manage_panel": False, "is_modifier": True}
 
     def _build_group(self, tree: TreeBuilder[GeometryNodeTree]) -> None:
         tree.disable_arrange()

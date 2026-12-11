@@ -21,3 +21,13 @@ class SPMirrorPoint(CustomGeometryGroup):
             ((point - plane_origin).reflect(plane_normal) + plane_origin).props(hide=True)
             >> result
         )
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Group Input": ("NodeGroupInput", (-383.52, 57.23), None, ()),
+            "Group Output": ("NodeGroupOutput", (472.27, 54.56), None, (("Result", "Vector Math.006", "Vector"), )),
+            "Vector Math": ("ShaderNodeVectorMath", (111.99, 158.9), None, (("Vector", "Vector Math.007", "Vector"), ("Vector#1", "Group Input", "Plane Normal"), )),
+            "Vector Math.006": ("ShaderNodeVectorMath", (293.81, 32.6), None, (("Vector", "Vector Math", "Vector"), ("Vector#1", "Group Input", "Plane Origin"), )),
+            "Vector Math.007": ("ShaderNodeVectorMath", (-104.43, 155.24), None, (("Vector", "Group Input", "Point"), ("Vector#1", "Group Input", "Plane Origin"), )),
+        }

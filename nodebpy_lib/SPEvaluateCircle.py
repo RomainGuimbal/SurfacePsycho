@@ -33,3 +33,21 @@ class SPEvaluateCircle(CustomGeometryGroup):
         sp_circle_info >> scaled_basis
         sp_circle_info.o.center >> center
         sp_circle_info.o.raduis >> raduis
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Combine XYZ": ("ShaderNodeCombineXYZ", (281.95, -138.36), None, ()),
+            "Combine XYZ.001": ("ShaderNodeCombineXYZ", (279.89, -282.79), None, (("Z", "Group Input", "Custom t Angle"), )),
+            "Euler to Rotation": ("FunctionNodeEulerToRotation", (439.05, -250.1), None, (("Euler", "Combine XYZ.001", "Vector"), )),
+            "Group Input": ("NodeGroupInput", (-76.21, -43.88), None, ()),
+            "Group Output": ("NodeGroupOutput", (1905.01, 93.22), None, (("Center", "Group.002", "Center"), ("Mesh", "Switch", "Output"), ("Raduis", "Group.002", "Raduis"), ("Scaled Basis", "Group.002", "Scaled Basis"), )),
+            "Group.002": ("GeometryNodeGroup", (420.78, 70.21), None, (("Input", "Group Input", "Segment CP"), )),
+            "Mesh Circle.001": ("GeometryNodeMeshCircle", (332.71, 261.14), None, (("Vertices", "Group Input", "Resolution"), )),
+            "Rotate Vector": ("FunctionNodeRotateVector", (593.97, -179.02), None, (("Rotation", "Euler to Rotation", "Rotation"), ("Vector", "Combine XYZ", "Vector"), )),
+            "Set Position": ("GeometryNodeSetPosition", (941.11, 181.64), None, (("Geometry", "Transform Geometry.001", "Geometry"), ("Position", "Transform Point", "Vector"), )),
+            "Switch": ("GeometryNodeSwitch", (1680.1, 73.2), None, (("False", "Switch.001", "Output"), ("Switch", "Group.002", "Are CP Collinear"), )),
+            "Switch.001": ("GeometryNodeSwitch", (1150.82, 303.82), None, (("False", "Transform Geometry.001", "Geometry"), ("Switch", "Group Input", "Use Custom t"), ("True", "Set Position", "Geometry"), )),
+            "Transform Geometry.001": ("GeometryNodeTransform", (664.25, 247.16), None, (("Geometry", "Mesh Circle.001", "Mesh"), ("Transform", "Group.002", "Scaled Basis"), )),
+            "Transform Point": ("FunctionNodeTransformPoint", (775.03, -173.05), None, (("Transform", "Group.002", "Scaled Basis"), ("Vector", "Rotate Vector", "Vector"), )),
+        }

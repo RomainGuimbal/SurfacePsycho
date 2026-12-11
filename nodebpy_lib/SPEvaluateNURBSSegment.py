@@ -50,3 +50,37 @@ class SPEvaluateNURBSSegment(CustomGeometryGroup):
             SPEvaluateNURBS(**{"Control Geom": g.Reroute(input=control_geom).props(width=19.0), "CP Count": reroute_9, "CP Index": sp_prepare_nurbs_curve_eval.o.cp_index, "t Index": sp_prepare_nurbs_curve_eval.o.t_index, "Parametric Space Geom": sp_prepare_nurbs_curve_eval.o.parametric_space_support, "Basis support": points}, Basis=(sp_b_spline_basis.o.matrix_t_count_cp_count * sample_index).props(hide=True)).props(width=300.27)
             >> geometry
         )
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Boolean Math": ("FunctionNodeBooleanMath", (209.09, -76.09), "Frame.002", (("Boolean", "Compare.001", "Result"), ("Boolean#1", "Named Attribute", "Exists"), )),
+            "Compare.001": ("FunctionNodeCompare", (35.87, -83.25), "Frame.002", (("A", "Named Attribute", "Attribute"), )),
+            "Frame.001": ("NodeFrame", (-680.12, -307.69), None, ()),
+            "Frame.002": ("NodeFrame", (-492.88, -221.26), None, ()),
+            "Group": ("GeometryNodeGroup", (546.27, -16.31), None, (("Matrix", "Group.005", "Matrix (t_count*CP_count)"), ("m (row count)", "Reroute.031", "Output"), ("n (col count)", "Reroute.030", "Output"), )),
+            "Group Input": ("NodeGroupInput", (-1265.08, 48.3), None, ()),
+            "Group Output": ("NodeGroupOutput", (1047.05, 380.78), None, (("Geometry", "Group.002", "Evaluated Geom"), )),
+            "Group.002": ("GeometryNodeGroup", (647.68, 402.64), None, (("Basis", "Math", "Value"), ("Basis support", "Points", "Points"), ("CP Count", "Reroute.014", "Output"), ("CP Index", "Group.003", "CP index"), ("Control Geom", "Reroute", "Output"), ("Parametric Space Geom", "Group.003", "Parametric space support"), ("t Index", "Group.003", "t index"), )),
+            "Group.003": ("GeometryNodeGroup", (-787.08, 336.57), None, (("Clamped", "Group Input", "Clamped"), ("Control Geom", "Group Input", "Control Geom"), ("Custom t", "Group Input", "Custom t"), ("Cyclic", "Group Input", "Cyclic"), ("Degree", "Group Input", "Degree"), ("Max Parameter", "Group Input", "Max Parameter"), ("Min Parameter", "Group Input", "Min Parameter"), ("Resolution", "Group Input", "Resolution"), ("Use Custom t", "Group Input", "Use Custom t"), )),
+            "Group.005": ("GeometryNodeGroup", (-117.23, 103.81), None, (("CP Count", "Group.003", "Virtual CP Count"), ("Degree", "Group Input", "Degree"), ("Knot", "Group Input", "Knot"), ("Max Parameter", "Group Input", "Max Parameter"), ("t", "Group.003", "t"), ("t Count", "Group.003", "t count"), )),
+            "Integer Math.002": ("FunctionNodeIntegerMath", (114.33, 215.78), None, (("Value", "Reroute.014", "Output"), ("Value#1", "Group.003", "t count"), )),
+            "Math": ("ShaderNodeMath", (286.46, 74.91), None, (("Value", "Group.005", "Matrix (t_count*CP_count)"), ("Value#1", "Sample Index.002", "Value"), )),
+            "Named Attribute": ("GeometryNodeInputNamedAttribute", (30.12, -121.2), "Frame.002", ()),
+            "Points": ("GeometryNodePoints", (282.76, 207.27), None, (("Count", "Integer Math.002", "Value"), )),
+            "Reroute": ("NodeReroute", (-810.54, 351.1), None, (("Input", "Group Input", "Control Geom"), )),
+            "Reroute.003": ("NodeReroute", (35.21, -81.74), "Frame.001", ()),
+            "Reroute.004": ("NodeReroute", (35.21, -238.74), "Frame.001", ()),
+            "Reroute.005": ("NodeReroute", (73.13, -112.08), "Frame.001", ()),
+            "Reroute.006": ("NodeReroute", (73.13, -262.95), "Frame.001", ()),
+            "Reroute.007": ("NodeReroute", (73.13, -146.57), "Frame.001", ()),
+            "Reroute.008": ("NodeReroute", (73.13, -297.43), "Frame.001", ()),
+            "Reroute.010": ("NodeReroute", (73.13, -184.59), "Frame.001", ()),
+            "Reroute.011": ("NodeReroute", (73.13, -330.33), "Frame.001", ()),
+            "Reroute.012": ("NodeReroute", (55.01, -41.06), "Frame.001", ()),
+            "Reroute.014": ("NodeReroute", (67.98, 297.07), None, (("Input", "Group.003", "Virtual CP Count"), )),
+            "Reroute.030": ("NodeReroute", (-163.88, -143.64), None, (("Input", "Group.003", "Virtual CP Count"), )),
+            "Reroute.031": ("NodeReroute", (-280.95, -123.49), None, (("Input", "Group.003", "t count"), )),
+            "Sample Index.002": ("GeometryNodeSampleIndex", (475.05, -36.08), "Frame.002", (("Geometry", "Group Input", "Control Geom"), ("Index", "Group.003", "CP index"), ("Value", "Switch", "Output"), )),
+            "Switch": ("GeometryNodeSwitch", (211.2, -109.76), "Frame.002", (("Switch", "Boolean Math", "Boolean"), ("True", "Named Attribute", "Attribute"), )),
+        }

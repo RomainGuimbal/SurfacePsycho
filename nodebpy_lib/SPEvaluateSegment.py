@@ -78,3 +78,38 @@ class SPEvaluateSegment(CustomGeometryGroup):
         )
 
         combine_bundle.o.bundle >> arcs_info
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Boolean Math": ("FunctionNodeBooleanMath", (441.13, -89.43), "Frame", (("Boolean", "Compare", "Result"), ("Boolean#1", "Group Input", "Lines as 2 points"), )),
+            "Combine Bundle": ("NodeCombineBundle", (905.92, -89.28), None, (("Basis", "Index Switch.007", "Output"), ("Center", "Index Switch.003", "Output"), ("Radius", "Index Switch.004", "Output"), ("Scaled Basis", "Index Switch.008", "Output"), ("a radius", "Index Switch.005", "Output"), ("b radius", "Index Switch.006", "Output"), )),
+            "Compare": ("FunctionNodeCompare", (235.01, -36.21), "Frame", (("A", "Domain Size", "Point Count"), )),
+            "Domain Size": ("GeometryNodeAttributeDomainSize", (70.71, -135.26), "Frame", (("Geometry", "Reroute.001", "Output"), )),
+            "Frame": ("NodeFrame", (-353.97, 965.68), None, ()),
+            "Group": ("GeometryNodeGroup", (-50.71, 99.96), None, (("Custom t Angle", "Reroute.006", "Output"), ("Resolution", "Reroute.002", "Output"), ("Segment CP", "Reroute.014", "Output"), ("Use Custom t", "Reroute.004", "Output"), )),
+            "Group Input": ("NodeGroupInput", (-956.06, 402.28), None, ()),
+            "Group Output": ("NodeGroupOutput", (1102.8, 71.4), None, (("Arcs Info", "Combine Bundle", "Bundle"), ("Meshed", "Index Switch.002", "Output"), )),
+            "Group.001": ("GeometryNodeGroup", (-46.54, -141.04), None, (("Custom t Angle", "Reroute.006", "Output"), ("Resolution", "Reroute.002", "Output"), ("Segment CP", "Reroute.014", "Output"), ("Use Custom t", "Reroute.004", "Output"), )),
+            "Group.004": ("GeometryNodeGroup", (-51.82, -639.35), None, (("Custom t", "Reroute.006", "Output"), ("Resolution", "Reroute.002", "Output"), ("Segment CP", "Reroute.014", "Output"), ("Use Custom t", "Reroute.004", "Output"), )),
+            "Group.006": ("GeometryNodeGroup", (-51.39, 587.67), None, (("Control Geometry", "Reroute.014", "Output"), ("Custom Evaluation Points", "Reroute.006", "Output"), ("Resolution", "Reroute.002", "Output"), ("Use Custom Evaluation Points", "Reroute.004", "Output"), )),
+            "Group.007": ("GeometryNodeGroup", (-49.19, -380.43), None, (("Custom t", "Reroute.006", "Output"), ("Resolution", "Reroute.002", "Output"), ("Segment CP", "Reroute.014", "Output"), ("Use Custom t", "Reroute.004", "Output"), )),
+            "Group.009": ("GeometryNodeGroup", (-50.27, 412.9), None, (("Clamped", "Separate Bundle", "Clamped"), ("Control Geom", "Reroute.014", "Output"), ("Custom t", "Reroute.006", "Output"), ("Cyclic", "Separate Bundle", "Cyclic"), ("Degree", "Separate Bundle", "Degree"), ("Knot", "Separate Bundle", "Knot"), ("Max Parameter", "Separate Bundle", "Max Parameter"), ("Min Parameter", "Separate Bundle", "Min Parameter"), ("Resolution", "Reroute.002", "Output"), ("Use Custom t", "Reroute.004", "Output"), )),
+            "Index Switch.002": ("GeometryNodeIndexSwitch", (596.43, 614.56), None, (("0", "Switch", "Output"), ("1", "Group.009", "Geometry"), ("2", "Group", "Meshed Arc"), ("3", "Group.001", "Mesh"), ("4", "Group.007", "Meshed Ellipse"), ("5", "Group.004", "Meshed Ellipse"), ("Index", "Reroute.005", "Output"), )),
+            "Index Switch.003": ("GeometryNodeIndexSwitch", (603.38, 330.91), None, (("2", "Group", "Center"), ("3", "Group.001", "Center"), ("Index", "Reroute.005", "Output"), )),
+            "Index Switch.004": ("GeometryNodeIndexSwitch", (604.2, 134.99), None, (("2", "Group", "Radius"), ("3", "Group.001", "Raduis"), ("Index", "Reroute.005", "Output"), )),
+            "Index Switch.005": ("GeometryNodeIndexSwitch", (585.73, -425.65), None, (("4", "Group.007", "a radius"), ("5", "Group.004", "a radius"), ("Index", "Reroute.005", "Output"), )),
+            "Index Switch.006": ("GeometryNodeIndexSwitch", (577.7, -612.08), None, (("4", "Group.007", "b radius"), ("5", "Group.004", "b radius"), ("Index", "Reroute.005", "Output"), )),
+            "Index Switch.007": ("GeometryNodeIndexSwitch", (598.77, -39.19), None, (("4", "Group.007", "Basis"), ("5", "Group.004", "Basis"), ("Index", "Reroute.005", "Output"), )),
+            "Index Switch.008": ("GeometryNodeIndexSwitch", (592.4, -211.48), None, (("2", "Group", "Scaled Basis"), ("3", "Group.001", "Scaled Basis"), ("4", "Group.007", "Scaled Basis"), ("5", "Group.004", "Scaled Basis"), ("Index", "Reroute.005", "Output"), )),
+            "Remove Named Attribute": ("GeometryNodeRemoveAttribute", (438.4, -157.04), "Frame", (("Geometry", "Reroute.001", "Output"), )),
+            "Reroute": ("NodeReroute", (-119.76, 642.92), None, (("Input", "Separate Bundle", "Segment Type"), )),
+            "Reroute.001": ("NodeReroute", (35.21, -191.75), "Frame", (("Input", "Group Input", "Segment CP"), )),
+            "Reroute.002": ("NodeReroute", (-263.7, 253.3), None, (("Input", "Separate Bundle", "Resolution"), )),
+            "Reroute.004": ("NodeReroute", (-381.0, -248.17), None, (("Input", "Group Input", "Use Custom Evaluation Points"), )),
+            "Reroute.005": ("NodeReroute", (431.36, 643.4), None, (("Input", "Reroute", "Output"), )),
+            "Reroute.006": ("NodeReroute", (-381.0, -271.1), None, (("Input", "Group Input", "Custom Evaluation Points"), )),
+            "Reroute.014": ("NodeReroute", (-263.7, 406.98), None, (("Input", "Group Input", "Segment CP"), )),
+            "Separate Bundle": ("NodeSeparateBundle", (-533.4, 316.67), None, (("Bundle", "Group Input", "Segment Info"), )),
+            "Switch": ("GeometryNodeSwitch", (663.49, -93.64), "Frame", (("False", "Group.006", "Meshed Bezier Segment"), ("Switch", "Boolean Math", "Boolean"), ("True", "Remove Named Attribute", "Geometry"), )),
+        }

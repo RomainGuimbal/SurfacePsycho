@@ -19,3 +19,15 @@ class SPCurveCurvature(CustomGeometryGroup):
             (velocity.cross(acceleration).props(hide=True).length().props(hide=True) / velocity.length().props(hide=True) ** 3.0).props(hide=True)
             >> k
         )
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Group Input": ("NodeGroupInput", (-385.4, 44.32), None, ()),
+            "Group Output": ("NodeGroupOutput", (392.35, 0.0), None, (("k", "Math.015", "Value"), )),
+            "Math.011": ("ShaderNodeMath", (23.92, 11.88), None, (("Value", "Vector Math.024", "Value"), )),
+            "Math.015": ("ShaderNodeMath", (202.35, 7.87), None, (("Value", "Vector Math.023", "Value"), ("Value#1", "Math.011", "Value"), )),
+            "Vector Math.023": ("ShaderNodeVectorMath", (17.35, 51.43), None, (("Vector", "Vector Math.028", "Vector"), )),
+            "Vector Math.024": ("ShaderNodeVectorMath", (-161.71, -51.43), None, (("Vector", "Group Input", "Velocity"), )),
+            "Vector Math.028": ("ShaderNodeVectorMath", (-159.34, 49.79), None, (("Vector", "Group Input", "Velocity"), ("Vector#1", "Group Input", "Acceleration"), )),
+        }

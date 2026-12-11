@@ -22,3 +22,21 @@ class SPCurvatureFromDerivatives(CustomGeometryGroup):
             (reroute.o.output - vector_math_1) / g.Reroute(input=vector_math).props(width=9.5)
             >> curvature
         )
+
+        # Restore authored node names and positions (matched by tree
+        # structure — see TreeBuilder.layout_snapshot).
+        tree.layout_snapshot = {
+            "Group Input": ("NodeGroupInput", (-589.07, 63.16), None, ()),
+            "Group Output": ("NodeGroupOutput", (588.43, 41.7), None, (("Curvature", "Vector Math.009", "Vector"), )),
+            "Math.006": ("ShaderNodeMath", (-184.07, 13.65), None, (("Value", "Vector Math.016", "Value"), ("Value#1", "Vector Math.006", "Value"), )),
+            "Reroute": ("NodeReroute", (-386.57, 149.81), None, (("Input", "Group Input", "Tangent"), )),
+            "Reroute.001": ("NodeReroute", (-44.07, 149.81), None, (("Input", "Reroute", "Output"), )),
+            "Reroute.002": ("NodeReroute", (-386.57, -183.53), None, (("Input", "Group Input", "Acceleration"), )),
+            "Reroute.003": ("NodeReroute", (158.43, -183.53), None, (("Input", "Reroute.002", "Output"), )),
+            "Reroute.004": ("NodeReroute", (348.43, 77.8), None, (("Input", "Vector Math.006", "Value"), )),
+            "Vector Math.006": ("ShaderNodeVectorMath", (-386.57, 87.73), None, (("Vector", "Group Input", "Tangent"), ("Vector#1", "Group Input", "Tangent"), )),
+            "Vector Math.007": ("ShaderNodeVectorMath", (208.43, -43.35), None, (("Vector", "Reroute.003", "Output"), ("Vector#1", "Vector Math.008", "Vector"), )),
+            "Vector Math.008": ("ShaderNodeVectorMath", (18.43, 13.65), None, (("Scale", "Math.006", "Value"), ("Vector", "Reroute.001", "Output"), )),
+            "Vector Math.009": ("ShaderNodeVectorMath", (398.43, 41.7), None, (("Vector", "Vector Math.007", "Vector"), ("Vector#1", "Reroute.004", "Output"), )),
+            "Vector Math.016": ("ShaderNodeVectorMath", (-386.57, 13.65), None, (("Vector", "Group Input", "Tangent"), ("Vector#1", "Group Input", "Acceleration"), )),
+        }
