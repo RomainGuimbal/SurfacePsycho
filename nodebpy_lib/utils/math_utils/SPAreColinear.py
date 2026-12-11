@@ -11,8 +11,8 @@ class SPAreColinear(CustomGeometryGroup):
     def _build_group(self, tree: TreeBuilder[GeometryNodeTree]) -> None:
         tree.disable_arrange()
 
-        vector = tree.inputs.vector("Vector", (0.0, 0.0, 0.0))
-        vector_1 = tree.inputs.vector("Vector", (0.0, 0.0, 0.0))
+        vector = tree.inputs.vector("Vector", (0.0, 0.0, 0.0), hide_value=True)
+        vector_1 = tree.inputs.vector("Vector", (0.0, 0.0, 0.0), hide_value=True)
         tolerence = tree.inputs.float("Tolerence", 0.00001, min_value=-10_000.0, max_value=10_000.0)
         result = tree.outputs.boolean("Result")
 

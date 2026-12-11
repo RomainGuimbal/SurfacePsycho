@@ -12,7 +12,7 @@ class SPAvoidSharpTwist(CustomGeometryGroup):
         tree.disable_arrange()
 
         enable = tree.inputs.boolean("Enable", False)
-        vector = tree.inputs.vector("Vector", (0.0, 0.0, 0.0))
+        vector = tree.inputs.vector("Vector", (0.0, 0.0, 0.0), hide_value=True)
         vector_1 = tree.outputs.vector("Vector")
 
         reroute = g.Reroute(input=vector).props(width=19.0)

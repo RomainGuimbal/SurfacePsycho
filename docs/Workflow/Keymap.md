@@ -26,10 +26,11 @@ ____
 <!-- `Ctrl+B`: Fillet ?-->
 ## C
 `C`: Connect <!-- or A for align ? -->
-<!-- ``Shift``+`C`: Crop ? or T for generic trim tool-->
-<!-- `Ctrl`+`C`: Copy-->
+<!-- `Shift`+`C`: Crop ? or T for generic trim tool-->
+<!-- `Ctrl`+`C`: Copy     C + H > copy and hide original -->
 
 ## D
+`D`: Degree change
 <!-- `D`: Degree change. And resample ? -->
 ## E
 `E`: Extract segment

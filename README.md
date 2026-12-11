@@ -32,8 +32,8 @@ SurfacePsycho is close to able to do complete STEP/IGES import, and for the firs
    2. Clone your fork on your machine *
    3. Install [*Move yo' Node*](https://github.com/RomainGuimbal/MoveYoNode/releases) add-on ("MYN"). This is an add-on to manage the nodes
    4. Configure MYN user preferences
-      - Working folder : where you have the blend files you are making the nodes in (if you want to take a look, mine are here [https://github.com/RomainGuimbal/Bezier-quest](https://github.com/RomainGuimbal/Bezier-quest))
-      - Lib path : this repo / SP NodeLib.blend
+      - Working folder : where you have the blend files you are making the nodes in
+      - Lib path : ``surfacepsycho/SP NodeLib.blend``
    5. MYN has a tab in the right panel of the node editor 
 ### Make a node
    1. Import all existing node groups by using ``Import Lib`` in MYN panel 
@@ -49,6 +49,14 @@ SurfacePsycho is close to able to do complete STEP/IGES import, and for the firs
    > *If you are not familiar with git, use [GitHub Desktop](https://docs.github.com/en/desktop/installing-and-authenticating-to-github-desktop/installing-github-desktop)
 
    > **To remove conflict issues, the lib file will be eventually replaced by nodebpy files. However there is still some work before this can be seamless
+
+### Edit a node
+   1. Link the node you want to edit (or use ``Import Lib`` for simplicity)
+   2. Make it local
+   3. Edit
+   4. ``Push to Lib``
+   
+   > Alternatively, for simple changes, you can directly edit the lib file 
 
 
 ---
