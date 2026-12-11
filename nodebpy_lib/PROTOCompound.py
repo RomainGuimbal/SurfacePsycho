@@ -16,7 +16,7 @@ class PROTOCompound(CustomGeometryGroup):
         geometry = tree.inputs.geometry("Geometry")
         meshing_resolution = tree.inputs.integer("Meshing Resolution", 16, min_value=1)
         auto_knot_method = tree.inputs.menu("Auto Knot Method", "Centripetal", optional_label=True, structure_type="SINGLE", force_non_field=True)
-        flattness_sensivity = tree.inputs.float("Flattness Sensivity", 0.01, min_value=-10_000.0, max_value=10_000.0)
+        flattness_sensitivity = tree.inputs.float("Flattness Sensitivity", 0.01, min_value=-10_000.0, max_value=10_000.0)
         geometry_1 = tree.outputs.geometry("Geometry")
 
         reroute = g.Reroute(input=meshing_resolution).props(width=19.0)
@@ -31,7 +31,7 @@ class PROTOCompound(CustomGeometryGroup):
         sp_bezier_patch_meshing = SPBezierPatchMeshing(Geometry=SPReorderGridIndex(Geometry=realize_instances).props(width=272.18), **{"Resolution U": reroute, "Resolution V": reroute}).props(width=200.0)
         sp_flatpatch_meshing = SPFlatPatchMeshing(Geometry=g.DeleteGeometry.edge(realize_instances, g.EdgeNeighbors() > 1), Resolution=reroute, Orient=True, Scale=0.001, **{"Auto Knot Method": g.Reroute(input=auto_knot_method).props(width=19.0)}).props(width=180.0)
         vector_math = g.AttributeStatistic.face.vector(realize_instances, attribute=g.Normal().o.normal).o.standard_deviation.length()
-        switch = (vector_math > flattness_sensivity).switch.geometry(sp_flatpatch_meshing, sp_bezier_patch_meshing)
+        switch = (vector_math > flattness_sensitivity).switch.geometry(sp_flatpatch_meshing, sp_bezier_patch_meshing)
         g.GeometryToInstance(switch) >> flat_patches.input
 
         flat_patches.output >> geometry_1
@@ -41,7 +41,7 @@ class PROTOCompound(CustomGeometryGroup):
         tree.layout_snapshot = {
             "Attribute Statistic": ("GeometryNodeAttributeStatistic", (1344.17, -741.44), None, (("Attribute", "Normal", "Normal"), ("Geometry", "Realize Instances", "Geometry"), )),
             "Compare": ("FunctionNodeCompare", (1344.79, -43.97), None, (("A", "Edge Neighbors", "Face Count"), )),
-            "Compare.001": ("FunctionNodeCompare", (1718.91, -886.76), None, (("A", "Vector Math", "Value"), ("B", "Group Input", "Flattness Sensivity"), )),
+            "Compare.001": ("FunctionNodeCompare", (1718.91, -886.76), None, (("A", "Vector Math", "Value"), ("B", "Group Input", "Flattness Sensitivity"), )),
             "Delete Geometry": ("GeometryNodeDeleteGeometry", (1553.33, -35.26), None, (("Geometry", "Realize Instances", "Geometry"), ("Selection", "Compare", "Result"), )),
             "Edge Neighbors": ("GeometryNodeInputMeshEdgeNeighbors", (1160.79, -111.5), None, ()),
             "For Each Geometry Element Input.001": ("GeometryNodeForeachGeometryElementInput", (835.55, -404.44), None, (("Geometry", "Split to Instances.002", "Instances"), )),

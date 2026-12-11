@@ -14,7 +14,7 @@ class SPSplitToPatches(CustomGeometryGroup):
         tree.disable_arrange()
 
         geometry = tree.inputs.geometry("Geometry")
-        flattness_sensivity = tree.inputs.float("Flattness Sensivity", 0.01, min_value=-10_000.0, max_value=10_000.0)
+        flattness_sensitivity = tree.inputs.float("Flattness Sensitivity", 0.01, min_value=-10_000.0, max_value=10_000.0)
         geometry_1 = tree.outputs.geometry("Geometry")
 
         with g.Frame("Split patches"):
@@ -30,7 +30,7 @@ class SPSplitToPatches(CustomGeometryGroup):
             instances = for_each.generated_items.geometry(name="Instances")
             realize_instances = g.RealizeInstances(geometry=for_each.input.o.element, realize_to_point_domain=True)
             attribute_statistic = g.AttributeStatistic.face.vector(realize_instances, attribute=g.Normal().o.normal).props(hide_inputs=["Selection"], hide_outputs=["Mean", "Median", "Sum", "Min", "Max", "Range", "Variance"])
-            compare = attribute_statistic.o.standard_deviation.length() > g.Reroute(input=flattness_sensivity).props(width=19.0)
+            compare = attribute_statistic.o.standard_deviation.length() > g.Reroute(input=flattness_sensitivity).props(width=19.0)
             switch = compare.switch.geometry(for_each.input.o.element, g.GeometryToInstance(SPReorderGridIndex(Geometry=realize_instances).props(width=240.0)))
             switch_1 = compare.switch.integer(SPObjectTypeID().props(width=160.0), SPObjectTypeID(**{"Object Type": "Bezier Surface"}).props(width=160.0))
             switch_1 >> output.input
@@ -63,7 +63,7 @@ class SPSplitToPatches(CustomGeometryGroup):
             "Normal": ("GeometryNodeInputNormal", (219.98, -371.89), "Frame.001", ()),
             "Realize Instances": ("GeometryNodeRealizeInstances", (221.55, -202.78), "Frame.001", (("Geometry", "For Each Geometry Element Input.001", "Element"), )),
             "Realize Instances.001": ("GeometryNodeRealizeInstances", (3573.58, -610.16), None, (("Geometry", "Separate Geometry", "Selection"), )),
-            "Reroute": ("NodeReroute", (771.16, -479.46), "Frame.001", (("Input", "Group Input", "Flattness Sensivity"), )),
+            "Reroute": ("NodeReroute", (771.16, -479.46), "Frame.001", (("Input", "Group Input", "Flattness Sensitivity"), )),
             "SP - Object Type ID": ("GeometryNodeGroup", (852.65, -469.94), "Frame.001", ()),
             "SP - Object Type ID.001": ("GeometryNodeGroup", (851.15, -589.97), "Frame.001", ()),
             "SP - Reorder Grid Index": ("GeometryNodeGroup", (503.5, -29.92), "Frame.001", (("Geometry", "Realize Instances", "Geometry"), )),
