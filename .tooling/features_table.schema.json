@@ -49,6 +49,7 @@
           "copy",
           "curve",
           "fillet",
+          "fit",
           "flat",
           "index",
           "meshing",
@@ -90,7 +91,8 @@
         "nodegroup",
         "operator",
         "object",
-        "collection"
+        "collection",
+        "legacy"
       ]
     },
     "feature": {

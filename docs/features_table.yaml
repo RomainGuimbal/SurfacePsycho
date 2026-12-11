@@ -3,7 +3,7 @@
   Comment: null
   author: Romain Guimbal
   catalog: connect
-  file: SP NodeLib.blend
+  file: null
   icon filename: SP - Connect Surface.png
   tags:
     - connect
@@ -38,9 +38,10 @@
   file: SP NodeLib.blend
   icon filename: SP - Fit Curve.png
   tags:
-    - rebuild
     - curve
     - flat
+    - fit
+    - rebuild
   testing: none
 - id: SP - Reorder Curve Index
   type: modifier
@@ -820,6 +821,7 @@
     - rebuild
     - nurbs
     - surface
+    - fit
   testing: none
 - id: SP - Sweep
   type: modifier
@@ -922,7 +924,7 @@
   catalog: null
   file: null
   icon filename: null
-  testing: none
+  testing: light
 - id: SP - Isoparametric Curve
   type: modifier
   author: Romain Guimbal
@@ -1027,6 +1029,7 @@
   icon filename: SP - Fill Patch.png
   tags:
     - surface
+    - fit
   testing: none
 - id: SP - Square Fill
   type: modifier
@@ -1154,7 +1157,7 @@
   type: modifier
   author: Romain Guimbal
   catalog: trim
-  file: SP NodeLib.blend
+  file: null
   icon filename: SP - Trim Bezier Patch as Compound.png
   tags:
     - trim
@@ -1184,7 +1187,7 @@
   type: modifier
   author: Romain Guimbal
   catalog: convert
-  file: SP NodeLib.blend
+  file: null
   icon filename: SP - NURBS to Bezier Patch.png
   tags:
     - convert
@@ -1324,7 +1327,7 @@
     - trim
     - bezier
 - id: SP - Curvatures Probe
-  type: object
+  type: legacy
   author: Romain Guimbal
   catalog: null
   file: Principal curvature.blend
@@ -1553,3 +1556,11 @@
     - flat
     - shape
   testing: none
+- id: SP - Fill 3D Contour
+  type: modifier
+  author: Romain Guimbal
+  catalog: blend & fill
+  testing: none
+  tags:
+    - fit
+  file: SP NodeLib.blend

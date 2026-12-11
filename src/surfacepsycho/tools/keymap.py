@@ -30,6 +30,11 @@ OBJ_KEYMAP = (
         {"type": "N", "value": "PRESS", "alt": True},
         None,
     ),
+    (
+        "object.sp_segments_to_wire",
+        {"type": "W", "value": "PRESS", "shift": True},
+        None,
+    ),
 )
 
 EDIT_KEYMAP = (

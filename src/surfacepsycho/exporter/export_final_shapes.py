@@ -79,7 +79,7 @@ def geom_to_topods_face(geom_surf, outer_wire=None, inner_wires=None):
         makeface = BRepBuilderAPI_MakeFace(geom_surf, outer_wire, False)  # ,1e-6)
 
         # Add inner wires (holes)
-        if inner_wires is not None :
+        if inner_wires is not None:
             for inner_wire in inner_wires:
                 makeface.Add(inner_wire)
 
@@ -100,18 +100,16 @@ def geom_to_topods_face(geom_surf, outer_wire=None, inner_wires=None):
 
 # Bezier face
 def bezier_face_to_topods(ob, scale=1000):
-    u_count = int(ob.data.attributes["CP_count"].data[0].value)
-    v_count = int(ob.data.attributes["CP_count"].data[1].value)
-    points = read_attribute_by_name(ob, "CP_any_order_surf", u_count * v_count)
+    u_count, v_count = read_attribute_by_name(ob, "CP_count", 2)
+    grid_len = u_count * v_count
+    points = read_attribute_by_name(ob, "CP_any_order_surf", grid_len)
     points *= scale
 
     controlPoints = TColgp_Array2OfPnt(1, u_count, 1, v_count)
     for i in range(v_count):
         for j in range(u_count):
             id = u_count * i + j
-            controlPoints.SetValue(
-                j + 1, i + 1, gp_Pnt(points[id][0], points[id][1], points[id][2])
-            )
+            controlPoints.SetValue(j + 1, i + 1, gp_Pnt(*points[id]))
 
     geom_surf = Geom_BezierSurface(controlPoints)
 
@@ -138,7 +136,8 @@ def bezier_face_to_topods(ob, scale=1000):
 def NURBS_face_to_topods(ob, scale=1000):
     # Get attributes
     u_count, v_count = read_attribute_by_name(ob, "CP_count", 2)
-    points = read_attribute_by_name(ob, "CP_NURBS_surf", u_count * v_count)
+    grid_len = u_count * v_count
+    points = read_attribute_by_name(ob, "CP_NURBS_surf", grid_len)
     points *= scale
     degree_u, degree_v = read_attribute_by_name(ob, "Degrees", 2)
 
@@ -153,9 +152,9 @@ def NURBS_face_to_topods(ob, scale=1000):
         isperiodic_u, isperiodic_v = False, False
 
     try:
-        weigths_att = read_attribute_by_name(ob, "Weights", u_count * v_count)
+        weigths_att = read_attribute_by_name(ob, "grid_weight", grid_len)
     except KeyError:
-        weigths_att = np.ones(u_count * v_count, dtype=float)
+        weigths_att = np.ones(grid_len, dtype=float)
 
     points = points.reshape(v_count, u_count, 3).transpose(1, 0, 2)
     weigths_att = weigths_att.reshape(v_count, u_count).transpose()
@@ -258,7 +257,7 @@ def cone_face_to_topods(ob, scale=1000):
         "IsPeriodic_trim_contour",
         is2D=True,
         geom_surf=geom_surf,
-        scale=(1, face_length*scale)
+        scale=(1, face_length * scale),
     )
 
     # Create topods face

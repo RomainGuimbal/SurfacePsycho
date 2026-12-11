@@ -67,6 +67,101 @@ def save_last_options(operator: Operator, context, prefix: str, names) -> None:
         setattr(last, prefix + name, getattr(operator, name))
 
 
+def square_fill(context, selection):
+    fill_ng, meshing_ng = append_multiple_node_groups(
+        ["SP - Square Fill", SP_obj_type.BEZIER_SURFACE.mesher_name]
+    )
+
+    # Create the patch
+    mesh = bpy.data.meshes.new("Fill Patch")
+    mesh.from_pydata([Vector((0, 0, 0))], [], [])
+    fill_object = bpy.data.objects.new("Fill Patch", mesh)
+    fill_object.location = selection_mean_point(selection)
+    context.collection.objects.link(fill_object)
+
+    add_modifier_asset_from_node_group(
+        fill_object,
+        fill_ng,
+        {
+            "Target 1": context.scene.objects[selection[0][0]],
+            "Target Segment 1": selection[0][1],
+            "Target 2": context.scene.objects[selection[1][0]],
+            "Target Segment 2": selection[1][1],
+            "Target 3": context.scene.objects[selection[2][0]],
+            "Target Segment 3": selection[2][1],
+            "Target 4": context.scene.objects[selection[3][0]],
+            "Target Segment 4": selection[3][1],
+        },
+    )
+    add_modifier_asset_from_node_group(
+        fill_object,
+        meshing_ng,
+        pin=True,
+    )
+    return fill_object
+
+
+def copy_selected_segments(context, selection, obj, copy_ng):
+    target_objects = [context.scene.objects[seg[0]] for seg in selection]
+    target_segments = [seg[1] for seg in selection]
+
+    for i in range(len(target_objects)):
+        add_modifier_asset_from_node_group(
+            obj,
+            copy_ng,
+            {
+                "Target": target_objects[i],
+                "Target Segment": target_segments[i],
+                "Target Shape": "Segment",
+                "Keep Existing": True,
+                "Auto": False,
+                "Merge": True,
+            },
+        )
+
+
+def selection_barycenter(selection):
+    target_positions = [Vector(seg[2]) for seg in selection]
+    loc = Vector()
+    for tp in target_positions:
+        loc += tp
+    loc /= len(target_positions)
+    return loc
+
+
+def segments_to_wire(context, selection, mesher):
+    copy_ng, meshing_ng = append_multiple_node_groups(["SP - Copy Geometry", mesher])
+
+    mesh = bpy.data.meshes.new("Curve")
+    mesh.from_pydata([], [], [])
+    obj = bpy.data.objects.new("Curve", mesh)
+    obj.location = selection_barycenter(selection)
+    context.collection.objects.link(obj)
+
+    copy_selected_segments(context, selection, obj, copy_ng)
+
+    mesher_settings = {}
+    if mesher == SP_obj_type.PLANE.mesher_name:
+        mesher_settings.update({"Orient": True})
+
+    add_modifier_asset_from_node_group(obj, meshing_ng, mesher_settings)
+
+
+def fit_fill(context, selection):
+    copy_ng, fill_ng, meshing_ng = append_multiple_node_groups(
+        ["SP - Copy Geometry", "SP - Fill 3D Contour", SP_obj_type.BEZIER_SURFACE.mesher_name]
+    )
+    mesh = bpy.data.meshes.new("Fill")
+    mesh.from_pydata([], [], [])
+    obj = bpy.data.objects.new("Curve", mesh)
+    obj.location = selection_barycenter(selection)
+    context.collection.objects.link(obj)
+
+    copy_selected_segments(context, selection, obj, copy_ng)
+    add_modifier_asset_from_node_group(obj, fill_ng)
+    add_modifier_asset_from_node_group(obj, meshing_ng)
+
+
 class SP_OT_add_library(Operator):
     bl_idname = "wm.sp_add_library"
     bl_label = "SP - Add Library"
@@ -1725,51 +1820,64 @@ class SP_OT_add_isoparam(Operator):
         return {"PASS_THROUGH"}
 
 
+def get_available_fill_methods(self, context):
+    select_len = len(get_selected_segments(context))
+    items = [
+        ("flat", "Flat", "", 1),
+        ("fit", "Fit", "Fit and trim a Bezier patch to selected segments", 2),
+    ]
+    if select_len == 4:
+        items.insert(0, ("square", "Square", "Fill with a non-trimmed Coon patch", 0))
+    return items
+
+
 class SP_OT_fill(Operator):
     bl_idname = "object.sp_fill"
     bl_label = "SP - Fill"
     bl_options = {"REGISTER", "UNDO"}
 
+    method: bpy.props.EnumProperty(
+        name="Method",
+        items=get_available_fill_methods,
+        default=0,
+    )
+
     def execute(self, context):
-        # square fill
-        selection = get_selected_segments(context)
-        if len(selection) == 4:
-            fill_ng, meshing_ng = append_multiple_node_groups(
-                ["SP - Square Fill", SP_obj_type.BEZIER_SURFACE.mesher_name]
-            )
+        self.selection = get_selected_segments(context)
+        match len(self.selection):
+            case 4:
+                match self.method:
+                    case "square":
+                        fill_object = square_fill(context, self.selection)
+                    case "flat":
+                        fill_object = segments_to_wire(
+                            context, self.selection, SP_obj_type.PLANE.mesher_name
+                        )
+                    case "fit":
+                        fill_object = fit_fill(context, self.selection)
+            case 0:
+                self.report({"INFO"}, "Select segments")
+                return {"CANCELLED"}
+            case _:
+                match self.method:
+                    case "flat":
+                        fill_object = segments_to_wire(
+                            context, self.selection, SP_obj_type.PLANE.mesher_name
+                        )
+                    case "fit":
+                        fill_object = fit_fill(context, self.selection)
 
-            # Create the patch
-            mesh = bpy.data.meshes.new("Fill Patch")
-            mesh.from_pydata([Vector((0, 0, 0))], [], [])
-            fill_object = bpy.data.objects.new("Fill Patch", mesh)
-            fill_object.location = selection_mean_point(selection)
-            context.collection.objects.link(fill_object)
+        context.view_layer.objects.active = fill_object
+        return {"FINISHED"}
 
-            add_modifier_asset_from_node_group(
-                fill_object,
-                fill_ng,
-                {
-                    "Target 1": context.scene.objects[selection[0][0]],
-                    "Target Segment 1": selection[0][1],
-                    "Target 2": context.scene.objects[selection[1][0]],
-                    "Target Segment 2": selection[1][1],
-                    "Target 3": context.scene.objects[selection[2][0]],
-                    "Target Segment 3": selection[2][1],
-                    "Target 4": context.scene.objects[selection[3][0]],
-                    "Target Segment 4": selection[3][1],
-                },
-            )
-            add_modifier_asset_from_node_group(
-                fill_object,
-                meshing_ng,
-                pin=True,
-            )
-            fill_object.select_set(True)
-            context.view_layer.objects.active = fill_object
-            return {"FINISHED"}
-        else:
-            self.report({"INFO"}, "Select 4 segments")
-            return {"CANCELLED"}
+    def draw(self, context):
+        layout = self.layout
+        layout.use_property_split = True
+        layout.use_property_decorate = False
+
+        col = layout.column()
+        row = col.row()
+        row.prop(self, "method", expand=True)
 
 
 class SP_OT_loft(Operator):
@@ -1816,7 +1924,7 @@ class SP_OT_loft(Operator):
 
         # Create the patch
         mesh = bpy.data.meshes.new("Loft Patch")
-        mesh.from_pydata([Vector((0, 0, 0))], [], [])
+        mesh.from_pydata([], [], [])
         loft_object = bpy.data.objects.new("Loft Patch", mesh)
         loft_object.location = self.obj_loc
         context.collection.objects.link(loft_object)
@@ -1847,45 +1955,23 @@ class SP_OT_SegmentsToWire(Operator):
     bl_label = "SP - Segments to Wire"
     bl_options = {"REGISTER", "UNDO"}
 
+    mesher: bpy.props.EnumProperty(
+        name="Shape Type",
+        items=[
+            (SP_obj_type.CURVE.mesher_name, "Curve", "", 1),
+            (SP_obj_type.PLANE.mesher_name, "Flat Patch", "", 2),
+        ],
+    )
+
     def execute(self, context):
         selection = get_selected_segments(context)
         if len(selection) == 0:
             return {"CANCELLED"}
-        target_objects = [context.scene.objects[seg[0]] for seg in selection]
-        target_segments = [seg[1] for seg in selection]
-        target_positions = [Vector(seg[2]) for seg in selection]
-
-        loc = Vector()
-        for tp in target_positions:
-            loc += tp
-        loc /= len(target_positions)
-
-        mesh = bpy.data.meshes.new("Curve")
-        mesh.from_pydata([Vector((0, 0, 0))], [], [])
-        obj = bpy.data.objects.new("Curve", mesh)
-        obj.location = loc
-        context.collection.objects.link(obj)
-
-        copy_ng, meshing_ng = append_multiple_node_groups(
-            ["SP - Copy Geometry", "SP - Curve Meshing"]
-        )
-
-        for i in range(len(target_objects)):
-            add_modifier_asset_from_node_group(
-                obj,
-                copy_ng,
-                {
-                    "Target": target_objects[i],
-                    "Target Segment": target_segments[i],
-                    "Target Shape": "Segment",
-                    "Keep Existing": True,
-                    "Auto": False,
-                    "Merge": True,
-                },
-            )
-        add_modifier_asset_from_node_group(obj, meshing_ng)
-
+        segments_to_wire(context, selection, self.mesher)
         return {"FINISHED"}
+
+    # TODO class SP_OT_CopyGeometry():
+    # - Options with letters là
 
 
 classes = [
