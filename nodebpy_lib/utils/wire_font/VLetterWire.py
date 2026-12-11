@@ -6,7 +6,7 @@ from nodebpy.builder import CustomGeometryGroup
 class VLetterWire(CustomGeometryGroup):
     _name = "V Letter Wire"
     _color_tag = "INPUT"
-    _tree_properties = {"default_group_node_width": 160}
+    _tree_properties = {"default_group_node_width": 130}
 
     def _build_group(self, tree: TreeBuilder[GeometryNodeTree]) -> None:
         tree.disable_arrange()
