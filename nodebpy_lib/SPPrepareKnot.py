@@ -110,12 +110,15 @@ class SPPrepareKnot(CustomGeometryGroup):
             reroute_34 = g.Reroute(input=switch_4).props(width=19.0)
             sample_index_3 = g.SampleIndex.point.float(reroute_33, reroute_34, g.Reroute(input=reroute_32.o.output).props(width=19.0))
             sample_index_4 = g.SampleIndex.point.float(reroute_33, reroute_34, g.Reroute(input=reroute_31.o.output).props(width=19.0))
-        g.Reroute(input=switch_2).props(width=19.0) >> compact_knot_length
+        reroute_35 = g.Reroute(input=switch_2).props(width=19.0)
+        _field_to_list = g.FieldToList(count=reroute_35, items={"Value": sample_index, "Value.001": sample_index_1})
+        _field_to_list_1 = g.FieldToList(count=integer_math_1, items={"Value": sample_index_2})
 
         reroute_20 >> support
         sample_index_2 >> knot
         sample_index >> unique_knot
         sample_index_1 >> multiplicity
+        reroute_35 >> compact_knot_length
         sample_index_3 >> min_parameter
         sample_index_4 >> max_parameter
 
@@ -125,6 +128,8 @@ class SPPrepareKnot(CustomGeometryGroup):
             "Boolean Math": ("FunctionNodeBooleanMath", (313.76, -97.39), "Frame.008", (("Boolean", "Group.012", "Custom knot exists"), ("Boolean#1", "Group Input", "Overwrite Knot"), )),
             "Compare.001": ("FunctionNodeCompare", (178.48, -88.25), "Frame.004", (("A", "Reroute.035", "Output"), )),
             "Compare.006": ("FunctionNodeCompare", (30.18, -93.91), "Frame.006", (("A", "Index.004", "Index"), ("B", "Group", "Length"), )),
+            "Field to List": ("GeometryNodeFieldToList", (2749.43, 99.89), None, (("Count", "Integer Math.002", "Value"), ("Value", "Sample Index", "Value"), )),
+            "Field to List.001": ("GeometryNodeFieldToList", (2756.94, -4.61), None, (("Count", "Reroute.001", "Output"), ("Value", "Sample Index.001", "Value"), ("Value.001", "Sample Index.002", "Value"), )),
             "Frame": ("NodeFrame", (-386.47, 873.88), None, ()),
             "Frame.001": ("NodeFrame", (314.47, 872.03), None, ()),
             "Frame.002": ("NodeFrame", (30.18, -137.43), "Frame.005", ()),
@@ -176,7 +181,7 @@ class SPPrepareKnot(CustomGeometryGroup):
             "Reroute.008": ("NodeReroute", (-578.04, -88.37), None, (("Input", "Group Input", "Knot Name"), )),
             "Reroute.009": ("NodeReroute", (-584.01, -109.46), None, (("Input", "Group Input", "Multiplicity Name"), )),
             "Reroute.010": ("NodeReroute", (2310.46, 370.64), None, (("Input", "Mesh Line", "Mesh"), )),
-            "Reroute.011": ("NodeReroute", (536.28, -225.91), "Frame.004", (("Input", "Reroute.035", "Output"), )),
+            "Reroute.011": ("NodeReroute", (529.89, -212.22), "Frame.004", (("Input", "Reroute.035", "Output"), )),
             "Reroute.012": ("NodeReroute", (35.21, -166.56), "Frame.009", (("Input", "Group.012", "Custom Multiplicity"), )),
             "Reroute.013": ("NodeReroute", (180.0, -35.21), "Frame.002", ()),
             "Reroute.014": ("NodeReroute", (-305.04, -9.53), None, (("Input", "Reroute.017", "Output"), )),

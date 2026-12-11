@@ -319,7 +319,6 @@
   file: SP NodeLib.blend
   icon filename: SP - Curve Meshing.png
   tags:
-    - shape
     - meshing
     - curve
     - flat
@@ -409,7 +408,6 @@
   file: SP NodeLib.blend
   icon filename: SP - FlatPatch Meshing.png
   tags:
-    - shape
     - meshing
     - curve
     - flat
@@ -500,7 +498,6 @@
   file: SP NodeLib.blend
   icon filename: SP - Bezier Patch Meshing.png
   tags:
-    - shape
     - meshing
     - bezier
     - surface
@@ -862,7 +859,6 @@
   file: SP NodeLib.blend
   icon filename: SP - NURBS Patch Meshing.png
   tags:
-    - shape
     - meshing
     - nurbs
     - surface
@@ -904,7 +900,6 @@
   file: SP NodeLib.blend
   icon filename: SP - Surface of Revolution Meshing.png
   tags:
-    - shape
     - meshing
     - surface
   testing: none
@@ -942,7 +937,6 @@
   file: SP NodeLib.blend
   icon filename: SP - Surface of Extrusion Meshing.png
   tags:
-    - shape
     - meshing
     - surface
   testing: none
@@ -953,7 +947,6 @@
   file: SP NodeLib.blend
   icon filename: SP - Spherical Meshing.png
   tags:
-    - shape
     - meshing
     - surface
   testing: none
@@ -985,7 +978,6 @@
   file: SP NodeLib.blend
   icon filename: SP - Conical Meshing.png
   tags:
-    - shape
     - meshing
     - surface
   testing: none
@@ -996,7 +988,6 @@
   file: SP NodeLib.blend
   icon filename: SP - Toroidal Meshing.png
   tags:
-    - shape
     - meshing
     - surface
   testing: none
@@ -1017,7 +1008,6 @@
   file: SP NodeLib.blend
   icon filename: SP - Cylindrical Meshing.png
   tags:
-    - shape
     - meshing
     - surface
   testing: none
@@ -1209,7 +1199,6 @@
   file: SP NodeLib.blend
   icon filename: SP - Compound Meshing.png
   tags:
-    - shape
     - meshing
     - compound
   testing: none
@@ -1330,7 +1319,7 @@
   type: legacy
   author: Romain Guimbal
   catalog: null
-  file: Principal curvature.blend
+  file: null
   tags:
     - analyse
     - surface
