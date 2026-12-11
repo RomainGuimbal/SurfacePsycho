@@ -9,6 +9,7 @@ from nodebpy_lib.SPInvertMatrixLUGaussianEliminationList import SPInvertMatrixLU
 from nodebpy_lib.SPPrepareNURBSCurveEval import SPPrepareNURBSCurveEval
 from nodebpy_lib.SPWrapBasisMatrix import SPWrapBasisMatrix
 from nodebpy_lib.utils.SPMatrixViewer import SPMatrixViewer
+from nodebpy_lib.utils.attribute_utils.SPStoreSegmentKnot import SPStoreSegmentKnot
 
 
 class SPInterpolateBsplineSegment(CustomGeometryGroup):
@@ -37,10 +38,10 @@ class SPInterpolateBsplineSegment(CustomGeometryGroup):
         separate_bundle.items.integer("Point Count", structure_type="SINGLE")
         degree = separate_bundle.items.integer("Degree", structure_type="SINGLE")
         separate_bundle.items.integer("Resolution", structure_type="SINGLE")
-        separate_bundle.items.geometry("Knot Support", structure_type="SINGLE")
+        knot_support = separate_bundle.items.geometry("Knot Support", structure_type="SINGLE")
         knot = separate_bundle.items.float("Knot", structure_type="FIELD")
-        separate_bundle.items.float("Unique Knot", structure_type="FIELD")
-        separate_bundle.items.integer("Multiplicity", structure_type="FIELD")
+        unique_knot = separate_bundle.items.float("Unique Knot", structure_type="FIELD")
+        multiplicity = separate_bundle.items.integer("Multiplicity", structure_type="FIELD")
         separate_bundle.items.integer("Compact Knot Length", structure_type="SINGLE")
         separate_bundle.items.matrix("Scaled Basis", structure_type="SINGLE")
         min_parameter = separate_bundle.items.float("Min Parameter", structure_type="SINGLE")
@@ -81,9 +82,10 @@ class SPInterpolateBsplineSegment(CustomGeometryGroup):
         switch = reroute_6.o.output.switch.float(sp_invert_matrix_lu_gaussian_elimination_list, sp_invert_centrosymmetric_matrix_list)
         get_list_item = switch[g.Index()]
         sp_evaluate_nurbs = SPEvaluateNURBS(**{"Control Geom": reroute, "CP Count": reroute_3, "CP Index": cp_index.output, "t Index": t_index.output, "Parametric Space Geom": reroute, "Basis support": reroute_5}, Basis=get_list_item).props(width=300.27)
+        sp_store_segment_knot = SPStoreSegmentKnot(**{"Segment CP": sp_evaluate_nurbs, "Knot support": knot_support.output, "Unique Knot": unique_knot.output}, Multiplicity=multiplicity.output).props(width=221.1)
         sample_index = g.SampleIndex.point.float(reroute_5, get_list_item.point.total(t_index.output), g.Index())
         _sp_matrix_viewer = SPMatrixViewer(**{"m (row count)": reroute_4, "n (col count)": reroute_4}, Matrix=sample_index)
-        has_solution.output.switch.geometry(reroute, sp_evaluate_nurbs) >> geometry_1
+        has_solution.output.switch.geometry(reroute, sp_store_segment_knot) >> geometry_1
 
         # Restore authored node names and positions (matched by tree
         # structure — see TreeBuilder.layout_snapshot).
@@ -100,7 +102,8 @@ class SPInterpolateBsplineSegment(CustomGeometryGroup):
             "Get List Item.001": ("GeometryNodeListGetItem", (3263.66, -98.25), None, (("Index", "Index.002", "Index"), ("List", "Switch.003", "Output"), )),
             "Group": ("GeometryNodeGroup", (3626.29, -328.47), None, (("Matrix", "Sample Index", "Value"), ("m (row count)", "Reroute.012", "Output"), ("n (col count)", "Reroute.012", "Output"), )),
             "Group Input": ("NodeGroupInput", (232.48, 228.43), None, ()),
-            "Group Output": ("NodeGroupOutput", (4522.31, 271.38), None, (("Geometry", "Switch.001", "Output"), )),
+            "Group Output": ("NodeGroupOutput", (4677.68, 81.85), None, (("Geometry", "Switch.001", "Output"), )),
+            "Group.001": ("GeometryNodeGroup", (4113.77, 236.89), None, (("Knot support", "Separate Bundle.002", "Knot Support"), ("Multiplicity", "Separate Bundle.002", "Multiplicity"), ("Segment CP", "Group.010", "Evaluated Geom"), ("Unique Knot", "Separate Bundle.002", "Unique Knot"), )),
             "Group.006": ("GeometryNodeGroup", (2797.25, 470.84), None, (("Matrix", "Separate Bundle.001", "Basis"), ("Size", "Reroute", "Output"), )),
             "Group.007": ("GeometryNodeGroup", (2675.72, -22.54), None, (("Already sorted for pivot", "Boolean Math.001", "Boolean"), ("Matrix", "Field to List", "Basis"), ("Size", "Reroute", "Output"), )),
             "Group.008": ("GeometryNodeGroup", (30.07, -162.7), "Frame.001", (("Basis", "Group.022", "Matrix (t_count*CP_count)"), ("Degree", "Separate Bundle.002", "Degree"), ("basis support", "Points", "Points"), ("cp count", "Domain Size", "Point Count"), ("virtual cp count", "Group.023", "Virtual CP Count"), )),
@@ -125,8 +128,8 @@ class SPInterpolateBsplineSegment(CustomGeometryGroup):
             "Reroute.030": ("NodeReroute", (3182.76, 177.71), None, (("Input", "Reroute.004", "Output"), )),
             "Sample Index": ("GeometryNodeSampleIndex", (4138.09, -50.87), None, (("Geometry", "Reroute.001", "Output"), ("Index", "Index.001", "Index"), ("Value", "Accumulate Field", "Total"), )),
             "Separate Bundle.001": ("NodeSeparateBundle", (671.68, -110.2), "Frame.001", (("Bundle", "Switch.002", "Output"), )),
-            "Separate Bundle.002": ("NodeSeparateBundle", (416.41, -58.6), None, (("Bundle", "Group Input", "Segment Info"), )),
-            "Switch.001": ("GeometryNodeSwitch", (4269.71, 95.73), None, (("False", "Reroute.022", "Output"), ("Switch", "Separate Bundle.001", "Has solution"), ("True", "Group.010", "Evaluated Geom"), )),
+            "Separate Bundle.002": ("NodeSeparateBundle", (415.31, -57.5), None, (("Bundle", "Group Input", "Segment Info"), )),
+            "Switch.001": ("GeometryNodeSwitch", (4478.97, 95.73), None, (("False", "Reroute.022", "Output"), ("Switch", "Separate Bundle.001", "Has solution"), ("True", "Group.001", "Segment CP"), )),
             "Switch.002": ("GeometryNodeSwitch", (493.79, -105.56), "Frame.001", (("False", "Combine Bundle.001", "Bundle"), ("Switch", "Reroute.003", "Output"), ("True", "Combine Bundle", "Bundle"), )),
             "Switch.003": ("GeometryNodeSwitch", (3068.85, -107.81), None, (("False", "Group.007", "Inverted Matrix"), ("Switch", "Reroute.002", "Output"), ("True", "Group.009", "Output"), )),
         }

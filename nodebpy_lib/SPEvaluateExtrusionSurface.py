@@ -21,13 +21,13 @@ class SPEvaluateExtrusionSurface(CustomGeometryGroup):
         clamped = tree.outputs.boolean("Clamped")
         periodic = tree.outputs.boolean("Periodic")
 
-        reroute = g.Reroute(input=offset).props(width=9.5)
-        reroute_1 = g.Reroute(input=g.Reroute(input=flip_faces).props(width=9.5).o.output).props(width=9.5)
+        reroute = g.Reroute(input=offset).props(width=19.0)
+        reroute_1 = g.Reroute(input=g.Reroute(input=flip_faces).props(width=19.0).o.output).props(width=19.0)
         sample_index = g.SampleIndex.point.vector(uv_mesh, g.Position().props(width=100.0, hide=True), g.Index().props(width=100.0, hide=True)).props(hide=True)
         sample_index_1 = g.SampleIndex.spline.boolean(g.MeshToCurve(segment_cp).props(hide=True), g.IsSplineCyclic())
-        reroute_2 = g.Reroute(input=sample_index_1.o.value).props(width=9.5)
+        reroute_2 = g.Reroute(input=sample_index_1.o.value).props(width=19.0)
         (~reroute_2.o.output).props(width=100.0, hide=True) >> clamped
-        separate_bundle = g.SeparateBundle(g.Reroute(input=segment_info).props(width=9.5))
+        separate_bundle = g.SeparateBundle(g.Reroute(input=segment_info).props(width=19.0))
         separate_bundle.items.string("Type", structure_type="SINGLE")
         separate_bundle.items.integer("Segment Type", structure_type="SINGLE")
         separate_bundle.items.integer("Point Count", structure_type="SINGLE")

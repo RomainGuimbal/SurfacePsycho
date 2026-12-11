@@ -24,6 +24,8 @@ class SPEvaluateNURBSPatch(CustomGeometryGroup):
         max_v = tree.inputs.float("Max V", 0.0, min_value=-10_000.0, max_value=10_000.0)
         geometry = tree.outputs.geometry("Geometry")
 
+        _field_to_list = g.FieldToList(items={"Knot U": knot_u})
+        _field_to_list_1 = g.FieldToList(items={"Knot U": knot_v})
         sp_prepare_nurbs_patch_eval = SPPrepareNurbsPatchEval(**{"Geom Info": geom_info, "UV Mesh": uv_mesh}).props(width=250.89)
         with g.Frame("structure"):
             _reroute = g.Reroute().props(label="UV Point 1", width=19.0)
@@ -74,6 +76,8 @@ class SPEvaluateNURBSPatch(CustomGeometryGroup):
         tree.layout_snapshot = {
             "Boolean Math.004": ("FunctionNodeBooleanMath", (209.38, -40.42), "Frame.002", (("Boolean", "Compare.002", "Result"), ("Boolean#1", "Named Attribute.001", "Exists"), )),
             "Compare.002": ("FunctionNodeCompare", (36.16, -47.58), "Frame.002", (("A", "Named Attribute.001", "Attribute"), )),
+            "Field to List": ("GeometryNodeFieldToList", (-1515.69, -270.87), None, (("Knot U", "Group Input", "Knot U"), )),
+            "Field to List.001": ("GeometryNodeFieldToList", (-1517.19, -375.01), None, (("Knot U", "Group Input", "Knot V"), )),
             "Frame.001": ("NodeFrame", (-1021.77, -238.93), None, ()),
             "Frame.002": ("NodeFrame", (-505.59, 742.27), None, ()),
             "Frame.006": ("NodeFrame", (-620.51, 171.0), None, ()),
