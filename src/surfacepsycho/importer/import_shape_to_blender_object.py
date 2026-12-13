@@ -65,8 +65,13 @@ class SP_Curve_import:
         self.endpoints_att = []
         self.weight = []
 
-        self.knot0 = self.knot1 = self.knot2 = []
-        self.mult0 = self.mult1 = self.mult2 = []
+        self.knot0 = []
+        self.knot1 = []
+        self.knot2 = []
+        
+        self.mult0 = []
+        self.mult1 = []
+        self.mult2 = []
 
         self.type = get_geom_adapt_curve_type(adaptor_curve)
         self.isclosed = adaptor_curve.IsClosed()
@@ -111,8 +116,14 @@ class SP_Curve_import:
         self.degree_att = [0, 0]
         self.endpoints_att = [True] * 2
         self.weight = [0.0, 0.0]
-        self.knot0 = self.knot1 = self.knot2 = [0.0, 0.0]
-        self.mult0 = self.mult1 = self.mult2 = [0, 0]
+
+        self.knot0 = [0.0, 0.0]
+        self.knot1 = [0.0, 0.0]
+        self.knot2 = [0.0, 0.0]
+
+        self.mult0 = [0, 0]
+        self.mult1 = [0, 0]
+        self.mult2 = [0, 0]
 
     def bezier(self, edge_adaptor):
         # Get geom curve
@@ -141,8 +152,14 @@ class SP_Curve_import:
         self.degree_att = [0] * p_count
         self.endpoints_att = [True] + [False] * (p_count - 2) + [True]
         self.weight = [bezier.Weight(i + 1) for i in range(p_count)]
-        self.knot0 = self.knot1 = self.knot2 = [0.0] * p_count
-        self.mult0 = self.mult1 = self.mult2 = [0] * p_count
+
+        self.knot0 = [0.0] * p_count
+        self.knot1 = [0.0] * p_count
+        self.knot2 = [0.0] * p_count
+
+        self.mult0 = [0] * p_count
+        self.mult1 = [0] * p_count
+        self.mult2 = [0] * p_count
 
     def bspline(self, edge_adaptor):
         # Get geom curve
@@ -179,22 +196,15 @@ class SP_Curve_import:
 
         step_curve = GeomToStep_MakeCurve(bspline, StepData_Factors()).Value()
 
-        knot = harray1_of_real_to_list(step_curve.Knots())
-        mult = harray1_of_int_to_list(step_curve.KnotMultiplicities())
+        knot = np.array(harray1_of_real_to_list(step_curve.Knots()))
+        mult = np.array(harray1_of_int_to_list(step_curve.KnotMultiplicities()))
         knot_len = len(knot)
 
-        if knot_len < p_count:
-            self.knot = knot + [0.0] * (p_count - knot_len)
-            self.mult = mult + [0] * (p_count - knot_len)
-            self.knot_extension = [0.0] * p_count
-            self.mult_extension = [0] * p_count
-        else:
-            self.knot = knot[: knot_len - 1]
-            self.knot_extension = knot[knot_len - 1 :] + [0.0] * (
-                knot_len - p_count - 1
-            )
-            self.mult = mult[: knot_len - 1]
-            self.mult_extension = mult[knot_len - 1 :] + [0] * (knot_len - p_count - 1)
+        knot = np.pad(knot, (0, 3 * p_count - knot_len)).reshape(3, p_count)
+        mult = np.pad(mult, (0, 3 * p_count - knot_len)).reshape(3, p_count)
+
+        self.knot0, self.knot1, self.knot2 = knot.tolist()
+        self.mult0, self.mult1, self.mult2 = mult.tolist()
 
     def circle(self, edge_adaptor):
         min_t = edge_adaptor.FirstParameter()
@@ -227,8 +237,15 @@ class SP_Curve_import:
         self.degree_att = [0] * 3
         self.endpoints_att = [True, False, True]
         self.weight = [0.0] * 3
-        self.knot0 = self.knot1 = self.knot2 = [0.0] * 3
-        self.mult0 = self.mult1 = self.mult2 = [0] * 3
+
+        self.knot0 = [0.0] * 3
+        self.knot1 = [0.0] * 3
+        self.knot2 = [0.0] * 3
+
+        self.mult0 = [0] * 3
+        self.mult1 = [0] * 3
+        self.mult2 = [0] * 3
+
         if isinstance(gp_pnt_poles[0], gp_Pnt2d):
             self.verts = gp_pnt_to_blender_vec_list_2d(gp_pnt_poles)
         else:
@@ -255,8 +272,14 @@ class SP_Curve_import:
             self.degree_att = [0] * 3
             self.endpoints_att = [True, False, True]
             self.weight = [0.0, 0.0, 0.0]
-            self.knot0 = self.knot1 = self.knot2 = [0.0, 0.0, 0.0]
-            self.mult0 = self.mult1 = self.mult2 = [0, 0, 0]
+
+            self.knot0 = [0.0] * 3
+            self.knot1 = [0.0] * 3
+            self.knot2 = [0.0] * 3
+
+            self.mult0 = [0] * 3
+            self.mult1 = [0] * 3
+            self.mult2 = [0] * 3
         # arc
         else:
             gp_pnt_poles = [start_point, axis_point_1, center, axis_point_2, end_point]
@@ -265,8 +288,14 @@ class SP_Curve_import:
             self.degree_att = [0] * 5
             self.endpoints_att = [True] + [False] * 3 + [True]
             self.weight = [0.0] * 5
-            self.knot0 = self.knot1 = self.knot2 = [0.0] * 5
-            self.mult0 = self.mult1 = self.mult2 = [0] * 5
+
+            self.knot0 = [0.0] * 5
+            self.knot1 = [0.0] * 5
+            self.knot2 = [0.0] * 5
+
+            self.mult0 = [0] * 5
+            self.mult1 = [0] * 5
+            self.mult2 = [0] * 5
 
         if isinstance(gp_pnt_poles[0], gp_Pnt2d):
             self.verts = gp_pnt_to_blender_vec_list_2d(gp_pnt_poles)
@@ -288,9 +317,15 @@ class SP_Curve_import:
             self.verts = gp_pnt_to_blender_vec_list(gp_pnt_poles)
         self.degree_att = [0, 0]
         self.endpoints_att = [True] * 2
-        self.weight = [0.0, 0.0]
-        self.knot0 = self.knot1 = self.knot2 = [0.0, 0.0]
-        self.mult0 = self.mult1 = self.mult2 = [0, 0]
+        self.weight = [0.0] * 2
+
+        self.knot0 = [0.0] * 2
+        self.knot1 = [0.0] * 2
+        self.knot2 = [0.0] * 2
+
+        self.mult0 = [0] * 2
+        self.mult1 = [0] * 2
+        self.mult2 = [0] * 2
 
 
 class SP_Edge_import(SP_Curve_import):
@@ -328,8 +363,13 @@ class SP_Wire_import:
             self.degree_att = []
             self.weight_att = []
 
-            self.knot0_att = self.knot1_att = self.knot2_att = []
-            self.mult0_att = self.mult1_att = self.mult2_att = []
+            self.knot0_att = []
+            self.knot1_att = []
+            self.knot2_att = []
+
+            self.mult0_att = []
+            self.mult1_att = []
+            self.mult2_att = []
 
         topods_edges = get_edges_from_wire(topods_wire)
         is_wire_forward = topods_wire.Orientation() == TopAbs_FORWARD
@@ -1361,19 +1401,19 @@ def create_blender_object(object_data):
     ob.matrix_world = object_data["transform"]
     # ob.color = object_data["color"]
 
-    for name, att in object_data["attrs"].items():
-        match att[0]:
-            case _ if isinstance(att[0], bool):
-                add_bool_attribute(ob.data, name, np.array(att, dtype=bool))
-            case _ if isinstance(att[0], int):
-                fill_int_attribute(ob.data, name, att)
-            case _ if isinstance(att[0], float):
-                fill_float_attribute(ob.data, name, att)
+    for att_name, att_val in object_data["attrs"].items():
+        match att_val[0]:
+            case _ if isinstance(att_val[0], bool):
+                or_bool_attribute(ob.data, att_name, np.array(att_val, dtype=bool))
+            case _ if isinstance(att_val[0], int):
+                fill_int_attribute(ob.data, att_name, att_val)
+            case _ if isinstance(att_val[0], float):
+                fill_float_attribute(ob.data, att_name, att_val)
             case _:
                 raise TypeError("Attribute type issue")
 
-    name, param, pin = object_data["modifier"]
-    add_modifier_asset(ob, name, param, pin)
+    att_name, param, pin = object_data["modifier"]
+    add_modifier_asset(ob, att_name, param, pin)
 
     object_data["collection"].objects.link(ob)
     return True
