@@ -21,7 +21,7 @@ from ..common.modifier_utils import (
     set_modifier_values,
 )
 from ..common.utils import (
-    add_bool_attribute,
+    or_bool_attribute,
     flip_node_socket_bool,
     read_attribute_by_name,
     select_by_attriute,
@@ -660,12 +660,12 @@ class SP_OT_add_trim_contour(Operator):
         bpy.ops.object.mode_set(mode="OBJECT")
 
         # Add attributes
-        add_bool_attribute(
+        or_bool_attribute(
             obj.data,
             "Trim Contour",
             np.array([None] * (len(obj.data.vertices) - 4) + [True] * 4, dtype=bool),
         )
-        add_bool_attribute(
+        or_bool_attribute(
             obj.data,
             "Endpoints",
             np.array([None] * (len(obj.data.vertices) - 4) + [True] * 4, dtype=bool),

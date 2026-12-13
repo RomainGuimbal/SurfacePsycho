@@ -29,11 +29,10 @@ from OCP.TopoDS import (
 from ..common.asset_append import append_multiple_node_groups
 from ..common.enums import EDGES_TYPES, GEOM_TO_SP_TYPE, MesherName, SP_obj_type
 from ..common.utils import (
-    add_bool_attribute,
-    add_float_attribute,
-    add_int_attribute,
     create_grid,
     curve_range_from_type,
+    fill_float_attribute,
+    fill_int_attribute,
     get_edges_from_wire,
     # get_shape_name_and_color,
     get_face_sp_type,
@@ -46,6 +45,7 @@ from ..common.utils import (
     harray1_of_real_to_list,
     is_natural_bounds,
     join_mesh_entities,
+    or_bool_attribute,
     override_attribute_dictionary,
     rebound_UV,
 )
@@ -758,7 +758,7 @@ def build_SP_bezier_patch(
     try:
         bezier_surface = BRepAdaptor_Surface(topods_face).Surface().Bezier()
         uv_bounds = bezier_surface.Bounds()
-    except Exception:
+    except AttributeError:
         bspline = BRepAdaptor_Surface(topods_face).Surface().BSpline()
         bezier_surface = GeomConvert_BSplineSurfaceToBezierSurface(bspline).Patch(1, 1)
         uv_bounds = bspline.Bounds()
@@ -1366,11 +1366,11 @@ def create_blender_object(object_data):
             case _ if isinstance(att[0], bool):
                 add_bool_attribute(ob.data, name, np.array(att, dtype=bool))
             case _ if isinstance(att[0], int):
-                add_int_attribute(ob.data, name, att)
+                fill_int_attribute(ob.data, name, att)
             case _ if isinstance(att[0], float):
-                add_float_attribute(ob.data, name, att)
+                fill_float_attribute(ob.data, name, att)
             case _:
-                raise Exception("Attribute type issue")
+                raise TypeError("Attribute type issue")
 
     name, param, pin = object_data["modifier"]
     add_modifier_asset(ob, name, param, pin)

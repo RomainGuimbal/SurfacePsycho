@@ -1,56 +1,55 @@
-import bpy
-import bmesh
-import numpy as np
-import re
 import math
-from mathutils import Vector, Matrix, Quaternion
-from typing import List, Tuple
+import re
 
-from .enums import SP_obj_type, MesherName, GEOM_TO_SP_TYPE
-
+import bmesh
+import bpy
+import numpy as np
+import OCP.GeomAbs as GeomAbs
+import OCP.TopAbs as TopAbs
+from mathutils import Matrix, Quaternion, Vector
 from OCP.BRep import BRep_Builder
-from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeSolid
 from OCP.BRepAdaptor import BRepAdaptor_Surface
+from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeSolid
+from OCP.BRepCheck import BRepCheck_Analyzer
 from OCP.GeomAdaptor import GeomAdaptor_Curve
-from OCP.TopAbs import TopAbs_EDGE, TopAbs_WIRE
-from OCP.TopExp import TopExp_Explorer
-from OCP.TopoDS import (
-    TopoDS,
-    TopoDS_Wire,
-    TopoDS_Edge,
-    TopoDS_Face,
-    TopoDS_Shape,
-    TopoDS_Compound,
-    TopoDS_Iterator,
-)
 from OCP.gp import (
     gp_Pnt,
+    gp_Pnt2d,
     gp_Quaternion,
     gp_Trsf,
-    gp_Pnt2d,
     gp_Vec,
 )
-from OCP.TColgp import TColgp_Array1OfPnt, TColgp_Array1OfPnt2d, TColgp_Array2OfPnt
-from OCP.TColStd import (
-    TColStd_Array1OfInteger,
-    TColStd_Array1OfReal,
-    TColStd_HArray1OfReal,
-    TColStd_HArray1OfInteger,
-    TColStd_HArray2OfReal,
-)
-from OCP.TCollection import TCollection_HAsciiString
-from OCP.TDataStd import TDataStd_Name
-from OCP.TDF import TDF_Label
-from OCP.XCAFDoc import XCAFDoc_DocumentTool, XCAFDoc_ColorGen
 from OCP.Quantity import Quantity_Color
-from OCP.BRepCheck import BRepCheck_Analyzer
 from OCP.StepGeom import (
     StepGeom_CartesianPoint,
     StepGeom_HArray1OfCartesianPoint,
     StepGeom_HArray2OfCartesianPoint,
 )
-import OCP.TopAbs as TopAbs
-import OCP.GeomAbs as GeomAbs
+from OCP.TColgp import TColgp_Array1OfPnt, TColgp_Array1OfPnt2d, TColgp_Array2OfPnt
+from OCP.TCollection import TCollection_HAsciiString
+from OCP.TColStd import (
+    TColStd_Array1OfInteger,
+    TColStd_Array1OfReal,
+    TColStd_HArray1OfInteger,
+    TColStd_HArray1OfReal,
+    TColStd_HArray2OfReal,
+)
+from OCP.TDataStd import TDataStd_Name
+from OCP.TDF import TDF_Label
+from OCP.TopAbs import TopAbs_EDGE, TopAbs_WIRE
+from OCP.TopExp import TopExp_Explorer
+from OCP.TopoDS import (
+    TopoDS,
+    TopoDS_Compound,
+    TopoDS_Edge,
+    TopoDS_Face,
+    TopoDS_Iterator,
+    TopoDS_Shape,
+    TopoDS_Wire,
+)
+from OCP.XCAFDoc import XCAFDoc_ColorGen, XCAFDoc_DocumentTool
+
+from .enums import GEOM_TO_SP_TYPE, MesherName, SP_obj_type
 
 
 def get_face_sp_type(TopoDSface: TopoDS_Face):
@@ -110,7 +109,7 @@ def read_attribute_by_name(object, name, len_attr=None) -> np.array:
             attribute = attribute.reshape((-1, 2))[0:len_attr]
 
         case _:
-            raise Exception(f"Unknown attribute type: {type}")
+            raise TypeError(f"Unknown attribute type: {type}")
 
     return attribute
 
@@ -154,46 +153,39 @@ def flip_node_socket_bool(ob: bpy.types.Object, potential_names, context):
                 m.node_group.interface_update(context)
 
 
-def add_float_attribute(mesh: bpy.types.Mesh, name, values, fallback_value=0.0):
+def fill_generic_attribute(mesh: bpy.types.Mesh, name, values, typestr, fallback_value):
+    length_diff = len(mesh.vertices) - len(values)
+    if length_diff < 0:
+        raise ValueError(f"{len(values)} values for {len(mesh.vertices)} vertices")
+
     if name not in mesh.attributes:
-        mesh.attributes.new(name=name, type="FLOAT", domain="POINT")
+        mesh.attributes.new(name=name, type=typestr, domain="POINT")
         mesh.update()
 
-    length_diff = len(mesh.vertices) - len(values)
     att = mesh.attributes[name]
-
     if length_diff == 0:
         att.data.foreach_set("value", values)
-    elif length_diff > 0:
+    else:
         values.extend([fallback_value] * length_diff)
         att.data.foreach_set("value", values)
-    elif length_diff < 0:
-        raise Exception(f"{len(values)} values for {len(mesh.vertices)} vertices")
     return True
 
 
-def add_int_attribute(mesh: bpy.types.Mesh, name, values, fallback_value=0):
-    if name not in mesh.attributes:
-        mesh.attributes.new(name=name, type="INT", domain="POINT")
-        mesh.update()
-
-    length_diff = len(mesh.vertices) - len(values)
-    att = mesh.attributes[name]
-
-    if length_diff == 0:
-        att.data.foreach_set("value", values)
-    elif length_diff > 0:
-        values.extend([fallback_value] * length_diff)
-        att.data.foreach_set("value", values)
-    elif length_diff < 0:
-        raise Exception(f"{len(values)} values for {len(mesh.vertices)} vertices")
-
-    return True
+def fill_float_attribute(mesh: bpy.types.Mesh, name, values, fallback_value=0.0):
+    return fill_generic_attribute(mesh, name, values, "FLOAT", fallback_value)
 
 
-def add_bool_attribute(
+def fill_int_attribute(mesh: bpy.types.Mesh, name, values, fallback_value=0):
+    return fill_generic_attribute(mesh, name, values, "INT", fallback_value)
+
+
+def or_bool_attribute(
     mesh: bpy.types.Mesh, name, values: np.ndarray, fallback_value=False
 ):
+    length_diff = len(mesh.vertices) - len(values)
+    if length_diff < 0:
+        raise ValueError(f"{len(values)} values for {len(mesh.vertices)} vertices")
+
     current_vals = None
     if name not in mesh.attributes:
         mesh.attributes.new(name=name, type="BOOLEAN", domain="POINT")
@@ -204,14 +196,13 @@ def add_bool_attribute(
         current_vals = np.empty(len(mesh.vertices), dtype=np.bool_)
         att.data.foreach_get("value", current_vals)
 
-    # support values too short
-    length_diff = len(mesh.vertices) - len(values)
     if length_diff > 0:
-        values = np.concatenate(
-            [values, np.full(length_diff, fallback_value, dtype=bool)]
+        values = np.pad(
+            values,
+            (0, length_diff),
+            "constant",
+            constant_values=(fallback_value, fallback_value),
         )
-    elif length_diff < 0:
-        raise Exception(f"{len(values)} values for {len(mesh.vertices)} vertices")
 
     if current_vals is not None:
         values = np.logical_or(values, current_vals)
@@ -305,9 +296,7 @@ def fill_bool_attribute(mesh: bpy.types.Mesh, att: bpy.types.Attribute, value: b
 
 def tcolstd_array1_to_list(array):
     # Check if it's a handle and extract the array
-    if isinstance(array, TColStd_HArray1OfReal) or isinstance(
-        array, TColStd_HArray1OfInteger
-    ):
+    if isinstance(array, (TColStd_HArray1OfReal, TColStd_HArray1OfInteger)):
         return [array(i) for i in range(array.Lower(), array.Upper() + 1)]
     else:
         return [array(i) for i in range(array.Lower(), array.Upper() + 1)]
@@ -470,7 +459,7 @@ def get_wires_from_face(face: TopoDS_Face):
     return wires
 
 
-def get_edges_from_wire(wire: TopoDS_Wire) -> List[TopoDS_Edge]:
+def get_edges_from_wire(wire: TopoDS_Wire) -> list[TopoDS_Edge]:
     edges = []
     explorer = TopExp_Explorer(wire, TopAbs_EDGE)
 
@@ -548,8 +537,8 @@ def to_hex(color):
 
 # From OCC Extend
 def list_of_shapes_to_compound(
-    list_of_shapes: List[TopoDS_Shape],
-) -> Tuple[TopoDS_Compound, bool]:
+    list_of_shapes: list[TopoDS_Shape],
+) -> tuple[TopoDS_Compound, bool]:
     """takes a list of shape in input, gather all shapes into one compound
     returns the compound and a boolean, True if all shapes were added to the compound,
     False otherwise
@@ -696,18 +685,20 @@ def create_grid_mesh(vertex_count_u, vertex_count_v, smooth=True):
 
 def split_by_index(index: list[int], attribute: list) -> list[list]:
     # KNOWN TO FAIL ON SEVERAL CASES
-    # treat 0 case
-    last_zero = 0
-    try:
+    # treat only zeros case
+    if -1 in index:
+        last_zero = index.index(-1)
+    elif 1 in index:
         last_zero = index.index(1)
-    except ValueError:
-        # All zeros
-        pass
+    else:
+        last_zero = 0
 
     split_attr = []
     start = 0
     end = 0
-    for i in list(dict.fromkeys(index)):
+
+    unique_indices = list(dict.fromkeys(index))
+    for i in unique_indices:
         if i == 0 and last_zero != 0:
             end = last_zero
         else:
@@ -896,7 +887,7 @@ def get_patch_knot_and_mult(
 
 
 def has_contour(obj: bpy.types.Object):  # simple version
-    return "Trim Contour" in obj.data.attributes.keys()
+    return "Trim Contour" in obj.data.attributes
 
 
 def remove_suffix(data_block_name):
