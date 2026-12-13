@@ -21,7 +21,7 @@
 import unittest
 
 try:  # discovered as the tests package (VS Code), or run directly as a script
-    from . import sp_test_env  # noqa: F401  must come before bpy: sets the user folders, registers the addon
+    from . import sp_test_env  # noqa: F401  must come before bpy
 except ImportError:
     import sp_test_env  # noqa: F401
 

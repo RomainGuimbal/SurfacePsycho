@@ -1,62 +1,61 @@
-import bpy
 import math
-import numpy as np
-from mathutils import Vector, Matrix
-from ..common.enums import SP_obj_type, MesherName, EDGES_TYPES, GEOM_TO_SP_TYPE
-from ..common.utils import (
-    get_geom_adapt_curve_type,
-    gp_pnt_to_blender_vec_list,
-    gp_pnt_to_blender_vec_list_2d,
-    harray1_of_real_to_list,
-    harray1_of_int_to_list,
-    get_edges_from_wire,
-    get_wires_from_face,
-    join_mesh_entities,
-    is_natural_bounds,
-    rebound_UV,
-    get_shape_transform,
-    override_attribute_dictionary,
-    create_grid,
-    curve_range_from_type,
-    # get_shape_name_and_color,
-    get_face_sp_type,
-    add_bool_attribute,
-    add_int_attribute,
-    add_float_attribute,
-)
-from ..common.asset_append import append_multiple_node_groups
 from math import isclose
 
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+from OCP import GeomAbs, TopAbs
 from OCP.BRepAdaptor import (
     BRepAdaptor_Curve,
     BRepAdaptor_Curve2d,
     BRepAdaptor_Surface,
 )
-from OCP.gp import gp_Pnt, gp_Pnt2d
+from OCP.GeomConvert import GeomConvert_BSplineSurfaceToBezierSurface
+from OCP.GeomToStep import GeomToStep_MakeCurve, GeomToStep_MakeSurface
+from OCP.gp import gp_Pnt2d
+from OCP.StepData import StepData_Factors
 from OCP.TopAbs import (
     TopAbs_FORWARD,
     TopAbs_REVERSED,
 )
 from OCP.TopoDS import (
     TopoDS,
-    TopoDS_Iterator,
-    TopoDS_Wire,
     TopoDS_Edge,
     TopoDS_Face,
+    TopoDS_Iterator,
+    TopoDS_Wire,
 )
-from OCP.GeomConvert import GeomConvert_BSplineSurfaceToBezierSurface
-import OCP.GeomAbs as GeomAbs
-import OCP.TopAbs as TopAbs
-from OCP.GeomToStep import GeomToStep_MakeSurface, GeomToStep_MakeCurve
-from OCP.Geom import Geom_Surface
-from OCP.StepData import StepData_Factors
+
+from ..common.asset_append import append_multiple_node_groups
+from ..common.enums import EDGES_TYPES, GEOM_TO_SP_TYPE, MesherName, SP_obj_type
+from ..common.utils import (
+    add_bool_attribute,
+    add_float_attribute,
+    add_int_attribute,
+    create_grid,
+    curve_range_from_type,
+    get_edges_from_wire,
+    # get_shape_name_and_color,
+    get_face_sp_type,
+    get_geom_adapt_curve_type,
+    get_shape_transform,
+    get_wires_from_face,
+    gp_pnt_to_blender_vec_list,
+    gp_pnt_to_blender_vec_list_2d,
+    harray1_of_int_to_list,
+    harray1_of_real_to_list,
+    is_natural_bounds,
+    join_mesh_entities,
+    override_attribute_dictionary,
+    rebound_UV,
+)
 
 ##############################
 ##    Converter classes     ##
 ##############################
 
 
-class SP_Curve_no_edge_import:
+class SP_Curve_import:
     def __init__(self, adaptor_curve, scale=None):
         self.verts = None
         self.degree = 0
@@ -65,10 +64,9 @@ class SP_Curve_no_edge_import:
         self.type_att = []
         self.endpoints_att = []
         self.weight = []
-        self.mult = []
-        self.mult_extension = []
-        self.knot = []
-        self.knot_extension = []
+
+        self.knot0 = self.knot1 = self.knot2 = []
+        self.mult0 = self.mult1 = self.mult2 = []
 
         self.type = get_geom_adapt_curve_type(adaptor_curve)
         self.isclosed = adaptor_curve.IsClosed()
@@ -113,10 +111,8 @@ class SP_Curve_no_edge_import:
         self.degree_att = [0, 0]
         self.endpoints_att = [True] * 2
         self.weight = [0.0, 0.0]
-        self.knot = [0.0, 0.0]
-        self.mult = [0, 0]
-        self.knot_extension = [0.0, 0.0]
-        self.mult_extension = [0, 0]
+        self.knot0 = self.knot1 = self.knot2 = [0.0, 0.0]
+        self.mult0 = self.mult1 = self.mult2 = [0, 0]
 
     def bezier(self, edge_adaptor):
         # Get geom curve
@@ -145,10 +141,8 @@ class SP_Curve_no_edge_import:
         self.degree_att = [0] * p_count
         self.endpoints_att = [True] + [False] * (p_count - 2) + [True]
         self.weight = [bezier.Weight(i + 1) for i in range(p_count)]
-        self.knot = [0.0] * p_count
-        self.mult = [0] * p_count
-        self.knot_extension = [0.0] * p_count
-        self.mult_extension = [0] * p_count
+        self.knot0 = self.knot1 = self.knot2 = [0.0] * p_count
+        self.mult0 = self.mult1 = self.mult2 = [0] * p_count
 
     def bspline(self, edge_adaptor):
         # Get geom curve
@@ -233,10 +227,8 @@ class SP_Curve_no_edge_import:
         self.degree_att = [0] * 3
         self.endpoints_att = [True, False, True]
         self.weight = [0.0] * 3
-        self.knot = [0.0] * 3
-        self.mult = [0] * 3
-        self.knot_extension = [0.0] * 3
-        self.mult_extension = [0] * 3
+        self.knot0 = self.knot1 = self.knot2 = [0.0] * 3
+        self.mult0 = self.mult1 = self.mult2 = [0] * 3
         if isinstance(gp_pnt_poles[0], gp_Pnt2d):
             self.verts = gp_pnt_to_blender_vec_list_2d(gp_pnt_poles)
         else:
@@ -263,10 +255,8 @@ class SP_Curve_no_edge_import:
             self.degree_att = [0] * 3
             self.endpoints_att = [True, False, True]
             self.weight = [0.0, 0.0, 0.0]
-            self.knot = [0.0, 0.0, 0.0]
-            self.mult = [0, 0, 0]
-            self.knot_extension = [0.0, 0.0, 0.0]
-            self.mult_extension = [0, 0, 0]
+            self.knot0 = self.knot1 = self.knot2 = [0.0, 0.0, 0.0]
+            self.mult0 = self.mult1 = self.mult2 = [0, 0, 0]
         # arc
         else:
             gp_pnt_poles = [start_point, axis_point_1, center, axis_point_2, end_point]
@@ -274,11 +264,9 @@ class SP_Curve_no_edge_import:
             self.type_att = [EDGES_TYPES["ellipse_arc"]] * 5
             self.degree_att = [0] * 5
             self.endpoints_att = [True] + [False] * 3 + [True]
-            self.weight = [0.0, 0.0, 0.0, 0.0, 0.0]
-            self.knot = [0.0, 0.0, 0.0, 0.0, 0.0]
-            self.mult = [0, 0, 0, 0, 0]
-            self.knot_extension = [0.0, 0.0, 0.0, 0.0, 0.0]
-            self.mult_extension = [0, 0, 0, 0, 0]
+            self.weight = [0.0] * 5
+            self.knot0 = self.knot1 = self.knot2 = [0.0] * 5
+            self.mult0 = self.mult1 = self.mult2 = [0] * 5
 
         if isinstance(gp_pnt_poles[0], gp_Pnt2d):
             self.verts = gp_pnt_to_blender_vec_list_2d(gp_pnt_poles)
@@ -287,7 +275,7 @@ class SP_Curve_no_edge_import:
 
     # def hyperbola(self, edge_adaptor):
     #     self.unsupported_curve(edge_adaptor)
-    
+
     def unsupported_curve(self, adaptor_curve):
         print(f"Unsupported curve type: {self.type}. Expect inaccurate results")
         start_point = adaptor_curve.Value(adaptor_curve.FirstParameter())
@@ -301,36 +289,21 @@ class SP_Curve_no_edge_import:
         self.degree_att = [0, 0]
         self.endpoints_att = [True] * 2
         self.weight = [0.0, 0.0]
-        self.knot = [0.0, 0.0]
-        self.mult = [0, 0]
-        self.knot_extension = [0.0, 0.0]
-        self.mult_extension = [0, 0]
+        self.knot0 = self.knot1 = self.knot2 = [0.0, 0.0]
+        self.mult0 = self.mult1 = self.mult2 = [0, 0]
 
 
-class SP_Edge_import:
+class SP_Edge_import(SP_Curve_import):
     def __init__(self, topods_edge: TopoDS_Edge, topods_face=None, scale=None):
-
         # Edge adaptor
-
-        # 3D
+        ## 3D
         if topods_face is None:
             edge_adaptor = BRepAdaptor_Curve(topods_edge)
-        # 2D
+        ## 2D
         else:
             edge_adaptor = BRepAdaptor_Curve2d(topods_edge, topods_face)
 
-        sp_curve_no_edge = SP_Curve_no_edge_import(edge_adaptor, scale)
-
-        self.verts = sp_curve_no_edge.verts
-        self.degree = sp_curve_no_edge.degree
-        self.degree_att = sp_curve_no_edge.degree_att
-        self.type_att = sp_curve_no_edge.type_att
-        self.endpoints_att = sp_curve_no_edge.endpoints_att
-        self.weight = sp_curve_no_edge.weight
-        self.mult = sp_curve_no_edge.mult
-        self.knot = sp_curve_no_edge.knot
-        self.knot_extension = sp_curve_no_edge.knot_extension
-        self.mult_extension = sp_curve_no_edge.mult_extension
+        SP_Curve_import.__init__(self, edge_adaptor, scale)
 
         # Reverse
         if topods_edge.Orientation() == TopAbs_REVERSED and (
@@ -342,8 +315,6 @@ class SP_Edge_import:
             # type, endpoints, degree are symmetric
             # Knot and mult are already in the right order?
 
-        self.isclosed = sp_curve_no_edge.isclosed
-
 
 class SP_Wire_import:
     def __init__(self, topods_wire: TopoDS_Wire, scale=1, topods_face=None):
@@ -353,13 +324,12 @@ class SP_Wire_import:
             # vertex aligned attributes
             self.bmesh_edges = []  # int tuple
             self.endpoints_att = []
+            self.type_att = []
             self.degree_att = []
             self.weight_att = []
-            self.knot_att = []
-            self.mult_att = []
-            self.type_att = []
-            self.knot_extension_att = []
-            self.mult_extension_att = []
+
+            self.knot0_att = self.knot1_att = self.knot2_att = []
+            self.mult0_att = self.mult1_att = self.mult2_att = []
 
         topods_edges = get_edges_from_wire(topods_wire)
         is_wire_forward = topods_wire.Orientation() == TopAbs_FORWARD
@@ -380,10 +350,14 @@ class SP_Wire_import:
             self.endpoints_att.extend(sp_edge.endpoints_att[:-1])
             self.degree_att.extend(sp_edge.degree_att[:-1])
             self.type_att.extend(sp_edge.type_att[:-1])
-            self.knot_att.extend(sp_edge.knot[:-1])
-            self.mult_att.extend(sp_edge.mult[:-1])
-            self.knot_extension_att.extend(sp_edge.knot_extension[:-1])
-            self.mult_extension_att.extend(sp_edge.mult_extension[:-1])
+
+            self.knot0_att.extend(sp_edge.knot0[:-1])
+            self.knot1_att.extend(sp_edge.knot1[:-1])
+            self.knot2_att.extend(sp_edge.knot2[:-1])
+
+            self.mult0_att.extend(sp_edge.mult0[:-1])
+            self.mult1_att.extend(sp_edge.mult1[:-1])
+            self.mult2_att.extend(sp_edge.mult2[:-1])
 
         # Add last point
         if (
@@ -397,10 +371,14 @@ class SP_Wire_import:
             self.degree_att.append(sp_edge.degree_att[-1])
             self.type_att.append(sp_edge.type_att[-1])
             self.weight_att.append(sp_edge.weight[-1])
-            self.knot_att.append(sp_edge.knot[-1])
-            self.mult_att.append(sp_edge.mult[-1])
-            self.knot_extension_att.append(sp_edge.knot_extension[-1])
-            self.mult_extension_att.append(sp_edge.mult_extension[-1])
+
+            self.knot0_att.append(sp_edge.knot0[-1])
+            self.knot1_att.append(sp_edge.knot1[-1])
+            self.knot2_att.append(sp_edge.knot2[-1])
+
+            self.mult0_att.append(sp_edge.mult0[-1])
+            self.mult1_att.append(sp_edge.mult1[-1])
+            self.mult2_att.append(sp_edge.mult2[-1])
 
         # Open control mesh structure
         if (
@@ -426,11 +404,13 @@ class SP_Contour_import:
             self.degrees,
             self.type_att,
             self.weight,
-            self.knot,
-            self.mult,
-            self.knot_extension,
-            self.mult_extension,
-        ) = ([], [], [], [], [], [], [], [], [], [])
+            self.knot0,
+            self.knot1,
+            self.knot2,
+            self.mult0,
+            self.mult1,
+            self.mult2,
+        ) = ([], [], [], [], [], [], [], [], [], [], [], [])
 
         for w in self.wires:
             if scale != None:
@@ -446,10 +426,14 @@ class SP_Contour_import:
             self.degrees.extend(sp_wire.degree_att)
             self.type_att.extend(sp_wire.type_att)
             self.weight.extend(sp_wire.weight_att)
-            self.knot.extend(sp_wire.knot_att)
-            self.mult.extend(sp_wire.mult_att)
-            self.knot_extension.extend(sp_wire.knot_extension_att)
-            self.mult_extension.extend(sp_wire.mult_extension_att)
+
+            self.knot0.extend(sp_wire.knot0_att)
+            self.knot1.extend(sp_wire.knot1_att)
+            self.knot2.extend(sp_wire.knot2_att)
+
+            self.mult0.extend(sp_wire.mult0_att)
+            self.mult1.extend(sp_wire.mult1_att)
+            self.mult2.extend(sp_wire.mult2_att)
 
     # For square contour following the patch bounds
     def is_natural_bounds(self):
@@ -498,10 +482,12 @@ def generic_import_surface(
 
         trim_attrs = {
             "Weight": weight + contour.weight,
-            "Knot": [0.0] * len(CPvert) + contour.knot,
-            "Knot_extension": [0.0] * len(CPvert) + contour.knot_extension,
-            "Multiplicity": [0] * len(CPvert) + contour.mult,
-            "Multiplicity_extension": [0] * len(CPvert) + contour.mult_extension,
+            "Knot0": [0.0] * len(CPvert) + contour.knot0,
+            "Knot1": [0.0] * len(CPvert) + contour.knot1,
+            "Knot2": [0.0] * len(CPvert) + contour.knot2,
+            "Multiplicity0": [0] * len(CPvert) + contour.mult0,
+            "Multiplicity1": [0] * len(CPvert) + contour.mult1,
+            "Multiplicity2": [0] * len(CPvert) + contour.mult2,
             "Trim Contour": [False] * len(CPvert) + [True] * len(contour.verts),
             "Endpoints": [False] * len(CPvert) + contour.endpoints,
             "Degree": [0] * len(CPvert) + contour.degrees,
@@ -936,20 +922,28 @@ def build_SP_curve(shape, name, color, collection, scale=0.001, resolution=16):
         degree_att = sp_wire.degree_att
         type_att = sp_wire.type_att
         weight_att = sp_wire.weight_att
-        knot_att = sp_wire.knot_att
-        knot_extension_att = sp_wire.knot_extension_att
-        mult_att = sp_wire.mult_att
-        mult_extension_att = sp_wire.mult_extension_att
+
+        knot0_att = sp_wire.knot0_att
+        knot1_att = sp_wire.knot1_att
+        knot2_att = sp_wire.knot2_att
+
+        mult0_att = sp_wire.mult0_att
+        mult1_att = sp_wire.mult1_att
+        mult2_att = sp_wire.mult2_att
     else:
         sp_edge = SP_Edge_import(shape, scale=scale)
         verts = sp_edge.verts
         edge_degree = sp_edge.degree
         weight_att = sp_edge.weight
         type_att = sp_edge.type_att
-        knot_att = sp_edge.knot
-        knot_extension_att = sp_edge.knot_extension
-        mult_att = sp_edge.mult
-        mult_extension_att = sp_edge.mult_extension
+
+        knot0_att = sp_edge.knot0
+        knot1_att = sp_edge.knot1
+        knot2_att = sp_edge.knot2
+
+        mult0_att = sp_edge.mult0
+        mult1_att = sp_edge.mult1
+        mult2_att = sp_edge.mult2
 
         endpoints = [True] + [False] * (len(verts) - 2) + [True]
         if edge_degree != None:
@@ -970,10 +964,12 @@ def build_SP_curve(shape, name, color, collection, scale=0.001, resolution=16):
 
     attrs = {
         "Weight": weight_att,
-        "Knot": knot_att,
-        "Knot_extension": knot_extension_att,
-        "Multiplicity": mult_att,
-        "Multiplicity_extension": mult_extension_att,
+        "Knot0": knot0_att,
+        "Knot1": knot1_att,
+        "Knot2": knot2_att,
+        "Multiplicity0": mult0_att,
+        "Multiplicity1": mult1_att,
+        "Multiplicity2": mult2_att,
         "Endpoints": endpoints,
         "Degree": degree_att,
         "Type": type_att,
@@ -1002,10 +998,14 @@ def build_SP_flat(topods_face, name, color, collection, scale=0.001, resolution=
     degree_att = contour.degrees
     type_att = contour.type_att
     weight_att = contour.weight
-    knot_att = contour.knot
-    knot_extension_att = contour.knot_extension
-    mult_att = contour.mult
-    mult_extension_att = contour.mult_extension
+
+    knot0_att = contour.knot0
+    knot1_att = contour.knot1
+    knot2_att = contour.knot2
+
+    mult0_att = contour.mult0
+    mult1_att = contour.mult1
+    mult2_att = contour.mult2
 
     if name == None:
         name = "STEP FlatPatch"
@@ -1025,10 +1025,12 @@ def build_SP_flat(topods_face, name, color, collection, scale=0.001, resolution=
 
     attrs = {
         "Weight": weight_att,
-        "Knot": knot_att,
-        "Knot_extension": knot_extension_att,
-        "Multiplicity": mult_att,
-        "Multiplicity_extension": mult_extension_att,
+        "Knot0": knot0_att,
+        "Knot1": knot1_att,
+        "Knot2": knot2_att,
+        "Multiplicity0": mult0_att,
+        "Multiplicity1": mult1_att,
+        "Multiplicity2": mult2_att,
         "Endpoints": endpoints,
         "Degree": degree_att,
         "Type": type_att,
@@ -1055,7 +1057,7 @@ def build_SP_extrusion(
     adapt_curve = adapt_surf.BasisCurve()
     geom_surf = adapt_surf.Surface()
 
-    curve_no_edge = SP_Curve_no_edge_import(adapt_curve, scale)
+    curve_no_edge = SP_Curve_import(adapt_curve, scale)
 
     gpdir = geom_surf.Direction()
     CPvert = curve_no_edge.verts
@@ -1081,10 +1083,12 @@ def build_SP_extrusion(
     attrs = {
         "Degree": [0] + curve_no_edge.degree_att,
         "Type": [0] + curve_no_edge.type_att,
-        "Knot": [0.0] + curve_no_edge.knot,
-        "Knot_extension": [0.0] + curve_no_edge.knot_extension,
-        "Multiplicity": [0] + curve_no_edge.mult,
-        "Multiplicity_extension": [0] + curve_no_edge.mult_extension,
+        "Knot0": [0.0] + curve_no_edge.knot0,
+        "Knot1": [0.0] + curve_no_edge.knot1,
+        "Knot2": [0.0] + curve_no_edge.knot2,
+        "Multiplicity0": [0] + curve_no_edge.mult0,
+        "Multiplicity1": [0] + curve_no_edge.mult1,
+        "Multiplicity2": [0] + curve_no_edge.mult2,
         "Weight": [0.0] + curve_no_edge.weight,
         # TODO
         # "Cyclic": curve_no_edge.isclosed,
@@ -1121,7 +1125,7 @@ def build_SP_revolution(
     adapt_curve = adapt_surf.BasisCurve()
     geom_surf = adapt_surf.Surface()
 
-    curve_no_edge = SP_Curve_no_edge_import(adapt_curve, scale)
+    curve_no_edge = SP_Curve_import(adapt_curve, scale)
 
     gpdir = geom_surf.Direction()
     gploc = geom_surf.Location()
@@ -1151,11 +1155,13 @@ def build_SP_revolution(
     attrs = {
         "Degree": [0] * 2 + curve_no_edge.degree_att,
         "Type": [0] * 2 + curve_no_edge.type_att,
-        "Knot": [0.0] * 2 + curve_no_edge.knot,
-        "Knot_extension": [0.0] * 2 + curve_no_edge.knot_extension,
-        "Multiplicity": [0] * 2 + curve_no_edge.mult,
-        "Multiplicity_extension": [0] * 2 + curve_no_edge.mult_extension,
         "Weight": [0.0] * 2 + curve_no_edge.weight,
+        "Knot0": [0.0] * 2 + curve_no_edge.knot0,
+        "Knot1": [0.0] * 2 + curve_no_edge.knot1,
+        "Knot2": [0.0] * 2 + curve_no_edge.knot2,
+        "Multiplicity0": [0] * 2 + curve_no_edge.mult0,
+        "Multiplicity1": [0] * 2 + curve_no_edge.mult1,
+        "Multiplicity2": [0] * 2 + curve_no_edge.mult2,
         # TODO
         # "Cyclic": curve_no_edge.isclosed,
         # "Clamped": curve_no_edge.isclamped,

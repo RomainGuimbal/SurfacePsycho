@@ -168,9 +168,7 @@ def add_float_attribute(mesh: bpy.types.Mesh, name, values, fallback_value=0.0):
         values.extend([fallback_value] * length_diff)
         att.data.foreach_set("value", values)
     elif length_diff < 0:
-        print(f"Error : {len(values)} values on {len(mesh.vertices)} vertices")
-        return False
-
+        raise Exception(f"{len(values)} values for {len(mesh.vertices)} vertices")
     return True
 
 
@@ -188,8 +186,7 @@ def add_int_attribute(mesh: bpy.types.Mesh, name, values, fallback_value=0):
         values.extend([fallback_value] * length_diff)
         att.data.foreach_set("value", values)
     elif length_diff < 0:
-        print(f"Error : {len(values)} values on {len(mesh.vertices)} vertices")
-        return False
+        raise Exception(f"{len(values)} values for {len(mesh.vertices)} vertices")
 
     return True
 
@@ -214,8 +211,7 @@ def add_bool_attribute(
             [values, np.full(length_diff, fallback_value, dtype=bool)]
         )
     elif length_diff < 0:
-        print(f"Error : {len(values)} values on {len(mesh.vertices)} vertices")
-        return False
+        raise Exception(f"{len(values)} values for {len(mesh.vertices)} vertices")
 
     if current_vals is not None:
         values = np.logical_or(values, current_vals)
