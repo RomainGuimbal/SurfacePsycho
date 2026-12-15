@@ -468,8 +468,8 @@ def extrusion_face_to_topods(ob, scale=1000):
 
     length = Vector(dir_att).length * scale
 
-    try:
-        # Get knot
+    # Get knot
+    try:        
         mult = read_attribute_by_name(ob, "Multiplicity")
         knot_length = int(sum(np.asarray(mult) > 0))
         knot = read_attribute_by_name(ob, "Knot", knot_length)
@@ -478,6 +478,7 @@ def extrusion_face_to_topods(ob, scale=1000):
         knot = []
         mult = []
 
+    # Create geom
     geom_segment = SP_Edge_export(
         {"CP": segment_CP, "weight": weight},
         {
@@ -602,18 +603,18 @@ def curve_to_topods(ob, scale=1000):
 def flat_patch_to_topods(ob, scale=1000):
     # Get point count attr
     # Orient and offset
-    loc, rot, _ = ob.matrix_world.decompose()
+    loc, rot, _ = ob.matrix_world.decompose() ## Loses some precision ?
     try:
         offset = read_attribute_by_name(ob, "planar_offset", 1)[0]
         orient = read_attribute_by_name(ob, "planar_orient", 1)[0]
     except KeyError:
         offset = [0, 0, 0]
         orient = [0, 0, 1]
-    loc += rot @ Vector(offset)
+    loc += rot @ Vector(offset) ## Loses some precision /!\
     loc *= scale
     pl_normal = rot @ Vector(orient)
-    pl_normal_dir = gp_Dir(pl_normal.x, pl_normal.y, pl_normal.z)
-    pl = gp_Pln(gp_Pnt(loc.x, loc.y, loc.z), pl_normal_dir)
+    pl_normal_dir = gp_Dir(*pl_normal)
+    pl = gp_Pln(gp_Pnt(*loc), pl_normal_dir)
     geom_pl = Geom_Plane(pl)
 
     # Build Contour

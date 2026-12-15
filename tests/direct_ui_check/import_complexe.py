@@ -42,6 +42,8 @@ names = [
     # "Darts_tip_remover_ASM.stp",
     # "Taycan.igs",
     # "Assy meca standard.stp",
+    "GoPro_Mount_F3-M2_BuildingBlock_v1.step",
+    # "GoPro_Mount_F3-M2_BuildingBlock_v1.iges",
 ]
 
 

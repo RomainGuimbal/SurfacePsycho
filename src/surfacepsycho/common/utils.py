@@ -4,9 +4,8 @@ import re
 import bmesh
 import bpy
 import numpy as np
-import OCP.GeomAbs as GeomAbs
-import OCP.TopAbs as TopAbs
 from mathutils import Matrix, Quaternion, Vector
+from OCP import GeomAbs, TopAbs
 from OCP.BRep import BRep_Builder
 from OCP.BRepAdaptor import BRepAdaptor_Surface
 from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeSolid
@@ -313,7 +312,7 @@ def harray1_of_int_to_list(harray):
 def gp_list_to_arrayofpnt(array: list):
     tcol = TColgp_Array1OfPnt(1, len(array))
     for i in range(len(array)):
-        tcol.SetValue(i + 1, gp_Pnt(array[i].X(), array[i].Y(), array[i].Z()))
+        tcol.SetValue(i + 1, array[i])
     return tcol
 
 
@@ -683,22 +682,45 @@ def create_grid_mesh(vertex_count_u, vertex_count_v, smooth=True):
     return mesh
 
 
+# def split_by_index(index: list[int], attribute: list) -> list[list]:
+#     # KNOWN TO FAIL ON SEVERAL CASES
+#     # treat only zeros case
+#     if -1 in index:
+#         last_zero = index.index(-1)
+#     elif 1 in index:
+#         last_zero = index.index(1)
+#     else:
+#         last_zero = 0
+
+#     split_attr = []
+#     start = 0
+#     end = 0
+
+#     unique_indices = list(dict.fromkeys(index))
+#     for i in unique_indices:
+#         if i == 0 and last_zero != 0:
+#             end = last_zero
+#         else:
+#             end += index.count(i)
+#         split_attr.append(attribute[start:end])
+#         start = end
+#     return split_attr
+
+
 def split_by_index(index: list[int], attribute: list) -> list[list]:
     # KNOWN TO FAIL ON SEVERAL CASES
     # treat only zeros case
-    if -1 in index:
-        last_zero = index.index(-1)
-    elif 1 in index:
+    last_zero = 0
+    try:
         last_zero = index.index(1)
-    else:
-        last_zero = 0
+    except ValueError:
+        # All zeros
+        pass
 
     split_attr = []
     start = 0
     end = 0
-
-    unique_indices = list(dict.fromkeys(index))
-    for i in unique_indices:
+    for i in list(dict.fromkeys(index)):
         if i == 0 and last_zero != 0:
             end = last_zero
         else:

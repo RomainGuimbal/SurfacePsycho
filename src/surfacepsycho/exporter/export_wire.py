@@ -64,8 +64,8 @@ class SP_Wire_export:
     def get_topods_wire(self):
         """
         Used by contour and curve
+        Split because not needed with svg
         """
-        # Split because not needed with svg. Can be judged unnecessary
 
         # Split attrs per segment
         vec_cp_per_seg = self._split_cp_aligned_attr_per_seg(self.CP)
@@ -98,7 +98,7 @@ class SP_Wire_export:
             builder.Add(TopoDS.Edge_s(e))
 
         if not builder.IsDone():
-            raise RuntimeError(f"Edge creation failed with error: {builder.Error()}")
+            raise RuntimeError(f"Wire creation failed with error: {builder.Error()}")
         wire = builder.Wire()
         # assert BRepCheck_Analyzer(wire).IsValid()
 

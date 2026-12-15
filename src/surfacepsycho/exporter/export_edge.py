@@ -18,6 +18,7 @@ from OCP.Geom2d import Geom2d_BezierCurve
 from OCP.GeomAdaptor import GeomAdaptor_Surface
 from OCP.GeomAPI import GeomAPI_ProjectPointOnSurf
 from OCP.gp import gp_Ax2, gp_Dir, gp_Pnt, gp_Pnt2d, gp_Vec
+from OCP.ShapeFix import ShapeFix_ShapeTolerance
 from OCP.StepData import StepData_Factors, StepData_Logical
 from OCP.StepGeom import (
     StepGeom_BSplineCurveForm,
@@ -291,4 +292,7 @@ class SP_Edge_export:
         edge = builder.Edge()
         # from OCP.BRepCheck import BRepCheck_Analyzer
         # assert BRepCheck_Analyzer(edge).IsValid()
+
+        tol = ShapeFix_ShapeTolerance()
+        tol.SetTolerance(edge, 1e-6);
         self.topods_edge = edge
