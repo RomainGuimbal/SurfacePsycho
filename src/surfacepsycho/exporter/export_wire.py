@@ -4,6 +4,7 @@ from OCP.TopoDS import TopoDS
 
 # from OCP.BRepCheck import BRepCheck_Analyzer
 from .export_edge import SP_Edge_export
+from ..common.utils import get_edges_from_wire
 
 
 class SP_Wire_export:
@@ -100,6 +101,13 @@ class SP_Wire_export:
         if not builder.IsDone():
             raise RuntimeError(f"Wire creation failed with error: {builder.Error()}")
         wire = builder.Wire()
+
+        assert (
+            len(get_edges_from_wire(wire)) == edges_list
+        ), "Some edges were not added to the wire"
+
+        if self.isclosed:
+            assert wire.Closed(), "Wire did not close"
         # assert BRepCheck_Analyzer(wire).IsValid()
 
         self.topods_wire = wire

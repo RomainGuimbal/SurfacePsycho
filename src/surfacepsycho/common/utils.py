@@ -649,17 +649,12 @@ def select_by_attriute(att_name, objects):
                 for v in o.data.vertices:
                     v.select = bool(weights[v.index])
 
-
-def override_attribute_dictionary(dict1, dict2):
-    res = dict1.copy()
-    for key, value in dict2.items():
-        if key in res:
-            for i in range(len(value)):
-                res[key][i] = value[i]
-        else:
-            res[key] = value
-    return res
-
+def add_to_att_dict(dict, pad_left:int, pad_value, key, values):
+    """Pads only if the attribute doesn't exist"""
+    if key in dict :
+        dict[key].extend(values)
+    else :
+        dict[key] = [pad_value] * pad_left + values
 
 def create_grid_mesh(vertex_count_u, vertex_count_v, smooth=True):
     # probably faster without bmesh -> find how to make the grid without

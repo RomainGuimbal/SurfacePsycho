@@ -30,6 +30,7 @@ from OCP.TopoDS import (
 from ..common.asset_append import append_multiple_node_groups
 from ..common.enums import EDGES_TYPES, GEOM_TO_SP_TYPE, MesherName, SP_obj_type
 from ..common.utils import (
+    add_to_att_dict,
     create_grid,
     curve_range_from_type,
     fill_float_attribute,
@@ -47,7 +48,6 @@ from ..common.utils import (
     is_natural_bounds,
     join_mesh_entities,
     or_bool_attribute,
-    override_attribute_dictionary,
     rebound_UV,
 )
 
@@ -56,7 +56,7 @@ from ..common.utils import (
 ##############################
 
 
-class SP_Curve_import:
+class SP_Segment_import:
     def __init__(self, adaptor_curve, scale=None):
         self.verts = None
         self.degree = 0
@@ -329,7 +329,7 @@ class SP_Curve_import:
         self.mult2 = [0] * 2
 
 
-class SP_Edge_import(SP_Curve_import):
+class SP_Edge_import(SP_Segment_import):
     def __init__(self, topods_edge: TopoDS_Edge, topods_face=None, scale=None):
         # Edge adaptor
         ## 3D
@@ -339,7 +339,7 @@ class SP_Edge_import(SP_Curve_import):
         else:
             edge_adaptor = BRepAdaptor_Curve2d(topods_edge, topods_face)
 
-        SP_Curve_import.__init__(self, edge_adaptor, scale)
+        SP_Segment_import.__init__(self, edge_adaptor, scale)
 
         # Reverse
         if topods_edge.Orientation() == TopAbs_REVERSED and (
@@ -439,6 +439,8 @@ class SP_Wire_import:
 class SP_Contour_import:
     def __init__(self, topodsface, scale=None):
         self.wires = get_wires_from_face(topodsface)
+        assert len(self.wires) > 0, "No wire on plane face"
+
         (
             self.verts,
             self.edges,
@@ -487,24 +489,20 @@ class SP_Contour_import:
 
 def generic_import_surface(
     face: TopoDS_Face,
-    name,
+    name: str,
     color,
-    collection,
+    collection: bpy.types.Collection,
     trims_enabled: bool,
-    CPvert,
-    CPedges,
-    CPfaces,
+    CPvert: list[Vector],
+    CPedges: list[tuple[int]],
+    CPfaces: list[tuple[int]],
     modifier,
-    attrs={},
+    attrs: dict,
     ob_name="STEP Surface",
     scale=0.001,
     curr_uv_bounds=None,
     new_uv_bounds=(0.0, 1.0, 0.0, 1.0),
-    weight=None,
 ):
-    if weight == None:
-        weight = [1.0] * len(CPvert)
-
     transform = get_shape_transform(face, scale)
 
     if trims_enabled:
@@ -522,23 +520,30 @@ def generic_import_surface(
             CPvert, CPedges, CPfaces, contour.verts, contour.edges, []
         )
 
-        trim_attrs = {
-            "Weight": weight + contour.weight,
-            "Knot0": [0.0] * len(CPvert) + contour.knot0,
-            "Knot1": [0.0] * len(CPvert) + contour.knot1,
-            "Knot2": [0.0] * len(CPvert) + contour.knot2,
-            "Multiplicity0": [0] * len(CPvert) + contour.mult0,
-            "Multiplicity1": [0] * len(CPvert) + contour.mult1,
-            "Multiplicity2": [0] * len(CPvert) + contour.mult2,
+        p_count = len(CPvert)
+
+        # Can all be present as part of the surf geom
+        add_to_att_dict(attrs, p_count, 1.0, "Weight", contour.weight)
+        add_to_att_dict(attrs, p_count, 0, "Degree", contour.degrees)
+        add_to_att_dict(attrs, p_count, 0, "Type", contour.type_att)
+
+        add_to_att_dict(attrs, p_count, 0.0, "Knot0", contour.knot0)
+        add_to_att_dict(attrs, p_count, 0.0, "Knot1", contour.knot1)
+        add_to_att_dict(attrs, p_count, 0.0, "Knot2", contour.knot2)
+
+        add_to_att_dict(attrs, p_count, 0, "Multiplicity0", contour.mult0)
+        add_to_att_dict(attrs, p_count, 0, "Multiplicity1", contour.mult1)
+        add_to_att_dict(attrs, p_count, 0, "Multiplicity2", contour.mult2)
+
+        # Trim exculsive
+        attrs = attrs | {
             "Trim Contour": [False] * len(CPvert) + [True] * len(contour.verts),
             "Endpoints": [False] * len(CPvert) + contour.endpoints,
-            "Degree": [0] * len(CPvert) + contour.degrees,
-            "Type": [0] * len(CPvert) + contour.type_att,
         }
-        attrs = override_attribute_dictionary(trim_attrs, attrs)
     else:
         mesh_data = (CPvert, CPedges, CPfaces)
-        attrs = attrs | {"Weight": weight}
+
+    # trim_empty_attrs(attrs)
 
     if name == None:
         name = ob_name
@@ -610,6 +615,7 @@ def build_SP_cylinder(
         CP_edges,
         [],
         modifier,
+        {},
         ob_name="STEP Cylinder",
     )
 
@@ -669,6 +675,7 @@ def build_SP_torus(
         CP_edges,
         [],
         modifier,
+        {},
         ob_name="STEP Torus",
     )
 
@@ -727,6 +734,7 @@ def build_SP_sphere(
         CP_edges,
         [],
         modifier,
+        {},
         ob_name="STEP Sphere",
     )
 
@@ -789,6 +797,7 @@ def build_SP_cone(
         CP_edges,
         [],
         modifier,
+        {},
         ob_name="STEP Cone",
     )
     return object_data
@@ -829,6 +838,10 @@ def build_SP_bezier_patch(
         True,
     )
 
+    attrs = {
+        "Weight": weight.flatten().tolist(),
+    }
+
     object_data = generic_import_surface(
         topods_face,
         name,
@@ -839,8 +852,8 @@ def build_SP_bezier_patch(
         [],
         CPfaces,
         modifier,
+        attrs,
         curr_uv_bounds=uv_bounds,
-        weight=weight.flatten().tolist(),
     )
     return object_data
 
@@ -913,6 +926,7 @@ def build_SP_NURBS_patch(
         "Knot V": v_knots,
         "Multiplicity U": u_mult,
         "Multiplicity V": v_mult,
+        "Weight": weight.flatten().tolist(),
     }
 
     # If any mult is not 1 -> clamp
@@ -949,8 +963,6 @@ def build_SP_NURBS_patch(
         CPfaces,
         modifier,
         attrs,
-        # curr_uv_bounds=uv_bounds,
-        weight=weight.flatten().tolist(),
     )
     return object_data
 
@@ -1099,7 +1111,7 @@ def build_SP_extrusion(
     adapt_curve = adapt_surf.BasisCurve()
     geom_surf = adapt_surf.Surface()
 
-    curve_no_edge = SP_Curve_import(adapt_curve, scale)
+    curve_no_edge = SP_Segment_import(adapt_curve, scale)
 
     gpdir = geom_surf.Direction()
     CPvert = curve_no_edge.verts
@@ -1167,7 +1179,7 @@ def build_SP_revolution(
     adapt_curve = adapt_surf.BasisCurve()
     geom_surf = adapt_surf.Surface()
 
-    curve_no_edge = SP_Curve_import(adapt_curve, scale)
+    curve_no_edge = SP_Segment_import(adapt_curve, scale)
 
     gpdir = geom_surf.Direction()
     gploc = geom_surf.Location()
