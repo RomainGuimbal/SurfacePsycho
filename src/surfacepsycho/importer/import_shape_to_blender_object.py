@@ -3,7 +3,7 @@ from math import isclose
 
 import bpy
 import numpy as np
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Vector  # type: ignore
 from OCP import GeomAbs, TopAbs
 from OCP.BRepAdaptor import (
     BRepAdaptor_Curve,
@@ -13,6 +13,7 @@ from OCP.BRepAdaptor import (
 from OCP.GeomConvert import GeomConvert_BSplineSurfaceToBezierSurface
 from OCP.GeomToStep import GeomToStep_MakeCurve, GeomToStep_MakeSurface
 from OCP.gp import gp_Pnt2d
+from OCP.Standard import Standard_NoSuchObject
 from OCP.StepData import StepData_Factors
 from OCP.TopAbs import (
     TopAbs_FORWARD,
@@ -68,7 +69,7 @@ class SP_Curve_import:
         self.knot0 = []
         self.knot1 = []
         self.knot2 = []
-        
+
         self.mult0 = []
         self.mult1 = []
         self.mult2 = []
@@ -354,71 +355,32 @@ class SP_Edge_import(SP_Curve_import):
 class SP_Wire_import:
     def __init__(self, topods_wire: TopoDS_Wire, scale=1, topods_face=None):
         self.CP = []  # Vectors, bmesh format
-        # Import
+        self.topods_face = topods_face
+        self.scale = scale
         if topods_wire != None:
             # vertex aligned attributes
-            self.bmesh_edges = []  # int tuple
-            self.endpoints_att = []
-            self.type_att = []
-            self.degree_att = []
-            self.weight_att = []
+            (
+                self.bmesh_edges,  # int tuple
+                self.endpoints_att,
+                self.type_att,
+                self.degree_att,
+                self.weight_att,
+                self.knot0_att,
+                self.knot1_att,
+                self.knot2_att,
+                self.mult0_att,
+                self.mult1_att,
+                self.mult2_att,
+            ) = ([], [], [], [], [], [], [], [], [], [], [])
 
-            self.knot0_att = []
-            self.knot1_att = []
-            self.knot2_att = []
+        self.is_forward = topods_wire.Orientation() == TopAbs_FORWARD
 
-            self.mult0_att = []
-            self.mult1_att = []
-            self.mult2_att = []
-
+        # Add edges
         topods_edges = get_edges_from_wire(topods_wire)
-        is_wire_forward = topods_wire.Orientation() == TopAbs_FORWARD
-
-        # iterate Edges
+        sp_edge = None
         for e in topods_edges:
-            sp_edge = SP_Edge_import(e, topods_face, scale)
-            e_vert = sp_edge.verts
-            e_weig = sp_edge.weight
-
-            if not is_wire_forward:
-                e_vert.reverse()
-                e_weig.reverse()
-                # other att are symmetric
-
-            self.CP.extend(e_vert[:-1])
-            self.weight_att.extend(e_weig[:-1])
-            self.endpoints_att.extend(sp_edge.endpoints_att[:-1])
-            self.degree_att.extend(sp_edge.degree_att[:-1])
-            self.type_att.extend(sp_edge.type_att[:-1])
-
-            self.knot0_att.extend(sp_edge.knot0[:-1])
-            self.knot1_att.extend(sp_edge.knot1[:-1])
-            self.knot2_att.extend(sp_edge.knot2[:-1])
-
-            self.mult0_att.extend(sp_edge.mult0[:-1])
-            self.mult1_att.extend(sp_edge.mult1[:-1])
-            self.mult2_att.extend(sp_edge.mult2[:-1])
-
-        # Add last point
-        if (
-            len(topods_edges) == 1
-        ):  # Skip circle (unclosed control mesh structure for single segment wire)
-            # OR closed single wire
-            # OR single segment curve
-            # if not topods_wire.isclosed :
-            self.CP.append(e_vert[-1])
-            self.endpoints_att.append(sp_edge.endpoints_att[-1])
-            self.degree_att.append(sp_edge.degree_att[-1])
-            self.type_att.append(sp_edge.type_att[-1])
-            self.weight_att.append(sp_edge.weight[-1])
-
-            self.knot0_att.append(sp_edge.knot0[-1])
-            self.knot1_att.append(sp_edge.knot1[-1])
-            self.knot2_att.append(sp_edge.knot2[-1])
-
-            self.mult0_att.append(sp_edge.mult0[-1])
-            self.mult1_att.append(sp_edge.mult1[-1])
-            self.mult2_att.append(sp_edge.mult2[-1])
+            sp_edge = SP_Edge_import(e, self.topods_face, self.scale)
+            self._add_edge(sp_edge)
 
         # Open control mesh structure
         if (
@@ -426,12 +388,52 @@ class SP_Wire_import:
             or self.type_att[-1] == EDGES_TYPES["ellipse"]
             or not topods_wire.Closed()
         ):
+            self._add_last_vert(sp_edge)
             self.bmesh_edges = [(i, i + 1) for i in range(len(self.CP) - 1)]
+
         # Closed control mesh structure
         else:
             self.bmesh_edges = [
                 (i, ((i + 1) % len(self.CP))) for i in range(len(self.CP))
             ]
+
+    def _add_edge(self, sp_edge):
+        e_vert = sp_edge.verts
+        e_weig = sp_edge.weight
+
+        if not self.is_forward:
+            e_vert.reverse()
+            e_weig.reverse()
+            # other att are symmetric. < HMMM... doesn't has knot to be reversed too ? TODO clarify
+
+        self.CP.extend(e_vert[:-1])
+        self.weight_att.extend(e_weig[:-1])
+        self.endpoints_att.extend(sp_edge.endpoints_att[:-1])
+        self.degree_att.extend(sp_edge.degree_att[:-1])
+        self.type_att.extend(sp_edge.type_att[:-1])
+
+        self.knot0_att.extend(sp_edge.knot0[:-1])
+        self.knot1_att.extend(sp_edge.knot1[:-1])
+        self.knot2_att.extend(sp_edge.knot2[:-1])
+
+        self.mult0_att.extend(sp_edge.mult0[:-1])
+        self.mult1_att.extend(sp_edge.mult1[:-1])
+        self.mult2_att.extend(sp_edge.mult2[:-1])
+
+    def _add_last_vert(self, last_edge):
+        self.CP.append(last_edge.verts[-1])
+        self.endpoints_att.append(last_edge.endpoints_att[-1])
+        self.degree_att.append(last_edge.degree_att[-1])
+        self.type_att.append(last_edge.type_att[-1])
+        self.weight_att.append(last_edge.weight[-1])
+
+        self.knot0_att.append(last_edge.knot0[-1])
+        self.knot1_att.append(last_edge.knot1[-1])
+        self.knot2_att.append(last_edge.knot2[-1])
+
+        self.mult0_att.append(last_edge.mult0[-1])
+        self.mult1_att.append(last_edge.mult1[-1])
+        self.mult2_att.append(last_edge.mult2[-1])
 
 
 class SP_Contour_import:
@@ -441,8 +443,8 @@ class SP_Contour_import:
             self.verts,
             self.edges,
             self.endpoints,
-            self.degrees,
             self.type_att,
+            self.degrees,
             self.weight,
             self.knot0,
             self.knot1,
@@ -798,7 +800,7 @@ def build_SP_bezier_patch(
     try:
         bezier_surface = BRepAdaptor_Surface(topods_face).Surface().Bezier()
         uv_bounds = bezier_surface.Bounds()
-    except AttributeError:
+    except Standard_NoSuchObject:
         bspline = BRepAdaptor_Surface(topods_face).Surface().BSpline()
         bezier_surface = GeomConvert_BSplineSurfaceToBezierSurface(bspline).Patch(1, 1)
         uv_bounds = bspline.Bounds()
@@ -854,7 +856,7 @@ def build_SP_NURBS_patch(
     vdeg = bspline_surface.VDegree()
     u_periodic = bspline_surface.IsUPeriodic()
     v_periodic = bspline_surface.IsVPeriodic()
-    uv_bounds = bspline_surface.Bounds()
+    # uv_bounds = bspline_surface.Bounds()
 
     step_surface = GeomToStep_MakeSurface(bspline_surface, StepData_Factors()).Value()
 
@@ -1293,19 +1295,19 @@ class ShapeHierarchy:
             case TopAbs.TopAbs_FACE:
                 face = TopoDS.Face_s(shape)
                 hierarchy["Face"] = face
-                name, color = "temp", 0  # get_shape_name_and_color(face, self.doc)
+                name, color = "Face", 0  # get_shape_name_and_color(face, self.doc)
                 self.faces.append((face, name, color, parent_col))
 
             case TopAbs.TopAbs_WIRE:
                 wire = TopoDS.Wire_s(shape)
                 hierarchy["Wire"] = wire
-                name, color = "temp", 0  # get_shape_name_and_color(wire, self.doc)
+                name, color = "Wire", 0  # get_shape_name_and_color(wire, self.doc)
                 self.edges.append((wire, name, color, parent_col))
 
             case TopAbs.TopAbs_EDGE:
                 edge = TopoDS.Edge_s(shape)
                 hierarchy["Edge"] = edge
-                name, color = "temp", 0  # get_shape_name_and_color(edge, self.doc)
+                name, color = "Edge", 0  # get_shape_name_and_color(edge, self.doc)
                 self.edges.append((edge, name, color, parent_col))
 
         return hierarchy
