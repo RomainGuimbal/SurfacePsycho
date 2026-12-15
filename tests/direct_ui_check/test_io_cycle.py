@@ -45,7 +45,7 @@ PROJECT_DIR = os.path.dirname(TESTING_DIR)
 TESTING_OUTPUT_DIR = os.path.dirname(PROJECT_DIR)
 SAMPLES_DIR = os.path.join(TESTING_OUTPUT_DIR, "STEP samples")
 
-TESTED_FILE = os.environ.get("SP_IO_CYCLE_FILE", "jante.stp")
+TESTED_FILE = os.environ.get("SP_IO_CYCLE_FILE")
 SAMPLE_NAME = os.path.splitext(TESTED_FILE)[0]
 OUTPUT_DIR = os.path.join(TESTING_OUTPUT_DIR, "Testing", "IO cycle", SAMPLE_NAME)
 
