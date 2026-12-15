@@ -18,9 +18,9 @@
 # - 5. Swapping the two points must give exactly the same ellipse (the Gram matrix
 #      is invariant under a permutation of the rows), and a nearly degenerate
 #      input must still pass through its points.
-# - 6. rotation_from_vectors on a generic and on a parallel pair. The anti parallel
-#      Z pair fails on purpose: the arbitrary Z axis does not carry a Z vector onto
-#      its opposite, and the failure is left visible in the report.
+# - 6. rotation_from_vectors on a generic, a parallel and an anti parallel pair.
+#      The anti parallel one takes an axis perpendicular to the base vector, since
+#      Z itself does not carry a Z vector onto its opposite.
 #
 # Run with : python tests/export_ellipse_math_test.py
 
@@ -271,11 +271,15 @@ class RotationFromVectorsTest(unittest.TestCase):
         self.assertAlmostEqual(rotated.Y(), 2.0, delta=1e-12)
         self.assertAlmostEqual(rotated.Z(), 3.0, delta=1e-12)
 
-    def test_anti_parallel_z_vectors_are_not_brought_onto_each_other(self):
-        """Defect: when the cross product vanishes, rotation_from_vectors always
-        falls back to the Z axis. For (0, 0, 1) -> (0, 0, -1) it returns the
-        rotation of pi around Z, which leaves the base vector at (0, 0, 1)."""
+    def test_anti_parallel_z_vectors_use_a_perpendicular_axis(self):
+        """(0, 0, 1) -> (0, 0, -1) has no cross product, and Z is not perpendicular
+        to the base vector here, so the fallback axis has to be Y to carry the
+        vector onto its opposite."""
         axis, angle = rotation_from_vectors(gp_Vec(0.0, 0.0, 1.0), gp_Vec(0.0, 0.0, -1.0))
+        direction = axis.Direction()
+        self.assertAlmostEqual(direction.X(), 0.0, delta=1e-12)
+        self.assertAlmostEqual(abs(direction.Y()), 1.0, delta=1e-12)
+        self.assertAlmostEqual(direction.Z(), 0.0, delta=1e-12)
         rotated = gp_Vec(0.0, 0.0, 1.0).Rotated(axis, angle)
         self.assertAlmostEqual(rotated.Z(), -1.0, delta=1e-12)
 

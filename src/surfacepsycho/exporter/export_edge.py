@@ -85,7 +85,7 @@ class SP_Edge_export:
                     self.gp_cp.append(projection.NearestPoint())
                     if projection.LowerDistance() > 0.01:
                         raise ValueError(
-                            f"Plane projection precision too low ({projection.LowerDistance():.3f}mm of distance)"
+                            f"Plane projection precision too low ({projection.LowerDistance():.3f} mm of distance)"
                         )
             else:
                 self.gp_cp = [gp_Pnt(*v) for v in self.vec_cp]

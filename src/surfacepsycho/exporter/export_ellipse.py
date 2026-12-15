@@ -43,11 +43,26 @@ def ellipse_info(x1, y1, x2, y2):
     return radiusa, radiusb, x1, y1, x2, y2
 
 
+def perpendicular_axis(vector : gp_Vec):
+    """A vector perpendicular to vector : Z does not qualify when vector is along Z."""
+    x, y, z = abs(vector.X()), abs(vector.Y()), abs(vector.Z())
+    if x <= y and x <= z:
+        helper = gp_Vec(1, 0, 0)
+    elif y <= z:
+        helper = gp_Vec(0, 1, 0)
+    else:
+        helper = gp_Vec(0, 0, 1)
+    return vector.Crossed(helper)
+
+
 def rotation_from_vectors(from_vector : gp_Vec, to_vector : gp_Vec):
-    axis = from_vector.Crossed(to_vector)
-    if axis.Magnitude() == 0.0 :
-        axis = gp_Vec(0,0,1)
     angle = from_vector.Angle(to_vector)
+    axis = from_vector.Crossed(to_vector)
+    # A vanishing cross product means parallel or anti parallel. Z is a valid axis
+    # for the parallel case (angle 0), but for the anti parallel one it is only
+    # perpendicular to from_vector when from_vector already lies in the XY plane.
+    if axis.Magnitude() <= 1e-12 * from_vector.Magnitude() * to_vector.Magnitude():
+        axis = gp_Vec(0, 0, 1) if angle == 0.0 else perpendicular_axis(from_vector)
     return gp_Ax1(gp_Pnt(0,0,0), gp_Dir(axis)), angle
 
 
