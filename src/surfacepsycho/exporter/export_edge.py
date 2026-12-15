@@ -52,7 +52,7 @@ class SP_Edge_export:
     ):
         self.vec_cp = cp_aligned_attrs["CP"]
         self.weight = cp_aligned_attrs["weight"]
-        self.gp_cp : gp_Pnt = []
+        self.gp_cp: gp_Pnt = []
         self.p_count = len(self.vec_cp)
         self.seg_aligned_attrs = seg_aligned_attrs
         self.cp_aligned_attrs = cp_aligned_attrs
@@ -79,14 +79,15 @@ class SP_Edge_export:
             self.gp_cp = [gp_Pnt2d(v[0], v[1]) for v in self.vec_cp]
         else:
             if self.geom_plane != None:
-                self.gp_cp = [
-                    GeomAPI_ProjectPointOnSurf(
-                        gp_Pnt(v[0], v[1], v[2]), self.geom_plane
-                    ).Point(1)
-                    for v in self.vec_cp
-                ]
+                for v in self.vec_cp:
+                    projection = GeomAPI_ProjectPointOnSurf(gp_Pnt(*v), self.geom_plane)
+                    self.gp_cp.append(projection.NearestPoint())
+                    if projection.LowerDistance() > 0.01:
+                        raise ValueError(
+                            f"Plane projection precision too low ({projection.LowerDistance():.3f}mm of distance)"
+                        )
             else:
-                self.gp_cp = [gp_Pnt(v[0], v[1], v[2]) for v in self.vec_cp]
+                self.gp_cp = [gp_Pnt(*v) for v in self.vec_cp]
 
     def _get_type(self):
         if "type" in self.seg_aligned_attrs:
@@ -118,11 +119,15 @@ class SP_Edge_export:
                 raise ValueError("Invalid segment type")
 
     def _line(self):
+        assert self.vec_cp[0] != self.vec_cp[1], "Segment vertices overlap"
+        
         if self.is2D:
             makesegment = GCE2d_MakeSegment(self.gp_cp[0], self.gp_cp[1])
         else:
             makesegment = GC_MakeSegment(self.gp_cp[0], self.gp_cp[1])
+        
         self.geom = makesegment.Value()
+        
 
     def _bezier(self):
         if self.is2D:
@@ -133,8 +138,8 @@ class SP_Edge_export:
             self.geom = Geom_BezierCurve(segment_point_array)
 
     def _bspline(self):
-        isclamped = self.seg_aligned_attrs["isclamped"] if not None else True
-        iscyclic = self.seg_aligned_attrs["isperiodic"] if not None else False
+        isclamped = self.seg_aligned_attrs.get("isclamped", True)
+        iscyclic = self.seg_aligned_attrs.get("isperiodic", False)
         degree = self.seg_aligned_attrs["degree"]
 
         if iscyclic:
