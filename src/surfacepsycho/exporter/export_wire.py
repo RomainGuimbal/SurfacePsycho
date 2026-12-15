@@ -1,7 +1,8 @@
-from mathutils import Vector, Matrix
+from mathutils import Matrix, Vector
 from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeWire
 from OCP.TopoDS import TopoDS
-from OCP.BRepCheck import BRepCheck_Analyzer
+
+# from OCP.BRepCheck import BRepCheck_Analyzer
 from .export_edge import SP_Edge_export
 
 

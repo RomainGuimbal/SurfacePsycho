@@ -1,4 +1,4 @@
-"""Fill the `file:` column of docs/features_table.yaml.
+"""Fill the `file:` column of feature_table.yaml.
 """
 
 from pathlib import Path
@@ -9,7 +9,7 @@ import bpy
 
 SCRIPT_PATH = Path(__file__).resolve()
 REPO_ROOT = SCRIPT_PATH.parent.parent  # surfacepsycho/
-TABLE_PATH = REPO_ROOT / "docs" / "features_table.yaml"
+TABLE_PATH = REPO_ROOT / "feature_table.yaml"
 LIB_PATH = REPO_ROOT / "SP NodeLib.blend"
 
 ID_PREFIX = "- id: "

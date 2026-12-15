@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "SurfacePsycho features table",
-  "description": "Shape of docs/features_table.yaml and the values allowed in its catalog, tags and testing columns. VS Code reports violations inline through the yaml.schemas setting of .vscode/settings.json.",
+  "description": "Shape of feature_table.yaml and the values allowed in its catalog, tags and testing columns. VS Code reports violations inline through the yaml.schemas setting of .vscode/settings.json.",
   "type": "array",
   "items": {
     "$ref": "#/$defs/feature"
@@ -127,14 +127,6 @@
             "string",
             "null"
           ]
-        },
-        "icon filename": {
-          "description": "File name in icons/, normally '<id>.png'.",
-          "type": [
-            "string",
-            "null"
-          ],
-          "pattern": "\\.png$"
         },
         "file": {
           "description": "Name of the .blend file at the quest folder top level owning the asset, or null when none does. Filled by .tooling/update_features_table.py for node group assets, and kept by hand for objects and collections.",

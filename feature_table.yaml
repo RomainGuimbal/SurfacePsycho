@@ -1,10 +1,9 @@
 - id: SP - Connect Surface
   type: modifier
-  Comment: null
+  Comment: To eventually replace all surface connectors
   author: Romain Guimbal
   catalog: connect
   file: null
-  icon filename: SP - Connect Surface.png
   tags:
     - connect
     - surface
@@ -16,7 +15,6 @@
   author: Romain Guimbal
   catalog: connect
   file: SP NodeLib.blend
-  icon filename: SP - Connect Curve.png
   tags:
     - connect
     - curve
@@ -26,7 +24,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Reorder Grid Index.png
   tags:
     - utility
     - index
@@ -36,7 +33,6 @@
   author: Romain Guimbal
   catalog: rebuild
   file: SP NodeLib.blend
-  icon filename: SP - Fit Curve.png
   tags:
     - curve
     - flat
@@ -48,7 +44,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Reorder Curve Index.png
   tags:
     - utility
     - index
@@ -60,7 +55,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Oblong Wire.png
   tags:
     - shape
     - curve
@@ -71,7 +65,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Split Curve.png
   tags:
     - utility
     - split
@@ -83,7 +76,6 @@
   author: Romain Guimbal
   catalog: convert
   file: SP NodeLib.blend
-  icon filename: SP - NURBS to Bezier Curve or FlatPatch.png
   tags:
     - convert
     - curve
@@ -94,7 +86,6 @@
   author: Romain Guimbal
   catalog: convert
   file: SP NodeLib.blend
-  icon filename: SP - Raise or Lower Curve Degree.png
   tags:
     - convert
     - curve
@@ -105,7 +96,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Reproject Ellipse Arcs Ends.png
   tags:
     - utility
     - curve
@@ -117,7 +107,6 @@
   author: Romain Guimbal
   catalog: trim
   file: SP NodeLib.blend
-  icon filename: SP - Crop or Extend Curve.png
   tags:
     - trim
     - curve
@@ -128,7 +117,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Interval Curve.png
   tags:
     - shape
     - curve
@@ -140,7 +128,6 @@
   author: Romain Guimbal
   catalog: copy
   file: SP NodeLib.blend
-  icon filename: SP - Copy Internal Curve.png
   tags:
     - copy
     - curve
@@ -151,7 +138,6 @@
   author: Romain Guimbal
   catalog: null
   file: SP NodeLib.blend
-  icon filename: SP - Trim Curve with Curve.png
   tags:
     - curve
     - flat
@@ -161,7 +147,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Continuities between Segments.png
   tags:
     - utility
     - curve
@@ -172,18 +157,17 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Make Parallel to Flat Patch.png
   tags:
     - utility
     - curve
     - flat
   testing: none
+  Comment: Ideally under a "parallel" constraint ?
 - id: SP - Radial Array FlatPatch
   type: modifier
   author: Romain Guimbal
   catalog: symmetry
   file: SP NodeLib.blend
-  icon filename: SP - Radial Array FlatPatch.png
   tags:
     - symmetry
     - curve
@@ -194,7 +178,6 @@
   author: Romain Guimbal
   catalog: convert
   file: SP NodeLib.blend
-  icon filename: SP - Convert Circles and Ellipses to Splines.png
   tags:
     - convert
     - curve
@@ -205,7 +188,6 @@
   author: Romain Guimbal
   catalog: rebuild
   file: SP NodeLib.blend
-  icon filename: SP - Interpolate Curve or FlatPatch.png
   tags:
     - rebuild
     - curve
@@ -216,7 +198,6 @@
   author: Romain Guimbal
   catalog: rebuild
   file: SP NodeLib.blend
-  icon filename: SP - Resample Selection.png
   tags:
     - rebuild
     - curve
@@ -228,7 +209,6 @@
   author: Romain Guimbal
   catalog: convert
   file: SP NodeLib.blend
-  icon filename: SP - Switch Curve Direction.png
   tags:
     - convert
     - curve
@@ -240,7 +220,6 @@
   author: Romain Guimbal
   catalog: fillet
   file: SP NodeLib.blend
-  icon filename: SP - Fillet Polyline with Circles.png
   tags:
     - fillet
     - curve
@@ -251,7 +230,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Set Segment Type.png
   tags:
     - curve
     - flat
@@ -261,7 +239,6 @@
   author: Romain Guimbal
   catalog: rebuild
   file: SP NodeLib.blend
-  icon filename: SP - Sample Curve Per Degree.png
   tags:
     - rebuild
     - curve
@@ -272,7 +249,6 @@
   author: Romain Guimbal
   catalog: trim
   file: SP NodeLib.blend
-  icon filename: SP - Edge Offset of Flat Patch.png
   tags:
     - trim
     - curve
@@ -283,7 +259,6 @@
   author: Romain Guimbal
   catalog: convert
   file: SP NodeLib.blend
-  icon filename: SP - Make SVG Ready.png
   tags:
     - convert
     - curve
@@ -294,7 +269,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Crown Curve.png
   tags:
     - shape
     - curve
@@ -305,7 +279,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Offset Curve.png
   tags:
     - utility
     - transform
@@ -317,7 +290,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Curve Meshing.png
   tags:
     - meshing
     - curve
@@ -328,7 +300,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Multi Split Curve.png
   tags:
     - utility
     - split
@@ -341,7 +312,6 @@
   author: Romain Guimbal
   catalog: fillet
   file: SP NodeLib.blend
-  icon filename: SP - Fillet Curve or FlatPatch.png
   tags:
     - fillet
     - curve
@@ -352,7 +322,6 @@
   author: Romain Guimbal
   catalog: analyse
   file: SP NodeLib.blend
-  icon filename: SP - Plot Distance Between Curves.png
   tags:
     - analyse
     - curve
@@ -363,7 +332,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Set Edge Length.png
   tags:
     - utility
     - curve
@@ -374,7 +342,6 @@
   author: Romain Guimbal
   catalog: convert
   file: SP NodeLib.blend
-  icon filename: SP - Raise or Lower Degree of Selected Segment.png
   tags:
     - convert
     - curve
@@ -385,7 +352,6 @@
   author: Romain Guimbal
   catalog: blend & fill
   file: SP NodeLib.blend
-  icon filename: SP - Blend Curve.png
   tags:
     - curve
     - flat
@@ -395,7 +361,6 @@
   author: Romain Guimbal
   catalog: copy
   file: SP NodeLib.blend
-  icon filename: SP - Copy Mesh Face.png
   tags:
     - copy
     - curve
@@ -406,7 +371,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - FlatPatch Meshing.png
   tags:
     - meshing
     - curve
@@ -417,7 +381,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Reorder Curve Selection.png
   tags:
     - utility
     - index
@@ -429,7 +392,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Maths Function Segment.png
   tags:
     - shape
     - curve
@@ -440,7 +402,6 @@
   author: Romain Guimbal
   catalog: trim
   file: SP NodeLib.blend
-  icon filename: SP - Inset FlatPatch.png
   tags:
     - trim
     - curve
@@ -451,7 +412,6 @@
   author: Romain Guimbal
   catalog: blend & fill
   file: SP NodeLib.blend
-  icon filename: SP - Loft.png
   tags:
     - bezier
     - surface
@@ -461,7 +421,6 @@
   author: Romain Guimbal
   catalog: project
   file: SP NodeLib.blend
-  icon filename: SP - Project Curve on Surface.png
   tags:
     - project
     - bezier
@@ -472,7 +431,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Gradient Map.png
   tags:
     - utility
     - select
@@ -484,7 +442,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Select Patch Range.png
   tags:
     - utility
     - select
@@ -496,7 +453,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Bezier Patch Meshing.png
   tags:
     - meshing
     - bezier
@@ -507,7 +463,6 @@
   author: Romain Guimbal
   catalog: null
   file: SP NodeLib.blend
-  icon filename: SP - Crown Surface.png
   tags:
     - bezier
     - surface
@@ -518,7 +473,6 @@
   author: Romain Guimbal
   catalog: fillet
   file: SP NodeLib.blend
-  icon filename: SP - Fillet Trim Contour.png
   tags:
     - fillet
     - bezier
@@ -529,7 +483,6 @@
   author: Romain Guimbal
   catalog: blend & fill
   file: SP NodeLib.blend
-  icon filename: SP - Coon Patch.png
   tags:
     - bezier
     - surface
@@ -539,7 +492,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Ruled Surface from Mesh Loop.png
   tags:
     - shape
     - bezier
@@ -550,7 +502,6 @@
   author: Romain Guimbal
   catalog: blend & fill
   file: SP NodeLib.blend
-  icon filename: SP - Loft from Internal Curves.png
   tags:
     - bezier
     - surface
@@ -560,7 +511,6 @@
   author: Romain Guimbal
   catalog: connect
   file: SP NodeLib.blend
-  icon filename: SP - Bezier Segment Through Segment.png
   tags:
     - connect
     - bezier
@@ -571,7 +521,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Offset Precisely.png
   tags:
     - utility
     - transform
@@ -583,7 +532,6 @@
   author: Romain Guimbal
   catalog: null
   file: SP NodeLib.blend
-  icon filename: SP - Side Aligned Reparametrize.png
   tags:
     - bezier
     - surface
@@ -593,7 +541,6 @@
   author: Romain Guimbal
   catalog: trim
   file: SP NodeLib.blend
-  icon filename: SP - Trim Bezier Surface from Projected Wires.png
   tags:
     - trim
     - bezier
@@ -604,7 +551,6 @@
   author: Romain Guimbal
   catalog: connect
   file: SP NodeLib.blend
-  icon filename: SP - Connect Bezier Patch.png
   tags:
     - connect
     - bezier
@@ -615,7 +561,6 @@
   author: Romain Guimbal
   catalog: project
   file: SP NodeLib.blend
-  icon filename: SP - UV Curve on Surface.png
   tags:
     - project
     - bezier
@@ -626,7 +571,6 @@
   author: Romain Guimbal
   catalog: blend & fill
   file: SP NodeLib.blend
-  icon filename: SP - Blend Surfaces.png
   tags:
     - bezier
     - surface
@@ -636,7 +580,6 @@
   author: Romain Guimbal
   catalog: null
   file: SP NodeLib.blend
-  icon filename: SP - Shrinkwrap Bezier Patch.png
   tags:
     - bezier
     - surface
@@ -646,7 +589,6 @@
   author: Romain Guimbal
   catalog: trim
   file: SP NodeLib.blend
-  icon filename: SP - Crop Patch to Point.png
   tags:
     - trim
     - bezier
@@ -657,7 +599,6 @@
   author: Romain Guimbal
   catalog: convert
   file: SP NodeLib.blend
-  icon filename: SP - Raise or Lower Degree Bezier Patch.png
   tags:
     - convert
     - bezier
@@ -668,7 +609,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Displace Bezier Patch Control Grid.png
   tags:
     - utility
     - transform
@@ -680,7 +620,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Railed Bezier Surface.png
   tags:
     - shape
     - surface
@@ -691,7 +630,6 @@
   author: Romain Guimbal
   catalog: convert
   file: SP NodeLib.blend
-  icon filename: SP - Convert Flat Patch to Bezier Patch.png
   tags:
     - convert
     - bezier
@@ -702,7 +640,6 @@
   author: Romain Guimbal
   catalog: null
   file: SP NodeLib.blend
-  icon filename: SP - Trim Patch with Segment.png
   tags:
     - bezier
     - surface
@@ -712,7 +649,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Flatten Patch Side.png
   tags:
     - utility
     - bezier
@@ -723,7 +659,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Flatten Patch.png
   tags:
     - utility
     - transform
@@ -735,7 +670,6 @@
   author: Romain Guimbal
   catalog: rebuild
   file: SP NodeLib.blend
-  icon filename: SP - Reparametrize Bezier Patch.png
   tags:
     - rebuild
     - bezier
@@ -746,7 +680,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Set Knot NURBS Patch.png
   tags:
     - utility
     - set property
@@ -758,7 +691,6 @@
   author: Romain Guimbal
   catalog: analyse
   file: SP NodeLib.blend
-  icon filename: SP - Continuity Analysis.png
   tags:
     - analyse
     - nurbs
@@ -769,7 +701,6 @@
   author: Romain Guimbal
   catalog: analyse
   file: SP NodeLib.blend
-  icon filename: SP - Curvature Analysis.png
   tags:
     - analyse
     - nurbs
@@ -780,7 +711,6 @@
   author: Romain Guimbal
   catalog: convert
   file: SP NodeLib.blend
-  icon filename: SP - Convert Contour.png
   tags:
     - convert
     - nurbs
@@ -791,7 +721,6 @@
   author: Romain Guimbal
   catalog: rebuild
   file: SP NodeLib.blend
-  icon filename: SP - Interpolate Patch.png
   tags:
     - rebuild
     - nurbs
@@ -801,7 +730,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - NURBS Weighting.png
   tags:
     - utility
     - set property
@@ -813,7 +741,6 @@
   author: Romain Guimbal
   catalog: rebuild
   file: SP NodeLib.blend
-  icon filename: SP - Fit Patch.png
   tags:
     - rebuild
     - nurbs
@@ -825,7 +752,6 @@
   author: Romain Guimbal
   catalog: blend & fill
   file: SP NodeLib.blend
-  icon filename: SP - Sweep.png
   tags:
     - nurbs
     - surface
@@ -835,7 +761,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Insert Knot NURBS Patch.png
   tags:
     - utility
     - nurbs
@@ -846,7 +771,6 @@
   author: Romain Guimbal
   catalog: trim
   file: SP NodeLib.blend
-  icon filename: SP - Crop or Extend Patch.png
   tags:
     - trim
     - nurbs
@@ -857,7 +781,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - NURBS Patch Meshing.png
   tags:
     - meshing
     - nurbs
@@ -868,7 +791,6 @@
   author: Romain Guimbal
   catalog: analyse
   file: SP NodeLib.blend
-  icon filename: SP - Plot Distance from Mesh.png
   tags:
     - analyse
     - surface
@@ -878,7 +800,6 @@
   author: Romain Guimbal
   catalog: copy
   file: SP NodeLib.blend
-  icon filename: SP - Copy Geometry.png
   tags:
     - copy
     - surface
@@ -888,7 +809,6 @@
   author: Romain Guimbal
   catalog: analyse
   file: SP NodeLib.blend
-  icon filename: SP - Compare Mesh.png
   tags:
     - analyse
     - surface
@@ -898,7 +818,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Surface of Revolution Meshing.png
   tags:
     - meshing
     - surface
@@ -908,7 +827,6 @@
   author: Romain Guimbal
   catalog: symmetry
   file: SP NodeLib.blend
-  icon filename: SP - Symmetrize.png
   tags:
     - symmetry
     - surface
@@ -918,14 +836,12 @@
   author: Romain Guimbal
   catalog: null
   file: null
-  icon filename: null
   testing: light
 - id: SP - Isoparametric Curve
   type: modifier
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Isoparametric Curve.png
   tags:
     - shape
     - surface
@@ -935,7 +851,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Surface of Extrusion Meshing.png
   tags:
     - meshing
     - surface
@@ -945,7 +860,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Spherical Meshing.png
   tags:
     - meshing
     - surface
@@ -955,7 +869,6 @@
   author: Romain Guimbal
   catalog: trim
   file: SP NodeLib.blend
-  icon filename: SP - Adjust Revolution Sweep Angle.png
   tags:
     - trim
     - surface
@@ -966,7 +879,6 @@
   author: Romain Guimbal
   catalog: connect
   file: SP NodeLib.blend
-  icon filename: SP - Connect Flat Patch.png
   tags:
     - connect
     - surface
@@ -976,7 +888,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Conical Meshing.png
   tags:
     - meshing
     - surface
@@ -986,7 +897,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Toroidal Meshing.png
   tags:
     - meshing
     - surface
@@ -996,7 +906,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Patch Normal to Side.png
   tags:
     - shape
     - surface
@@ -1006,7 +915,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Cylindrical Meshing.png
   tags:
     - meshing
     - surface
@@ -1016,7 +924,6 @@
   author: Romain Guimbal
   catalog: blend & fill
   file: SP NodeLib.blend
-  icon filename: SP - Fill Patch.png
   tags:
     - surface
     - fit
@@ -1026,7 +933,6 @@
   author: Romain Guimbal
   catalog: blend & fill
   file: SP NodeLib.blend
-  icon filename: SP - Square Fill.png
   tags:
     - surface
   testing: light
@@ -1035,7 +941,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Transform UVMap.png
   tags:
     - utility
     - transform
@@ -1046,7 +951,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Cylinder Compound.png
   tags:
     - shape
     - solid
@@ -1057,7 +961,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Tubes Compound.png
   tags:
     - shape
     - solid
@@ -1068,7 +971,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Pipe Compound.png
   tags:
     - shape
     - surface
@@ -1079,7 +981,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Slab Compound.png
   tags:
     - shape
     - solid
@@ -1090,7 +991,6 @@
   author: Romain Guimbal
   catalog: trim
   file: SP NodeLib.blend
-  icon filename: SP - Trim Bezier Patch.png
   tags:
     - trim
     - compound
@@ -1100,7 +1000,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Set Patch Instance Type.png
   tags:
     - compound
   testing: none
@@ -1109,7 +1008,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Extrude Compound.png
   tags:
     - shape
     - compound
@@ -1119,7 +1017,6 @@
   author: Romain Guimbal
   catalog: copy
   file: SP NodeLib.blend
-  icon filename: SP - Copy Compound Nearest Edges.png
   tags:
     - copy
     - compound
@@ -1129,7 +1026,6 @@
   author: Romain Guimbal
   catalog: convert
   file: SP NodeLib.blend
-  icon filename: SP - SubD to Compound.png
   tags:
     - convert
     - compound
@@ -1139,7 +1035,6 @@
   author: Romain Guimbal
   catalog: null
   file: SP NodeLib.blend
-  icon filename: SP - Patch-Patch Intersection Curves.png
   tags:
     - compound
   testing: none
@@ -1148,7 +1043,6 @@
   author: Romain Guimbal
   catalog: trim
   file: null
-  icon filename: SP - Trim Bezier Patch as Compound.png
   tags:
     - trim
     - compound
@@ -1158,7 +1052,6 @@
   author: Romain Guimbal
   catalog: convert
   file: SP NodeLib.blend
-  icon filename: SP - Poly to Compound.png
   tags:
     - convert
     - compound
@@ -1168,7 +1061,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Flip Compound Face.png
   tags:
     - utility
     - compound
@@ -1178,7 +1070,6 @@
   author: Romain Guimbal
   catalog: convert
   file: null
-  icon filename: SP - NURBS to Bezier Patch.png
   tags:
     - convert
     - compound
@@ -1188,7 +1079,6 @@
   author: Romain Guimbal
   catalog: null
   file: SP NodeLib.blend
-  icon filename: SP - Cable Compound.png
   tags:
     - compound
   testing: none
@@ -1197,7 +1087,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Compound Meshing.png
   tags:
     - meshing
     - compound
@@ -1207,7 +1096,6 @@
   author: Romain Guimbal
   catalog: copy
   file: SP NodeLib.blend
-  icon filename: SP - Copy Compound Nearest Shapes.png
   tags:
     - copy
     - compound
@@ -1217,7 +1105,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Text to Compound.png
   tags:
     - shape
     - compound
@@ -1227,7 +1114,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Oblong Extrusion Compound.png
   tags:
     - shape
     - solid
@@ -1238,7 +1124,6 @@
   author: Romain Guimbal
   catalog: convert
   file: SP NodeLib.blend
-  icon filename: SP - Split to Patches.png
   tags:
     - convert
     - compound
@@ -1248,7 +1133,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Disc CP.png
   tags:
     - shape
     - compound
@@ -1258,7 +1142,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Interval Curves.png
   tags:
     - shape
     - compound
@@ -1268,7 +1151,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Add Shape to Compound.png
   tags:
     - utility
     - compound
@@ -1278,7 +1160,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Profile Revolution Compound.png
   tags:
     - shape
     - surface
@@ -1289,7 +1170,6 @@
   author: Romain Guimbal
   catalog: shape
   file: SP NodeLib.blend
-  icon filename: SP - Frame Compound.png
   tags:
     - shape
     - solid
@@ -1300,7 +1180,6 @@
   author: Romain Guimbal
   catalog: utility
   file: SP NodeLib.blend
-  icon filename: SP - Reorder Grid Index [Tool].png
   tags:
     - utility
     - index

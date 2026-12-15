@@ -9,7 +9,7 @@ SCRIPT_PATH = Path(__file__).resolve()
 REPO_ROOT = SCRIPT_PATH.parent.parent  # surfacepsycho/
 QUEST_ROOT = REPO_ROOT.parent  # folder holding the source .blend files
 ADDON_DIR = REPO_ROOT / "src" / "surfacepsycho"
-FEATURES_TABLE_PATH = REPO_ROOT / "docs" / "features_table.yaml"
+FEATURES_TABLE_PATH = REPO_ROOT / "feature_table.yaml"
 ASSET_LIST_PATH = ADDON_DIR / "common" / "asset_list.py"
 
 FILE_PATH = Path(bpy.data.filepath).resolve()
