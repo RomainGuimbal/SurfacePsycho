@@ -1,8 +1,8 @@
 import bpy
+
 from .asset_append import append_node_group
-from .enums import MesherName
+from .enums import MESHERS, MesherName
 from .utils import remove_suffix
-from .enums import MESHERS
 
 
 def get_modifier_by_name(obj: bpy.types.Object, name):
@@ -128,7 +128,7 @@ def change_mod_settings_from_object(
 def add_modifier_asset(
     obj,
     asset_name: str,
-    settings_dict={},
+    settings_dict: dict,
     pin=False,
     append=False,
     render=True,
@@ -168,7 +168,7 @@ def add_modifier_asset(
 def add_modifier_asset_from_node_group(
     obj,
     node_group,
-    settings_dict={},
+    settings_dict: dict,
     pin=False,
     render=True,
     force_last=False,
@@ -200,10 +200,12 @@ def add_modifier_asset_from_node_group(
 
 def remove_modifier(object, name: str):
     for m in object.modifiers:
-        if m.type == "NODES" and m.node_group and m.node_group.name == name:
-            object.modifiers.remove(m)
-            return True
-        elif m.type == name:
+        if (
+            m.type == "NODES"
+            and m.node_group
+            and m.node_group.name == name
+            or m.type == name
+        ):
             object.modifiers.remove(m)
             return True
     return False

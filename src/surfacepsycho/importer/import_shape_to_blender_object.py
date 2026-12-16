@@ -1427,7 +1427,7 @@ def create_blender_object(object_data):
                 raise TypeError("Attribute type issue")
 
     att_name, param, pin = object_data["modifier"]
-    add_modifier_asset(ob, att_name, param, pin)
+    add_modifier_asset(ob, att_name, {}, param, pin)
 
     object_data["collection"].objects.link(ob)
     return True

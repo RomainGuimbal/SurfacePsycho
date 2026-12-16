@@ -174,6 +174,7 @@ class SP_OT_add_flat_patch(Operator):
         add_modifier_asset_from_node_group(
             obj,
             ng,
+            {},
             pin=True,
         )
 
@@ -211,6 +212,7 @@ class SP_OT_add_curve(Operator):
         add_modifier_asset_from_node_group(
             obj,
             ng,
+            {},
             pin=True,
         )
 
@@ -246,6 +248,7 @@ class SP_OT_add_compound(Operator):
         add_modifier_asset_from_node_group(
             obj,
             mesher,
+            {},
             pin=True,
         )
 

@@ -19,6 +19,7 @@ from ..common.modifier_utils import (
     change_node_socket_value,
     get_modifier_value,
     set_modifier_values,
+    move_modifier_above_mesher,
 )
 from ..common.utils import (
     or_bool_attribute,
@@ -96,6 +97,7 @@ def square_fill(context, selection):
     add_modifier_asset_from_node_group(
         fill_object,
         meshing_ng,
+        {},
         pin=True,
     )
     return fill_object
@@ -149,7 +151,11 @@ def segments_to_wire(context, selection, mesher):
 
 def fit_fill(context, selection):
     copy_ng, fill_ng, meshing_ng = append_multiple_node_groups(
-        ["SP - Copy Geometry", "SP - Fill 3D Contour", SP_obj_type.BEZIER_SURFACE.mesher_name]
+        [
+            "SP - Copy Geometry",
+            "SP - Fill 3D Contour",
+            SP_obj_type.BEZIER_SURFACE.mesher_name,
+        ]
     )
     mesh = bpy.data.meshes.new("Fill")
     mesh.from_pydata([], [], [])
@@ -158,8 +164,8 @@ def fit_fill(context, selection):
     context.collection.objects.link(obj)
 
     copy_selected_segments(context, selection, obj, copy_ng)
-    add_modifier_asset_from_node_group(obj, fill_ng)
-    add_modifier_asset_from_node_group(obj, meshing_ng)
+    add_modifier_asset_from_node_group(obj, fill_ng, {})
+    add_modifier_asset_from_node_group(obj, meshing_ng, {})
 
 
 class SP_OT_add_library(Operator):
@@ -1254,7 +1260,7 @@ class SP_OT_blend_surfaces(Operator):
         )
 
         # Add meshing modifier
-        add_modifier_asset_from_node_group(blend_surf, meshing_ng)
+        add_modifier_asset_from_node_group(blend_surf, meshing_ng, {})
 
         # Save the options for the next shortcut trigger
         save_last_options(self, context, "last_blend_", BLEND_OPTIONS)
@@ -1351,7 +1357,7 @@ class SP_OT_Connect(Operator):
             case SP_obj_type.CURVE:
                 if target_type == SP_obj_type.CURVE:
                     connect_ng = append_node_group("SP - Connect Curve")
-                    add_modifier_asset_from_node_group(
+                    mod = add_modifier_asset_from_node_group(
                         self_obj,
                         connect_ng,
                         {
@@ -1364,10 +1370,11 @@ class SP_OT_Connect(Operator):
                             "Tension": self.tension,
                         },
                     )
+                    move_modifier_above_mesher(self_obj, mod)
             case SP_obj_type.PLANE:
                 if target_type == SP_obj_type.PLANE:
                     connect_ng = append_node_group("SP - Connect Flat Patch")
-                    add_modifier_asset_from_node_group(
+                    mod = add_modifier_asset_from_node_group(
                         self_obj,
                         connect_ng,
                         {
@@ -1378,6 +1385,7 @@ class SP_OT_Connect(Operator):
                             "Switch": self.invert,
                         },
                     )
+                    move_modifier_above_mesher(self_obj, mod)
 
                     # Make sure orient is enabled on both patches
                     plane_mesher = SP_obj_type.PLANE.mesher_name
@@ -1511,8 +1519,10 @@ class SP_OT_mesh_to_compound(Operator):
     def execute(self, context):
         for o in context.selected_objects:
             if o.type == "MESH" and sp_type_of_object(o) is SP_obj_type.INVALID:
-                add_modifier_asset(o, "SP - Poly to Compound", append=True)
-                add_modifier_asset(o, "SP - Compound Meshing", pin=True, append=True)
+                add_modifier_asset(o, "SP - Poly to Compound", {}, append=True)
+                add_modifier_asset(
+                    o, "SP - Compound Meshing", {}, pin=True, append=True
+                )
         return {"FINISHED"}
 
     def invoke(self, context, event):
@@ -1942,6 +1952,7 @@ class SP_OT_loft(Operator):
         add_modifier_asset_from_node_group(
             loft_object,
             meshing_ng,
+            {},
             pin=True,
         )
         loft_object.select_set(True)

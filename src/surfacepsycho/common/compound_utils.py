@@ -86,7 +86,7 @@ def convert_compound_to_patches(
             SP_obj_type.BEZIER_SURFACE,
             SP_obj_type.BSPLINE_SURFACE,
         ]:
-            #     add_modifier_asset(obj, "SP - Reorder Grid Index", append=False)
+            #     add_modifier_asset(obj, "SP - Reorder Grid Index",{}, append=False)
             settings_dict = {
                 "Resolution U": resolution,
                 "Resolution V": resolution,
