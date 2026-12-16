@@ -288,8 +288,7 @@ def upgrade_vertex_group_endpoints(obj):
     indices = [
         v.index
         for v in obj.data.vertices
-        if (vg.index in [vg.group for vg in v.groups])
-        and v.groups[vg.index].weight > 0.6
+        if any(g.group == vg.index and g.weight > 0.6 for g in v.groups)
     ]
     obj.vertex_groups.remove(vg)
     att = obj.data.attributes.new(name="Endpoints", type="BOOLEAN", domain="POINT")

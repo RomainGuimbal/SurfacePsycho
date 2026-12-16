@@ -10,8 +10,9 @@
 #
 # What this is about: one export/import round trip is allowed to change things,
 # the second one must not. So nothing is compared between step 1 and step 3, the
-# only two real checks are step 6 (same meshes as step 3) and step 8 (same file
-# as cycle2, apart from the header which carries a timestamp).
+# only two real checks are step 6 (same meshes as step 3) and step 8 (same data
+# section as cycle2, apart from what the writer puts in it on its own: the
+# header timestamp and the number it appends to the default product name).
 #
 # Step 6 cannot compare objects one by one: STEP reorders faces, so "temp.003"
 # of one import is not the "temp.003" of the other. It compares the whole scene
@@ -29,6 +30,7 @@
 
 import importlib
 import os
+import re
 import sys
 import time
 import traceback
@@ -51,6 +53,13 @@ OUTPUT_DIR = os.path.join(TESTING_OUTPUT_DIR, "Testing", "IO cycle", SAMPLE_NAME
 
 POSITION_TOLERANCE = 1e-5  # meters, a STEP round trip is far tighter than this
 TIMEOUT = 30 * 60  # a modal operator that never ends would hang the test
+
+# The name Open CASCADE gives the product it writes, 'Open CASCADE STEP
+# translator 7.9 2'. The trailing number counts the files the Blender session
+# has exported, so it says nothing about the model but differs between cycle2
+# and cycle3. It lives in the DATA section, hence this pattern rather than
+# dropping the header alone.
+OCC_PRODUCT_NAME = re.compile(r"Open CASCADE STEP translator [\d.]+ \d+")
 
 failures = []
 
@@ -237,11 +246,17 @@ def compare_snapshots(before, after, label):
 
 
 def step_data_section(path):
-    """The DATA section of a STEP file, the header holds a timestamp."""
+    """The DATA section of a STEP file, normalised so two exports can be compared.
+
+    The header is dropped whole: it holds the timestamp. The product name
+    Open CASCADE fills in is normalised, since its trailing number is a counter
+    of the exports of the session.
+    """
     with open(path, "r", errors="replace") as f:
         text = f.read()
     # ISO-10303-21; HEADER; ... ENDSEC; DATA; ... ENDSEC; END-ISO-10303-21;
-    return text.partition("DATA;")[2]
+    data = text.partition("DATA;")[2]
+    return OCC_PRODUCT_NAME.sub("Open CASCADE STEP translator", data)
 
 
 def compare_step_files(path_a, path_b, label):

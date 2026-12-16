@@ -635,6 +635,8 @@ def curve_range_from_type(curve_type):
             min_u, max_u = 0.0, 2 * math.pi
         case GeomAbs.GeomAbs_Ellipse:
             min_u, max_u = 0.0, 2 * math.pi
+        case _:  # unsupported curves are imported as straight segments
+            min_u, max_u = 0.0, 1.0
 
     return min_u, max_u
 
@@ -880,10 +882,7 @@ def get_patch_knot_and_mult(
 ):
     # U
     umult_att = read_attribute_by_name(ob, "Multiplicity U")
-    try:
-        u_length = int(sum(np.asarray(umult_att) > 0))  # uncompatible with mirror
-    except KeyError:  # weird
-        u_length = int(sum(np.asarray(umult_att) > 0))
+    u_length = int(sum(np.asarray(umult_att) > 0))  # uncompatible with mirror
     uknots_att = list(read_attribute_by_name(ob, "Knot U", u_length))
     uknot, umult = knot_tcol_from_att(
         uknots_att, umult_att, degree_u, isclamped_u, iscyclic_u
@@ -891,10 +890,7 @@ def get_patch_knot_and_mult(
 
     # V
     vmult_att = read_attribute_by_name(ob, "Multiplicity V")
-    try:
-        v_length = int(sum(np.asarray(vmult_att) > 0))
-    except Exception:
-        v_length = int(sum(np.asarray(vmult_att) > 0))
+    v_length = int(sum(np.asarray(vmult_att) > 0))
     vknots_att = list(read_attribute_by_name(ob, "Knot V", v_length))
     vknot, vmult = knot_tcol_from_att(
         vknots_att, vmult_att, degree_v, isclamped_v, iscyclic_v
