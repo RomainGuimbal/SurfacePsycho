@@ -216,7 +216,7 @@ class SP_OT_QuickExport(Operator):
         # Export
         with warnings.catch_warnings(record=True) as w:
             warnings.simplefilter("always")
-            export_isdone = export_step(context, pathstr, True, 1000, True, 1e-1)
+            export_isdone = export_step(context, pathstr, True, 1000, True, 1e-4)
 
             if export_isdone:
                 if len(w) > 0:

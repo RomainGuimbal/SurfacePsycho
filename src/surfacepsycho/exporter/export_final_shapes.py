@@ -646,7 +646,7 @@ def empty_to_topods(o, scale=1000):
 
 
 def compound_to_topods(
-    o, context, initial_depsgraph, scale=1000, sew=True, sew_tolerance=1e-1
+    o, context, initial_depsgraph, scale=1000, sew=True, sew_tolerance=1e-4
 ):
     new_objects = convert_compound_to_patches(
         o, context, initial_depsgraph, objects_suffix="_export", resolution=1
@@ -807,7 +807,7 @@ class ShapeHierarchy_export:
 
 
 def blender_object_simple_to_topods_shape(
-    depsgraph, object, sp_type, scale=1000, sew=True, sew_tolerance=1e-1
+    depsgraph, object, sp_type, scale=1000, sew=True, sew_tolerance=1e-4
 ):
     ob = object.evaluated_get(depsgraph)
 
@@ -1062,7 +1062,7 @@ def make_shapes_from_objects(objects: list, depsgraph, scale, sew, sew_tolerance
 
 
 def gather_export_shapes(
-    context, use_selection: bool, scale=1000, sew: bool = True, sew_tolerance=1e-1
+    context, use_selection: bool, scale=1000, sew: bool = True, sew_tolerance=1e-4
 ) -> TopoDS_Compound:
     depsgraph = context.evaluated_depsgraph_get()
 

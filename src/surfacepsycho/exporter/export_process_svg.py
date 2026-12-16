@@ -1,12 +1,12 @@
+import copy
+
 import bpy
 import numpy as np
-from mathutils import Vector
-from ..common.enums import SP_obj_type
-from ..common.utils import to_hex, sp_type_of_object
-import copy
-from typing import List, Dict
-from .export_final_shapes import SP_Contour_export
+from mathutils import Vector  # type: ignore
 
+from ..common.enums import SP_obj_type
+from ..common.utils import sp_type_of_object, to_hex
+from .export_final_shapes import SP_Contour_export
 
 #####################################
 #                                   #
@@ -159,7 +159,7 @@ def new_svg_fill(
 
     # transform
     for mw in mirrored_wires:
-        for k, v in mw.items():
+        for v in mw.values():
             v.offset(-origin)
             v.scale(scale)
 
@@ -208,14 +208,14 @@ def prepare_svg(
         for o in initial_selection:
             bbox_corners = [o.matrix_world @ Vector(corner) for corner in o.bound_box]
             oxmax, oymax, ozmax = np.array(bbox_corners).max(axis=0)
-            xmax = oxmax if oxmax > xmax else xmax
-            ymax = oymax if oymax > ymax else ymax
-            zmax = ozmax if ozmax > zmax else zmax
+            xmax = max(xmax, oxmax)
+            ymax = max(ymax, oymax)
+            zmax = max(zmax, ozmax)
 
             oxmin, oymin, ozmin = np.array(bbox_corners).min(axis=0)
-            xmin = oxmin if oxmin < xmin else xmin
-            ymin = oymin if oymin < ymin else ymin
-            zmin = ozmin if ozmin < zmin else zmin
+            xmin = min(xmin, oxmin)
+            ymin = min(ymin, oymin)
+            zmin = min(zmin, ozmin)
 
         # origin is in top-left corner
         axis1, axis2, _ = get_axis_ids_from_name(plane)
@@ -268,13 +268,13 @@ def prepare_svg(
         bpy.data.objects.remove(o, do_unlink=True)
 
     if SPobj_count > 0:
-        shapes_sorted = list(sorted(shapes, key=lambda x: x["z"]))
+        shapes_sorted = sorted(shapes, key=lambda x: x["z"])
         return shapes_sorted, canvas_size
     else:
         return None
 
 
-def write_svg_file(contours: List[Dict[str, str]], filepath: str, canvas_size):
+def write_svg_file(contours: list[dict[str, str]], filepath: str, canvas_size):
     # Start SVG file structure
     svg_content = f"""<svg width="{canvas_size[0]}" height="{canvas_size[1]}" xmlns="http://www.w3.org/2000/svg">\n"""
 

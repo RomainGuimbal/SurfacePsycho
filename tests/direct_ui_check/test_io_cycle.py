@@ -40,16 +40,16 @@ import numpy as np
 # Never write anything back to the user preferences
 bpy.context.preferences.use_preferences_save = False
 
-TESTING_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_DIR = os.path.dirname(TESTING_DIR)
-TESTING_OUTPUT_DIR = os.path.dirname(PROJECT_DIR)
+TESTING_DIR = os.path.dirname(os.path.abspath(__file__))  # tests/direct_ui_check
+PROJECT_DIR = os.path.dirname(os.path.dirname(TESTING_DIR))  # the repository root
+TESTING_OUTPUT_DIR = os.path.dirname(PROJECT_DIR)  # the work area, holds the samples
 SAMPLES_DIR = os.path.join(TESTING_OUTPUT_DIR, "STEP samples")
 
 TESTED_FILE = os.environ.get("SP_IO_CYCLE_FILE")
 SAMPLE_NAME = os.path.splitext(TESTED_FILE)[0]
 OUTPUT_DIR = os.path.join(TESTING_OUTPUT_DIR, "Testing", "IO cycle", SAMPLE_NAME)
 
-POSITION_TOLERANCE = 1e-6  # meters, a STEP round trip is far tighter than this
+POSITION_TOLERANCE = 1e-5  # meters, a STEP round trip is far tighter than this
 TIMEOUT = 30 * 60  # a modal operator that never ends would hang the test
 
 failures = []

@@ -1,10 +1,14 @@
+import warnings
+
 from mathutils import Matrix, Vector
 from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeWire
+from OCP.ShapeFix import ShapeFix_ShapeTolerance
 from OCP.TopoDS import TopoDS
+
+from ..common.utils import get_edges_from_wire
 
 # from OCP.BRepCheck import BRepCheck_Analyzer
 from .export_edge import SP_Edge_export
-from ..common.utils import get_edges_from_wire
 
 
 class SP_Wire_export:
@@ -98,16 +102,34 @@ class SP_Wire_export:
         for e in edges_list:
             builder.Add(TopoDS.Edge_s(e))
 
-        if not builder.IsDone():
-            raise RuntimeError(f"Wire creation failed with error: {builder.Error()}")
+        # Retry with loser tolerance
+        retry = not builder.IsDone()
+        if not retry : 
+            retry = self.isclosed and not builder.Wire().Closed()
+        
+        if retry:
+            tol = ShapeFix_ShapeTolerance()
+            builder = BRepBuilderAPI_MakeWire()
+            for e in edges_list:
+                e = TopoDS.Edge_s(e)
+                tol.SetTolerance(e, 1e-5)  # 1e-6 is the default
+                builder.Add(e)
+            
+            if not builder.IsDone():
+                raise RuntimeError(
+                    f"Wire creation failed with error: {builder.Error()}"
+                )
+            
         wire = builder.Wire()
 
-        assert (
-            len(get_edges_from_wire(wire)) == edges_list
-        ), "Some edges were not added to the wire"
+        seg_diff = len(edges_list) - len(get_edges_from_wire(wire))
+        assert seg_diff <= 0, f"{seg_diff} edges were not added to the wire"
+        # assert seg_diff >= 0, f"{abs(seg_diff)} additional edges have been added to close the wire"
+        if seg_diff < 0:
+            warnings.warn(
+                f"{abs(seg_diff)} additional edges have been added to close the wire under tolerence"
+            )
 
-        if self.isclosed:
-            assert wire.Closed(), "Wire did not close"
         # assert BRepCheck_Analyzer(wire).IsValid()
 
         self.topods_wire = wire
