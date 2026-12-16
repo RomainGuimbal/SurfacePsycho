@@ -18,12 +18,12 @@ from ..common.modifier_utils import (
     change_mod_settings_from_object,
     change_node_socket_value,
     get_modifier_value,
-    set_modifier_values,
     move_modifier_above_mesher,
+    set_modifier_values,
 )
 from ..common.utils import (
-    or_bool_attribute,
     flip_node_socket_bool,
+    or_bool_attribute,
     read_attribute_by_name,
     select_by_attriute,
     selection_mean_point,
@@ -147,6 +147,7 @@ def segments_to_wire(context, selection, mesher):
         mesher_settings.update({"Orient": True})
 
     add_modifier_asset_from_node_group(obj, meshing_ng, mesher_settings)
+    return obj
 
 
 def fit_fill(context, selection):
@@ -166,6 +167,7 @@ def fit_fill(context, selection):
     copy_selected_segments(context, selection, obj, copy_ng)
     add_modifier_asset_from_node_group(obj, fill_ng, {})
     add_modifier_asset_from_node_group(obj, meshing_ng, {})
+    return obj
 
 
 class SP_OT_add_library(Operator):
@@ -360,8 +362,8 @@ class SP_OT_psychopatch_to_bl_nurbs(Operator):
                             p.select = True
                     bpy.ops.object.mode_set(mode="EDIT")
                     bpy.ops.curve.make_segment()
-                    splines[spline_index].order_u = min(v_count, 6)
-                    splines[spline_index].order_v = min(u_count, 6)
+                    splines[spline_index].order_u = min(u_count, 6)
+                    splines[spline_index].order_v = min(v_count, 6)
 
                 case SP_obj_type.BSPLINE_SURFACE:
                     u_count = int(ob.data.ge.attributes["CP_count"].data[0].value)
@@ -1448,12 +1450,19 @@ class SP_OT_toggle_exact_normals(Operator):
     bl_options = {"REGISTER", "UNDO"}
 
     def execute(self, context):
-        for m in context.object.modifiers:
-            if m.type == "NODES" and m.node_group and m.node_group.name in MESHERS:
-                try:
-                    val = get_modifier_value(m, "Exact Normals")
-                except KeyError:
-                    val = get_modifier_value(m, "Exact Normal")
+        val = False
+        if context.object is not None:
+            for m in context.object.modifiers:
+                if m.type == "NODES" and m.node_group and m.node_group.name in MESHERS:
+                    for socket_name in ("Exact Normals", "Exact Normal"):
+                        try:
+                            val = get_modifier_value(m, socket_name)
+                        except ValueError:
+                            continue
+                        break
+                    else:  # this mesher has neither socket, try the next one
+                        continue
+                    break
         for o in reversed(context.selected_objects):
             change_node_socket_value(
                 o, not val, ["Exact Normals", "Exact Normal"], "NodeSocketBool", context
@@ -1594,7 +1603,9 @@ class SP_OT_scale_analysis(Operator):
     scale: bpy.props.FloatProperty(name="Scale", default=1.0)
 
     def execute(self, context):
-        scale_analysis(self, context)
+        sp_properties = context.scene.sp_properties
+        sp_properties.analysis_scale = self.scale
+        scale_analysis(sp_properties, context)
         return {"FINISHED"}
 
 
@@ -1854,6 +1865,7 @@ class SP_OT_fill(Operator):
 
     def execute(self, context):
         self.selection = get_selected_segments(context)
+        fill_object = None
         match len(self.selection):
             case 4:
                 match self.method:
@@ -1876,6 +1888,9 @@ class SP_OT_fill(Operator):
                         )
                     case "fit":
                         fill_object = fit_fill(context, self.selection)
+
+        if fill_object is None:
+            return {"CANCELLED"}
 
         context.view_layer.objects.active = fill_object
         return {"FINISHED"}

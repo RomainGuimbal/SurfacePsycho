@@ -99,10 +99,10 @@ def update_node_group(name):
     """
     At bpy.data level. Replaces all instances
     """
+    base_name = remove_suffix(name)
+
     # check if name is outdated
-    new_name = name
-    if remove_suffix(name) in OLD_TO_NEW_NODE_MAPPING:
-        new_name = OLD_TO_NEW_NODE_MAPPING[name]
+    new_name = OLD_TO_NEW_NODE_MAPPING.get(base_name, base_name)
 
     # Get latest version if it exists
     latest_node = None
@@ -132,7 +132,7 @@ def update_node_group(name):
         ng_name = remove_suffix(ng.name)
         if (
             ng.type == "GEOMETRY"
-            and ng_name == name
+            and ng_name == base_name
             and ng != latest_node
             and (ng_name in ASSET_NODE_GROUPS or ng_name in OLD_TO_NEW_NODE_MAPPING)
         ):

@@ -66,7 +66,7 @@ class SP_OT_add_NURBS_patch(Operator):
         obj = bpy.data.objects.new("Nurbs Patch", mesh)
         context.collection.objects.link(obj)
 
-        add_modifier_asset(obj, "SP - Reorder Grid Index")
+        add_modifier_asset(obj, "SP - Reorder Grid Index", {})
         add_modifier_asset(
             obj,
             SP_obj_type.BSPLINE_SURFACE.mesher_name,
@@ -127,7 +127,7 @@ class SP_OT_add_bezier_patch(Operator):
         obj = bpy.data.objects.new("Bezier Patch", mesh)
         context.collection.objects.link(obj)
 
-        add_modifier_asset_from_node_group(obj, reo)
+        add_modifier_asset_from_node_group(obj, reo, {})
         add_modifier_asset_from_node_group(
             obj,
             mesher,

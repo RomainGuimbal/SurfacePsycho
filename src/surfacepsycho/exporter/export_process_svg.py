@@ -106,7 +106,7 @@ def svg_path_string_from_wires(wires, plane):
         i = 1
         seg_count = len(w.segs_p_counts)
         for j, p_count in enumerate(w.segs_p_counts):
-            degree = p_count -1
+            degree = p_count - 1
             islast = j == seg_count - 1
             if degree == 1 or degree == 0:
                 if not islast:
@@ -145,7 +145,7 @@ def new_svg_fill(
     elif color_mode == "material":
         if len(o.material_slots) > 0 and o.material_slots[0].material:
             col_rgba = o.material_slots[0].material.diffuse_color
-        else :
+        else:
             col_rgba = o.color
     hex_col = to_hex(col_rgba)
     color = f"#{hex_col}"
@@ -304,14 +304,15 @@ def export_svg(
     scale=100,
     color_mode="material",
 ):
-    svg_shapes, canvas_size = prepare_svg(
+    prepared = prepare_svg(
         context, use_selection, plane, origin_mode, scale, color_mode
     )
-    if svg_shapes is not None:
-        write_svg_file(svg_shapes, filepath, canvas_size)
-        return True
-    else:
+    if prepared is None:
         return False
+
+    svg_shapes, canvas_size = prepared
+    write_svg_file(svg_shapes, filepath, canvas_size)
+    return True
 
 
 #######################################

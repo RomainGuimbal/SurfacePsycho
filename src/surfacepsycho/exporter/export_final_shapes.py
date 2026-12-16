@@ -835,7 +835,7 @@ def blender_object_simple_to_topods_shape(
         case SP_obj_type.SURFACE_OF_EXTRUSION:
             shape = extrusion_face_to_topods(ob, scale)
         case _:
-            raise Exception(f"Invalid shape of type {sp_type}")
+            raise ValueError(f"Invalid shape of type {sp_type}")
 
     # Mirror
     shape_list_mirrored = mirror_topods_shape(object, shape, scale)
@@ -876,7 +876,7 @@ def blender_instance_to_topods_instance(  # Instancing is supported only for com
             SP_obj_type.EMPTY,
             SP_obj_type.INSTANCE,
         ):
-            if o in obj_shapes.keys():
+            if o in obj_shapes:
                 shape = obj_shapes[o]
             elif not o.hide_viewport:
                 # skip compounds for the moment
