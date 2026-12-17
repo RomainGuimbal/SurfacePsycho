@@ -30,7 +30,8 @@ from ..common.utils import create_collection
 def read_cad(filepath, import_colors=True):
     # STEP
     file_path = Path(filepath)
-    if file_path.suffix.lower() in [".step", ".stp"]:
+    suffix = file_path.suffix.lower()
+    if suffix in [".step", ".stp"]:
 
         # if import_colors:
         #     all_file_shapes_dic = read_step_file_with_names_colors(filepath)
@@ -38,7 +39,7 @@ def read_cad(filepath, import_colors=True):
         root_shape = read_step_file(filepath)
 
     # IGES
-    elif file_path.suffix in [".igs", ".iges", ".IGES", ".IGS"]:
+    elif suffix in [".igs", ".iges"]:
         iges_reader = IGESControl_Reader()
         status = iges_reader.ReadFile(filepath)
         if status != IFSelect_RetDone:
@@ -46,7 +47,10 @@ def read_cad(filepath, import_colors=True):
         iges_reader.TransferRoots()
         root_shape = iges_reader.OneShape()
 
-    if root_shape == None:
+    else:
+        raise ValueError(f"Unsupported file format: {file_path.suffix}")
+
+    if root_shape.IsNull():
         warnings.warn("No shape in file")
 
     return root_shape
@@ -93,7 +97,9 @@ def read_step_file_with_names_colors(
     if not Path(filename).is_file():
         raise FileNotFoundError(f"{filename} not found.")
 
-    output_shapes : dict[TopAbs.TopAbs_SHAP, tuple[TDF.TDF_Label, Quantity.Quantity_Color]] = {}
+    output_shapes: dict[
+        TopAbs.TopAbs_SHAP, tuple[TDF.TDF_Label, Quantity.Quantity_Color]
+    ] = {}
 
     # create an handle to a document
     doc = TDocStd_Document(TCollection_ExtendedString("pythonocc-doc-step-import"))
@@ -322,8 +328,7 @@ class ImportHierarchy:
 
         self.reader = step_reader
 
-
-    def _add_shape_from_label(lab, ls_subss):
+    def _add_shape_from_label(self, lab, ls_subss):
         pass
         # match shape.ShapeType():
         #     case TopAbs.TopAbs_COMPOUND:
@@ -374,7 +379,7 @@ class ImportHierarchy:
         """
 
         hierarchy = {}
-    
+
         # "l" means TDF_Label
         # "ls" means TDF_LabelSequence
         # "subss" means sub shape
@@ -400,16 +405,17 @@ class ImportHierarchy:
                     # Overrite location with parent location
                     loc = self.shape_tool.GetLocation_s(l_comp)
                     self.locs.append(loc)
-                    hierarchy[parent_col].append(self._get_sub_hierarchy(label_reference, loc, new_collection))
+                    hierarchy[parent_col].append(
+                        self._get_sub_hierarchy(label_reference, new_collection)
+                    )
                     self.locs.pop()
 
         # Single sub shape
         elif self.shape_tool.IsSimpleShape_s(lab):
             self._add_shape_from_label(lab, ls_subss)
 
-    
-
         return hierarchy
+
 
 #     case TopAbs.TopAbs_FACE:  # must be before wire and edge
 #         face = TopoDS.Face_s(shape)
@@ -425,7 +431,6 @@ class ImportHierarchy:
 #         edge = TopoDS.Edge_s(shape)
 #         hierarchy["Edge"] = edge
 #         self.edges.append((edge, name, color, parent_col))
-
 
 
 # ###########################

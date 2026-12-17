@@ -128,9 +128,7 @@ def svg_path_string_from_wires(wires, plane):
     return d
 
 
-def new_svg_fill(
-    o, context, plane, origin=Vector((0, 0, 0)), scale=100, color_mode="material"
-):
+def new_svg_fill(o, context, plane, origin: Vector, scale=100, color_mode="material"):
     # Get point count attr
     ob = o.evaluated_get(context.evaluated_depsgraph_get())
 
@@ -247,7 +245,7 @@ def prepare_svg(
                     SPobj_count += 1
                     shapes.extend(
                         new_svg_fill(
-                            o, context, plane, origin, scale, color_mode="material"
+                            o, context, plane, origin, scale, color_mode=color_mode
                         )
                     )
 

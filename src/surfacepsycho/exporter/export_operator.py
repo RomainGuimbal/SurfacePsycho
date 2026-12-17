@@ -179,7 +179,7 @@ class SP_OT_QuickExport(Operator):
             blendname = "SP Export"
 
         # Get date
-        today = datetime.today()
+        today = datetime.today()  # noqa: DTZ002
         date_str = today.strftime("%d-%m-%Y")
 
         # Get temp dir
@@ -187,13 +187,14 @@ class SP_OT_QuickExport(Operator):
         if blenddir != "":
             export_dir = Path(blenddir)
         else:
-            export_dir = Path(context.preferences.filepaths.temporary_directory)
-            if str(export_dir) == "":
+            temp_dir = context.preferences.filepaths.temporary_directory
+            if temp_dir == "":
                 self.report(
                     {"WARNING"},
                     "Save your file first or set the temporary directory in preferences",
                 )
                 return {"CANCELLED"}
+            export_dir = Path(temp_dir)
 
         # Pattern for files: blendname (number) date_str.step
         pattern = re.compile(

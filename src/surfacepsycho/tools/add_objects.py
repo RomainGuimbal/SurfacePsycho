@@ -6,7 +6,6 @@ from bpy.types import Operator  # type: ignore
 from ..common.asset_append import (
     append_multiple_node_groups,
     append_node_group,
-    # append_object_by_name,
 )
 from ..common.enums import SP_obj_type
 from ..common.modifier_utils import (
