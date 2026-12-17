@@ -1314,14 +1314,12 @@ class SP_OT_Connect(Operator):
 
         # Common
         selection = get_selected_segments(context)
-        if len(selection) < 2:
-            return {"CANCELLED"}
 
         self_side = 0
         target_segment = 0
+        auto = False
 
         if len(selection) >= 2:
-            auto = False
             self_obj = context.scene.objects[selection[0][0]]
             target_obj = context.scene.objects[selection[1][0]]
 
@@ -1495,23 +1493,31 @@ class SP_OT_explode_compound(Operator):
     def execute(self, context):
         initial_depsgraph = context.evaluated_depsgraph_get()
 
-        for o in context.selected_objects:
-            if sp_type_of_object(o) == SP_obj_type.COMPOUND:
-                new_objects = convert_compound_to_patches(
-                    o, context, initial_depsgraph, resolution=16
-                )
+        compounds = [
+            o
+            for o in context.selected_objects
+            if sp_type_of_object(o) == SP_obj_type.COMPOUND
+        ]
 
-                # Create collection
-                collection = bpy.data.collections.new(f"{o.name} Exploded")
-                context.scene.collection.children.link(collection)
+        for o in compounds:
+            new_objects = convert_compound_to_patches(
+                o, context, initial_depsgraph, resolution=16
+            )
 
-                # Create objects from extracted data
-                for o_new in new_objects:
-                    collection.objects.link(o_new)
+            # Create collection
+            collection = bpy.data.collections.new(f"{o.name} Exploded")
+            context.scene.collection.children.link(collection)
 
-                new_objects.clear()
+            # Create objects from extracted data
+            for o_new in new_objects:
+                collection.objects.link(o_new)
 
-        if not self.keep_original:
+            new_objects.clear()
+
+        if not self.keep_original and compounds:
+            bpy.ops.object.select_all(action="DESELECT")
+            for o in compounds:
+                o.select_set(True)
             bpy.ops.object.delete(use_global=False)
 
         return {"FINISHED"}

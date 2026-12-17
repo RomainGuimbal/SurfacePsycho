@@ -878,7 +878,9 @@ def blender_instance_to_topods_instance(  # Instancing is supported only for com
         ):
             if o in obj_shapes:
                 shape = obj_shapes[o]
-            elif not o.hide_viewport:
+            elif o.hide_viewport:
+                continue
+            else:
                 # skip compounds for the moment
                 if sp_type != SP_obj_type.COMPOUND:
                     shape = blender_object_simple_to_topods_shape(

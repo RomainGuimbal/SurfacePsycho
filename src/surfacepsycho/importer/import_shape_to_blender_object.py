@@ -344,7 +344,7 @@ class SP_Edge_import(SP_Segment_import):
         # Reverse
         if topods_edge.Orientation() == TopAbs_REVERSED and (
             self.type_att[0] != EDGES_TYPES["circle"]
-            or self.type_att[0] != EDGES_TYPES["ellipse"]
+            and self.type_att[0] != EDGES_TYPES["ellipse"]
         ):
             self.verts.reverse()
             self.weight.reverse()
@@ -617,6 +617,7 @@ def build_SP_cylinder(
         modifier,
         {},
         ob_name="STEP Cylinder",
+        scale=scale,
     )
 
     return object_data
@@ -677,6 +678,7 @@ def build_SP_torus(
         modifier,
         {},
         ob_name="STEP Torus",
+        scale=scale,
     )
 
     return object_data
@@ -736,6 +738,7 @@ def build_SP_sphere(
         modifier,
         {},
         ob_name="STEP Sphere",
+        scale=scale,
     )
 
     return object_data
@@ -799,6 +802,7 @@ def build_SP_cone(
         modifier,
         {},
         ob_name="STEP Cone",
+        scale=scale,
     )
     return object_data
 
@@ -854,6 +858,7 @@ def build_SP_bezier_patch(
         modifier,
         attrs,
         curr_uv_bounds=uv_bounds,
+        scale=scale,
     )
     return object_data
 
@@ -963,6 +968,7 @@ def build_SP_NURBS_patch(
         CPfaces,
         modifier,
         attrs,
+        scale=scale,
     )
     return object_data
 
@@ -1168,6 +1174,7 @@ def build_SP_extrusion(
             None,
         ),
         new_uv_bounds=(min_u, max_u, None, None),
+        scale=scale,
     )
     return object_data
 
@@ -1246,6 +1253,7 @@ def build_SP_revolution(
             v_max,
         ),
         new_uv_bounds=(None, None, 0.0, 1.0),
+        scale=scale,
     )
     return object_data
 
