@@ -693,17 +693,17 @@ def compound_to_topods(
 def mirror_topods_shape(o, shape, scale=1000):
     shape_list = [shape]
 
-    loc, rot, _ = o.matrix_world.decompose()
+    obj_loc, obj_rot, _ = o.matrix_world.decompose()
 
     for m in o.modifiers:
         if m.type == "MIRROR" and m.show_viewport:
 
             # Get mirror offset
             if m.mirror_object == None:
-                mirror_offset = loc * scale
+                loc, rot = obj_loc, obj_rot
             else:
                 loc, rot, _ = m.mirror_object.matrix_world.decompose()
-                mirror_offset = loc * scale
+            mirror_offset = loc * scale
 
             # Fill configurations array
             configurations = [False] * 7

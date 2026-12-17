@@ -1,5 +1,4 @@
 from mathutils import Vector
-from collections import Counter
 from ..common.utils import (
     read_attribute_by_name,
     dict_to_list_missing_index_filled,
@@ -41,7 +40,6 @@ class SP_Contour_export:
 
         # crop wire_index
         self.wire_index = self.wire_index[: self.total_p_count]
-        self.p_count_per_wire = Counter(self.wire_index)
 
         # crop seg_count_per_wire
         self.wire_index_order = list(dict.fromkeys(self.wire_index))

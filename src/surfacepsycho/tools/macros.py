@@ -1666,11 +1666,13 @@ class SP_OT_remove_matcaps(Operator):
 
         # indices to remove
         indices_to_remove = [
-            m.index for m in context.preferences.studio_lights if m.name in matcap_names
+            i
+            for i, m in enumerate(context.preferences.studio_lights)
+            if m.name in matcap_names
         ]
 
-        # Remove
-        for index in indices_to_remove:
+        # Remove from the end, so remaining indices stay valid
+        for index in sorted(indices_to_remove, reverse=True):
             bpy.ops.preferences.studiolight_uninstall(index=index)
 
         try:
