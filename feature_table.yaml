@@ -414,7 +414,7 @@
     - surface
   testing: none
 - id: SP - Crown Surface
-  type: modifier
+  type: todo
   author: Romain Guimbal
   catalog: null
   tags:
@@ -1285,47 +1285,50 @@
 - id: SP - 2D Trim Segment with Segment
   type: modifier
   author: null
-  catalog: null
+  catalog: trim
   testing: none
 - id: SP - 2D Trim Segment with Segment [Tool]
-  type: modifier
+  type: tool
   author: null
-  catalog: null
+  catalog: trim
   testing: none
 - id: SP - Convert Circles and Ellipses to Splines [Tool]
   type: modifier
   author: null
-  catalog: null
+  catalog: convert
   testing: none
 - id: SP - Convert Segment to NURBS
   type: modifier
   author: null
-  catalog: null
+  catalog: convert
   testing: none
 - id: SP - Curve Analysis
   type: modifier
   author: null
-  catalog: null
+  catalog: analyse
   testing: none
+  tags:
+    - analyse
+    - curve
 - id: SP - Curve-Curve Nearest Points
   type: modifier
   author: null
   catalog: null
   testing: none
 - id: SP - Cyclic to Non-Cyclic
-  type: modifier
+  type: todo
   author: null
-  catalog: null
+  catalog: convert
   testing: none
 - id: SP - NURBS to Bezier Curve or FlatPatch [Tool]
   type: modifier
   author: null
-  catalog: null
+  catalog: convert
   testing: none
 - id: SP - NURBS to Bezier Patches
   type: modifier
   author: null
-  catalog: null
+  catalog: convert
   testing: none
 - id: SP - Offset Curve or FlatPatch
   type: modifier
@@ -1338,34 +1341,34 @@
   catalog: null
   testing: none
 - id: SP - Raise or Lower Curve Degree [Tool]
-  type: modifier
+  type: tool
   author: null
-  catalog: null
+  catalog: utility
   testing: none
 - id: SP - Reorder Curve Index [Tool]
-  type: modifier
+  type: tool
   author: null
-  catalog: null
+  catalog: utility
   testing: none
 - id: SP - Reproject Ellipse Arcs Ends [Tool]
-  type: modifier
+  type: tool
   author: null
-  catalog: null
+  catalog: utility
   testing: none
 - id: SP - Resample Curve
   type: modifier
   author: null
-  catalog: null
+  catalog: rebuild
   testing: none
 - id: SP - Split Curve at Clicked Position
-  type: modifier
+  type: tool
   author: null
   catalog: null
   testing: none
 - id: SP - Store Auto Knot
   type: modifier
   author: null
-  catalog: null
+  catalog: utility
   testing: none
 - id: SP - Surface Segment Offset
   type: modifier
@@ -1375,14 +1378,34 @@
 - id: SP - Surface of Extrusion to NURBS
   type: modifier
   author: null
-  catalog: null
+  catalog: convert
   testing: none
 - id: SP - Switch Curve Direction [Tool]
+  type: tool
+  author: null
+  catalog: utility
+  testing: none
+- id: SP - Switch U and V Trim Contour
+  type: modifier
+  author: null
+  catalog: utility
+  testing: none
+- id: SP - Connect Curve
   type: modifier
   author: null
   catalog: null
   testing: none
-- id: SP - Switch U and V Trim Contour
+- id: SP - Fit Curve
+  type: modifier
+  author: null
+  catalog: null
+  testing: none
+- id: SP - NURBS to Bezier Patches
+  type: modifier
+  author: null
+  catalog: null
+  testing: none
+- id: SP - Reorder Grid Index
   type: modifier
   author: null
   catalog: null
