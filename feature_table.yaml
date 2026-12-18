@@ -1206,7 +1206,7 @@
 - id: FlatPatch
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Curve and FlatPatch.blend
   tags:
     - curve
@@ -1215,7 +1215,7 @@
 - id: PsychoCurve
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Curve and FlatPatch.blend
   tags:
     - curve
@@ -1224,7 +1224,7 @@
 - id: Bezier Patch
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Bezier surface.blend
   tags:
     - bezier
@@ -1233,7 +1233,7 @@
 - id: Internal Curve For Patch
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Bezier surface.blend
   tags:
     - bezier
@@ -1243,7 +1243,7 @@
 - id: NURBS Patch
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - NURBS.blend
   tags:
     - nurbs
@@ -1252,7 +1252,7 @@
 - id: Compound
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1261,7 +1261,7 @@
 - id: Text Compound
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1269,7 +1269,7 @@
 - id: Quadratic Dome
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1277,7 +1277,7 @@
 - id: Cubic Dome
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1285,7 +1285,7 @@
 - id: Torus
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1293,7 +1293,7 @@
 - id: Sphere
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1301,7 +1301,7 @@
 - id: Cone
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1310,7 +1310,7 @@
 - id: Cube
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1319,7 +1319,7 @@
 - id: Cylinder
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1328,7 +1328,7 @@
 - id: Tube
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1337,7 +1337,7 @@
 - id: Slab
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1346,7 +1346,7 @@
 - id: Frame
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1355,7 +1355,7 @@
 - id: Oblong Tube
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1363,7 +1363,7 @@
 - id: Oblong Slab
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1372,7 +1372,7 @@
 - id: Revolution
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1381,7 +1381,7 @@
 - id: Cable
   type: object
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1390,7 +1390,7 @@
 - id: Corner
   type: collection
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1399,7 +1399,7 @@
 - id: Step
   type: collection
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape
@@ -1408,7 +1408,7 @@
 - id: Thick Arch
   type: collection
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   file: SP - Shapes presets.blend
   tags:
     - shape

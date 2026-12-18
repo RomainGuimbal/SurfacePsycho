@@ -12,38 +12,34 @@
             ],
             "problemMatcher": [],
         },
+        // Blender runs as a Python module in the update script, so the rebuild is
+        // a plain python run: no Blender process to launch, and the script opens
+        // the result in the Blender UI itself when it is done.
         {
             "label": "Update assets",
             "type": "shell",
-            "command": "blender",
+            "command": "python",
             "args": [
-                "--background",
-                "C:/Users/romai/Documents/Projets/26 - Bezier Quest/surfacepsycho/src/surfacepsycho/assets/assets.blend",
-                "--python",
                 ".tooling/update_asset_blend_file.py"
             ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
             "problemMatcher": []
         },
-        {
-            "label": "Update and check assets",
-            "dependsOn": [
-                "Update assets",
-                "Open assets"
-            ],
-            "dependsOrder": "sequence"
-        },
+        // Same rebuild without opening the blend file afterwards, for a run that
+        // does not leave a Blender window behind.
         {
             "label": "Update assets FAST",
             "type": "shell",
-            "command": "blender",
+            "command": "python",
             "args": [
-                "--background",
-                "C:/Users/romai/Documents/Projets/26 - Bezier Quest/surfacepsycho/src/surfacepsycho/assets/assets.blend",
-                "--python",
                 ".tooling/update_asset_blend_file.py",
-                "--",
-                "--fast"
+                "--no-open"
             ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
             "problemMatcher": []
         },
         {

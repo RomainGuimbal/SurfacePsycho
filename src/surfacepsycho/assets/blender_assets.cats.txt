@@ -6,12 +6,16 @@
 
 VERSION 1
 
-0af85139-d870-4769-8274-1517dc53464d:SurfacePsycho:SurfacePsycho
-2a6dce71-7666-441c-9010-930bb22c0828:SurfacePsycho/Analyse:Analyse
-806e3676-f00f-4046-a7e1-928b9c847750:SurfacePsycho/Convert:Convert
-d9641c1f-e180-4571-8530-5b235d08b2cf:SurfacePsycho/Deform:Deform
-3c88428d-bcca-4542-af1f-0d999ceaaec8:SurfacePsycho/Edit:Edit
-8b829784-08c5-4ace-ae8b-3b40d5e3e6e7:SurfacePsycho/Generate:Generate
-dedad0a5-82bd-434d-ac73-0ea9728eb6cc:SurfacePsycho/Meshing:Meshing
-780e22b6-fb67-472e-ae65-7a41e6a968df:SurfacePsycho/Shape:Shape
-0097a9a4-36cd-468f-a3f2-7c07ba82571a:SurfacePsycho/Utility:Utility
+ac5c439e-4320-4717-8149-882f4c9d4cbc:SurfacePsycho:SurfacePsycho
+9036c30e-63af-469f-8966-6b14ab056745:SurfacePsycho/connect:connect
+25c4b49c-ea00-4ba2-82f2-5f3ae178800f:SurfacePsycho/utility:utility
+54b2907d-693e-4893-9b6d-0576f61fa431:SurfacePsycho/rebuild:rebuild
+8d184e45-46bf-4886-96ad-0211b507160e:SurfacePsycho/shape:shape
+a3c56e63-ba9b-4335-9ebe-d8097d5bdd37:SurfacePsycho/convert:convert
+8ca8d7aa-901d-4c1c-96e5-5b7e8418d8fa:SurfacePsycho/trim:trim
+6e4a0096-ba51-4e1f-882f-9aaa6ee238c8:SurfacePsycho/copy:copy
+33aac36e-29d2-4e13-9913-851cf8e1c2a2:SurfacePsycho/symmetry:symmetry
+7c00b018-045e-4bc1-9bb1-9395aaae70c2:SurfacePsycho/fillet:fillet
+b19996b2-2873-4462-994f-2aa6b8e24e04:SurfacePsycho/analyse:analyse
+621df143-1bdc-47ca-9580-9712e7ee4802:SurfacePsycho/blend & fill:blend & fill
+17453ad5-2d71-4a69-b5cc-f67f2f7c457b:SurfacePsycho/project:project

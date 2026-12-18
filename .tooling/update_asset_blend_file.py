@@ -1,9 +1,21 @@
+"""Rebuild src/surfacepsycho/assets/assets.blend from feature_table.yaml.
+
+Blender is imported as a Python module, like tests/sp_test_env.py does, so no
+Blender process is launched: run `python .tooling/update_asset_blend_file.py`.
+The blend file is opened in the Blender UI at the end for a last check, unless
+--no-open is passed.
+"""
+
+import argparse
+import os
+import shutil
+import subprocess
 import sys
+import tempfile
+import time
 import uuid
 from pathlib import Path
-
-import bpy
-from packaging.version import Version
+from typing import NamedTuple
 
 SCRIPT_PATH = Path(__file__).resolve()
 REPO_ROOT = SCRIPT_PATH.parent.parent  # surfacepsycho/
@@ -11,14 +23,19 @@ QUEST_ROOT = REPO_ROOT.parent  # folder holding the source .blend files
 ADDON_DIR = REPO_ROOT / "src" / "surfacepsycho"
 FEATURES_TABLE_PATH = REPO_ROOT / "feature_table.yaml"
 ASSET_LIST_PATH = ADDON_DIR / "common" / "asset_list.py"
+ASSETS_FILE = ADDON_DIR / "assets" / "assets.blend"
 
-FILE_PATH = Path(bpy.data.filepath).resolve()
-ASSETS_DIR = FILE_PATH.parent  # folder holding assets.blend
+# Blender reads those folders when it initializes, so they must be set before the
+# bpy import below, which is why it sits mid-file. A scratch user folder keeps the
+# run away from the real Blender configuration.
+_SCRATCH_USER_DIR = os.path.join(tempfile.gettempdir(), "surfacepsycho-assets-user")
+for _folder in ("CONFIG", "SCRIPTS", "EXTENSIONS", "DATAFILES"):
+    os.environ["BLENDER_USER_" + _folder] = os.path.join(_SCRATCH_USER_DIR, _folder)
 
-# Blender resolves catalogs from the asset library root, so source and destination
-# files each need their own catalog definition file.
-SOURCE_CATALOG_FILE = REPO_ROOT / "blender_assets.cats.txt"
-CATALOG_FILE = ASSETS_DIR / "blender_assets.cats.txt"
+import bpy
+from packaging.version import Version
+
+bpy.context.preferences.use_preferences_save = False
 
 sys.path.insert(0, str(ADDON_DIR))
 
@@ -34,9 +51,30 @@ BLUE = "\033[94m"
 RESET = "\033[0m"
 YELLOW = "\033[33m"
 
+
+def enable_console_colors():
+    """Blender used to switch that on for us, a plain python run does not. Redirected
+    output has no console mode to change, so this is a no-op there.
+    """
+    if os.name != "nt":
+        return
+
+    import ctypes
+
+    kernel32 = ctypes.windll.kernel32
+    enable_virtual_terminal_processing = 0x0004
+    for std_handle in (-11, -12):  # STD_OUTPUT_HANDLE, STD_ERROR_HANDLE
+        handle = kernel32.GetStdHandle(std_handle)
+        mode = ctypes.c_uint32()
+        if kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+            kernel32.SetConsoleMode(
+                handle, mode.value | enable_virtual_terminal_processing
+            )
+
 TABLE_ID_PREFIX = "- id: "
 TABLE_FILE_KEY = "  file:"
 TABLE_TYPE_KEY = "  type:"
+TABLE_CATALOG_KEY = "  catalog:"
 
 NODE_GROUP_TYPES = ("modifier", "nodegroup")
 OBJECT_TYPES = ("object",)
@@ -45,6 +83,24 @@ COLLECTION_TYPES = ("collection",)
 NODE_GROUP_FILES = {
     "SP NodeLib.blend": "NODELIB",
 }
+
+ROOT_CATALOG = "SurfacePsycho"
+
+
+class FeaturesTable(NamedTuple):
+    """The rows of feature_table.yaml this script appends.
+
+    The asset maps are {asset name: catalog name}, a catalog being None when the
+    table files the asset under nothing.
+    """
+
+    sources: dict  # {file name: {node group name: catalog}}
+    objects: dict  # {file name: {object name: catalog}}
+    collections: dict  # {file name: {collection name: catalog}}
+    catalogs: list  # catalog names in table order
+    unlocated: list  # node groups filed under no known file
+    uncatalogued: list  # node groups filed under no catalog
+    errors: list
 
 
 def delete_all_data():
@@ -58,85 +114,39 @@ def delete_all_data():
     bpy.data.batch_remove(bpy.data.materials)
 
 
-def read_catalogs(catalog_file):
-    """Map catalog UUIDs to their simple names."""
-    catalogs = {}
-    with open(catalog_file, "r") as f:
-        for line in f:
-            if line.startswith(("#", "VERSION", "\n")) or line.strip() == "":
-                continue
+def write_catalog_file(catalog_file, catalog_names):
+    """Rewrite the catalog definition file, one catalog per name.
 
-            # Each line format: 'uuid:catalog_path:catalog_name'
-            parts = line.strip().split(":")
+    Returns {catalog name: catalog uuid}.
+    """
+    lines = [
+        "# This is an Asset Catalog Definition file for Blender.",
+        "#",
+        "# Empty lines and lines starting with `#` will be ignored.",
+        "# The first non-ignored line should be the version indicator.",
+        '# Other lines are of the format "UUID:catalog/path/for/assets:simple catalog name"',
+        "",
+        "VERSION 1",
+        "",
+    ]
 
-            if len(parts) >= 3:
-                catalogs[parts[0]] = parts[2]
-    return catalogs
-
-
-def clear_and_create_catalogs(cat_names):
-    # Clear the catalog file
-    with open(CATALOG_FILE, "w") as f:
-        f.write("# This is an Asset Catalog Definition file for Blender.\n")
-        f.write("#\n")
-        f.write("# Empty lines and lines starting with `#` will be ignored.\n")
-        f.write("# The first non-ignored line should be the version indicator.\n")
-        f.write(
-            '# Other lines are of the format "UUID:catalog/path/for/assets:simple catalog name"\n\n'
-        )
-        f.write("VERSION 1\n\n")
-
-    print(f"Cleared catalog file at: {CATALOG_FILE}")
-
-    # Create new catalogs
-    new_catalogs = []
-    for c in cat_names:
-        if c == "SurfacePsycho":
-            new_catalogs.append((c, c))
+    catalog_uuids = {}
+    for catalog_name in (ROOT_CATALOG, *catalog_names):
+        catalog_uuid = str(uuid.uuid4())
+        catalog_uuids[catalog_name] = catalog_uuid
+        if catalog_name == ROOT_CATALOG:
+            catalog_path = catalog_name
         else:
-            new_catalogs.append((c, "SurfacePsycho/" + c))
+            catalog_path = ROOT_CATALOG + "/" + catalog_name
+        lines.append(f"{catalog_uuid}:{catalog_path}:{catalog_name}")
+        print(f"Created catalog: {catalog_name} ({catalog_path})")
 
-    # Append new catalogs to the file
-    with open(CATALOG_FILE, "a") as f:
-        for catalog_name, catalog_path in new_catalogs:
-            catalog_uuid = str(uuid.uuid4())
-            f.write(f"{catalog_uuid}:{catalog_path}:{catalog_name}\n")
-            print(f"Created catalog: {catalog_name} ({catalog_path})")
-
-
-def get_catalog_uuid(catalog_identifier):
-    catalog_uuid = None
-
-    with open(CATALOG_FILE, "r") as f:
-        for line in f.readlines():
-            if line.startswith(("#", "VERSION", "\n")) or line.strip() == "":
-                continue
-
-            # Each line format: 'uuid:catalog_path:catalog_name'
-            parts = line.strip().split(":")
-
-            if len(parts) >= 3:
-                uuid = parts[0]
-                catalog_path = parts[1]
-                catalog_name = parts[2]
-
-                # Check if the identifier matches either the path or the name
-                if (
-                    catalog_identifier == catalog_path
-                    or catalog_identifier == catalog_name
-                ):
-                    catalog_uuid = uuid
-                    break
-
-        if not catalog_uuid:
-            raise ValueError(
-                f"Error: Catalog '{catalog_identifier}' not found in {CATALOG_FILE}"
-            )
-    return catalog_uuid
+    catalog_file.write_text("\n".join(lines) + "\n")
+    print(f"Wrote catalog file at: {catalog_file}")
+    return catalog_uuids
 
 
-def assign_asset_to_catalog(asset_name, catalog_identifier):
-    catalog_uuid = get_catalog_uuid(catalog_identifier)
+def assign_asset_to_catalog(asset_name, catalog_uuid):
     asset = None
 
     # Check different data types
@@ -152,6 +162,7 @@ def assign_asset_to_catalog(asset_name, catalog_identifier):
         asset = bpy.data.meshes[asset_name]
     else:
         print(f"Asset '{asset_name}' not found in any data category")
+        return
 
     # Assign to catalog if it is an asset
     if asset.asset_data is not None:
@@ -163,7 +174,7 @@ def assign_asset_to_catalog(asset_name, catalog_identifier):
         raise ValueError(f"'{asset_name}' is not marked as an asset")
 
 
-def append_by_name(filepath, asset_names, asset_type="node_groups"):
+def append_by_name(filepath, asset_catalogs, catalog_uuids, asset_type="node_groups"):
     datablock_path = {
         "node_groups": "node_groups",
         "objects": "objects",
@@ -181,33 +192,19 @@ def append_by_name(filepath, asset_names, asset_type="node_groups"):
         available = getattr(data_from, datablock_path)
 
         # Load only the assets we need
-        for name in asset_names:
+        for name in asset_catalogs:
             if name in available:
                 getattr(data_to, datablock_path).append(name)
 
-    # Access the loaded assets and get their catalog IDs
+    # Access the loaded assets and file them under the catalog the table gives
     loaded_data = getattr(data_to, datablock_path)
-
-    # Read catalog definition file of the source library
-    catalogs_id_name_pairs = read_catalogs(SOURCE_CATALOG_FILE)
-
-    # Assign to catalog
-    not_in_catalog = []
     for item in loaded_data:
-        if item and item.asset_data:
-            catalog_id = item.asset_data.catalog_id
-            try:
-                catalog_name = catalogs_id_name_pairs[catalog_id]
-            except KeyError:
-                not_in_catalog.append(item.name)
-                continue
-            assign_asset_to_catalog(item.name, catalog_name)
-
-    if not_in_catalog:
-        print(f"{YELLOW}Not in a catalog :")
-        for n in not_in_catalog:
-            print("   " + n)
-        print(f"{RESET}")
+        if item is None or item.asset_data is None:
+            continue
+        catalog_name = asset_catalogs.get(item.name)
+        if catalog_name is None:
+            continue
+        assign_asset_to_catalog(item.name, catalog_uuids[catalog_name])
 
     # link object
     if asset_type == "objects":
@@ -247,11 +244,7 @@ def read_table_value(line, key):
 
 
 def read_features_table():
-    """Group the features table by source file.
-
-    Returns ({file: node group names}, {file: object names},
-    {file: collection names}, unlocated, errors).
-    """
+    """Group the features table by source file and by catalog."""
     records = []
     record = None
     for line in FEATURES_TABLE_PATH.read_bytes().decode("utf-8").splitlines():
@@ -260,35 +253,50 @@ def read_features_table():
             records.append(record)
             record[TABLE_ID_PREFIX] = read_table_value(line, TABLE_ID_PREFIX)
         elif record is not None:
-            for key in (TABLE_FILE_KEY, TABLE_TYPE_KEY):
+            for key in (TABLE_FILE_KEY, TABLE_TYPE_KEY, TABLE_CATALOG_KEY):
                 # First occurrence wins, so a repeated key cannot overwrite the
                 # record's own value.
                 if line.startswith(key):
                     record.setdefault(key, read_table_value(line, key))
 
-    sources = {file_name: set() for file_name in NODE_GROUP_FILES}
+    sources = {file_name: {} for file_name in NODE_GROUP_FILES}
     objects = {}
     collections = {}
+    catalogs = {}  # ordered set
     unlocated = []
+    uncatalogued = []
     errors = []
     for record in records:
         name = record[TABLE_ID_PREFIX]
         feature_type = record.get(TABLE_TYPE_KEY)
         if feature_type not in NODE_GROUP_TYPES + OBJECT_TYPES + COLLECTION_TYPES:
             continue
+        catalog = record.get(TABLE_CATALOG_KEY)
+        if catalog is not None:
+            catalogs[catalog] = None
         file_name = record.get(TABLE_FILE_KEY)
         if file_name is None:
             errors.append(f'- "{name}" is a {feature_type} with no file field')
         elif feature_type in NODE_GROUP_TYPES:
+            if catalog is None:
+                uncatalogued.append(name)
             if file_name not in sources:
                 unlocated.append(name)
             else:
-                sources[file_name].add(name)
+                sources[file_name][name] = catalog
         else:
             assets = objects if feature_type in OBJECT_TYPES else collections
-            assets.setdefault(file_name, set()).add(name)
+            assets.setdefault(file_name, {})[name] = catalog
 
-    return sources, objects, collections, unlocated, errors
+    return FeaturesTable(
+        sources,
+        objects,
+        collections,
+        list(catalogs),
+        unlocated,
+        uncatalogued,
+        errors,
+    )
 
 
 def write_asset_list(sources):
@@ -313,6 +321,69 @@ def write_asset_list(sources):
     return sum(len(names) for names in sources.values())
 
 
+def focus_window(process_id, timeout=20.0):
+    """Raise the first window of `process_id` to the foreground (Windows only).
+
+    Blender takes a while to show its window, hence the polling, and Windows only
+    lets the foreground application take the focus, so the foreground thread's
+    input queue is borrowed for the call. Returns False when no window showed up.
+    Other platforms open their windows in front already, so there is nothing to do.
+    """
+    if os.name != "nt":
+        return True
+
+    import ctypes
+    from ctypes import wintypes
+
+    user32 = ctypes.windll.user32
+    kernel32 = ctypes.windll.kernel32
+    windows = []
+
+    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    def collect(hwnd, _lparam):
+        owner = wintypes.DWORD()
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(owner))
+        if owner.value == process_id and user32.IsWindowVisible(hwnd):
+            windows.append(hwnd)
+        return True
+
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        windows.clear()
+        user32.EnumWindows(collect, 0)
+        if windows:
+            hwnd = windows[0]
+            foreground_thread = user32.GetWindowThreadProcessId(
+                user32.GetForegroundWindow(), None
+            )
+            own_thread = kernel32.GetCurrentThreadId()
+            user32.AttachThreadInput(foreground_thread, own_thread, True)
+            user32.ShowWindow(hwnd, 9)  # SW_RESTORE
+            user32.SetForegroundWindow(hwnd)
+            user32.AttachThreadInput(foreground_thread, own_thread, False)
+            for _ in range(20):
+                if user32.GetForegroundWindow() == hwnd:
+                    return True
+                time.sleep(0.05)
+            return False
+        time.sleep(0.5)
+
+    return False
+
+
+def open_in_blender(file_path):
+    """Show the result in the Blender UI, as the Open assets task does."""
+    blender = shutil.which("blender")
+    if blender is None:
+        print(f"{YELLOW}No blender on PATH, open {file_path} by hand{RESET}")
+        return
+
+    process = subprocess.Popen([blender, str(file_path)])
+    print(f"Opening {file_path} in Blender")
+    if not focus_window(process.pid):
+        print(f"{YELLOW}Could not bring the Blender window to the front{RESET}")
+
+
 ################################
 #                              #
 #            MAIN              #
@@ -320,45 +391,67 @@ def write_asset_list(sources):
 ################################
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--file",
+        type=Path,
+        default=ASSETS_FILE,
+        help=f"blend file to rebuild (default: {ASSETS_FILE})",
+    )
+    parser.add_argument(
+        "--no-open",
+        action="store_true",
+        help="do not open the blend file in the Blender UI when done",
+    )
+    args = parser.parse_args()
+
+    assets_file = args.file.resolve()
+    catalog_file = assets_file.parent / "blender_assets.cats.txt"
+
+    enable_console_colors()
     print(f"\n\n{BLUE}==================================================")
     print("                UPDATE ASSET FILE")
     print(f"=================================================={RESET}\n")
-    print("Deleting Data..")
 
-    print("______________________________________________________\n")
-    print("Create Catalogs..")
-    delete_all_data()
-    clear_and_create_catalogs(
-        [
-            "SurfacePsycho",
-            "Analyse",
-            "Convert",
-            "Deform",
-            "Edit",
-            "Generate",
-            "Meshing",
-            "Shape",
-            "Utility",
-        ]
-    )
-    sources, objects, collections, unlocated, errors = read_features_table()
-    for error in errors:
+    print("Reading features table..")
+    table = read_features_table()
+    for error in table.errors:
         print(f"{RED}Error: {error}{RESET}")
+
+    print("\nOpening asset file..")
+    bpy.ops.wm.open_mainfile(filepath=str(assets_file), load_ui=True)
+
+    print("\n______________________________________________________\n")
+    print("Deleting Data..")
+    delete_all_data()
+
+    print("\n______________________________________________________\n")
+    print("Create Catalogs..")
+    catalog_uuids = write_catalog_file(catalog_file, table.catalogs)
 
     print("\n______________________________________________________\n")
     print("Appending Groups..")
     for file_name in NODE_GROUP_FILES:
-        append_by_name(REPO_ROOT / file_name, sources[file_name], "node_groups")
+        append_by_name(
+            REPO_ROOT / file_name,
+            table.sources[file_name],
+            catalog_uuids,
+            "node_groups",
+        )
 
     print("\n______________________________________________________\n")
     print("Appending Objects..")
-    for file_name, asset_names in objects.items():
-        append_by_name(QUEST_ROOT / file_name, asset_names, "objects")
+    for file_name, asset_catalogs in table.objects.items():
+        append_by_name(
+            QUEST_ROOT / file_name, asset_catalogs, catalog_uuids, "objects"
+        )
 
     print("\n______________________________________________________\n")
     print("Appending Collections..")
-    for file_name, asset_names in collections.items():
-        append_by_name(QUEST_ROOT / file_name, asset_names, "collections")
+    for file_name, asset_catalogs in table.collections.items():
+        append_by_name(
+            QUEST_ROOT / file_name, asset_catalogs, catalog_uuids, "collections"
+        )
 
     print("\n______________________________________________________\n")
     print("Make Local..")
@@ -369,9 +462,7 @@ if __name__ == "__main__":
 
     print("\nClear unused data..")
     remove_fake_user_node_groups()
-    bpy.ops.outliner.orphans_purge(
-        do_local_ids=True, do_linked_ids=False, do_recursive=True
-    )
+    bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=False, do_recursive=True)
     print("\n")
     set_nodes_version()
 
@@ -380,16 +471,21 @@ if __name__ == "__main__":
 
     print("\n______________________________________________________\n")
     print("Update asset list..")
-    count = write_asset_list(sources)
+    count = write_asset_list(table.sources)
     print(f"{count} node groups written to {ASSET_LIST_PATH}")
-    for name in unlocated:
+    for name in table.unlocated:
         print(f'- "{name}" is filed under no known file')
+    if table.uncatalogued:
+        print(f"\n{YELLOW}{len(table.uncatalogued)} node groups with no catalog :")
+        for name in table.uncatalogued:
+            print("   " + name)
+        print(f"{RESET}")
 
     missing = {}
     for data_name, expected in (
-        ("node_groups", sources),
-        ("objects", objects),
-        ("collections", collections),
+        ("node_groups", table.sources),
+        ("objects", table.objects),
+        ("collections", table.collections),
     ):
         present = getattr(bpy.data, data_name).keys()
         absent = [
@@ -401,13 +497,9 @@ if __name__ == "__main__":
         if absent:
             missing[data_name] = absent
 
-    # Blender refuses to overwrite a file loaded as a library: save to a temp path
-    # (copy=True keeps the session filepath), then move it over the real file.
-    import shutil
-
-    tmp_path = str(FILE_PATH) + ".saving_tmp"
-    bpy.ops.wm.save_as_mainfile(filepath=tmp_path, copy=True)
-    shutil.move(tmp_path, str(FILE_PATH))
+    print("\n______________________________________________________\n")
+    print("Save..")
+    bpy.ops.wm.save_as_mainfile(filepath=str(assets_file))
 
     # Print Final status
     if not missing:
@@ -422,3 +514,6 @@ if __name__ == "__main__":
             for name in names:
                 print(f'- "{name}"')
         print("=" * 50 + RESET)
+
+    if not args.no_open:
+        open_in_blender(assets_file)
