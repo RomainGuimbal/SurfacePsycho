@@ -2,8 +2,7 @@
 
 Blender is imported as a Python module, like tests/sp_test_env.py does, so no
 Blender process is launched: run `python .tooling/update_asset_blend_file.py`.
-The blend file is opened in the Blender UI at the end for a last check, unless
---no-open is passed.
+The blend file is opened in the Blender UI at the end for a last check
 """
 
 import argparse
@@ -412,11 +411,6 @@ if __name__ == "__main__":
         default=ASSETS_FILE,
         help=f"blend file to rebuild (default: {ASSETS_FILE})",
     )
-    parser.add_argument(
-        "--no-open",
-        action="store_true",
-        help="do not open the blend file in the Blender UI when done",
-    )
     args = parser.parse_args()
 
     assets_file = args.file.resolve()
@@ -517,5 +511,4 @@ if __name__ == "__main__":
                 print(f'- "{name}"')
         print("=" * 50 + RESET)
 
-    if not args.no_open:
-        open_in_blender(assets_file)
+    open_in_blender(assets_file)

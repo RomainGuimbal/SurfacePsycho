@@ -27,21 +27,6 @@
             },
             "problemMatcher": []
         },
-        // Same rebuild without opening the blend file afterwards, for a run that
-        // does not leave a Blender window behind.
-        {
-            "label": "Update assets FAST",
-            "type": "shell",
-            "command": "python",
-            "args": [
-                ".tooling/update_asset_blend_file.py",
-                "--no-open"
-            ],
-            "options": {
-                "cwd": "${workspaceFolder}"
-            },
-            "problemMatcher": []
-        },
         {
             "label": "Build",
             "type": "shell",

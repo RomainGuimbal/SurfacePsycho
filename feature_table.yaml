@@ -416,7 +416,7 @@
 - id: SP - Crown Surface
   type: todo
   author: Romain Guimbal
-  catalog: null
+  catalog: shape
   tags:
     - bezier
     - surface
@@ -478,7 +478,7 @@
 - id: SP - Side Aligned Reparametrize
   type: modifier
   author: Romain Guimbal
-  catalog: null
+  catalog: rebuild
   tags:
     - bezier
     - surface
@@ -521,7 +521,7 @@
 - id: SP - Shrinkwrap Bezier Patch
   type: modifier
   author: Romain Guimbal
-  catalog: null
+  catalog: rebuild
   tags:
     - bezier
     - surface
@@ -1305,7 +1305,7 @@
 - id: SP - Curve-Curve Nearest Points
   type: modifier
   author: null
-  catalog: null
+  catalog: utility
   testing: none
 - id: SP - Cyclic to Non-Cyclic
   type: todo
@@ -1328,12 +1328,12 @@
 - id: SP - Offset Curve or FlatPatch
   type: modifier
   author: null
-  catalog: null
+  catalog: utility
   testing: none
 - id: SP - Queen Surface
   type: modifier
   author: null
-  catalog: null
+  catalog: shape
   testing: none
 - id: SP - Raise or Lower Curve Degree [Tool]
   type: tool
@@ -1345,6 +1345,8 @@
   author: null
   catalog: utility
   testing: none
+  tags:
+    - tool
 - id: SP - Reproject Ellipse Arcs Ends [Tool]
   type: tool
   author: null
@@ -1358,8 +1360,10 @@
 - id: SP - Split Curve at Clicked Position
   type: tool
   author: null
-  catalog: null
+  catalog: utility
   testing: none
+  tags:
+    - split
 - id: SP - Store Auto Knot
   type: modifier
   author: null
@@ -1368,13 +1372,15 @@
 - id: SP - Surface Segment Offset
   type: modifier
   author: null
-  catalog: null
+  catalog: utility
   testing: none
 - id: SP - Surface of Extrusion to NURBS
   type: modifier
   author: null
   catalog: convert
   testing: none
+  tags:
+    - convert
 - id: SP - Switch Curve Direction [Tool]
   type: tool
   author: null
@@ -1385,18 +1391,29 @@
   author: null
   catalog: utility
   testing: none
+  tags:
+    - utility
 - id: SP - Connect Curve
   type: modifier
   author: null
-  catalog: null
+  catalog: connect
   testing: none
+  tags:
+    - connect
+    - curve
 - id: SP - Fit Curve
   type: modifier
   author: null
-  catalog: null
+  catalog: rebuild
   testing: none
+  tags:
+    - fit
+    - curve
 - id: SP - Reorder Grid Index
   type: modifier
   author: null
-  catalog: null
-  testing: none
+  catalog: utility
+  testing: good
+  tags:
+    - utility
+    - index
