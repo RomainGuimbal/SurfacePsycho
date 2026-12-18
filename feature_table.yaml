@@ -932,7 +932,7 @@
   tags:
     - compound
   testing: none
-- id: SP - Trim Bezier Patch as Compound
+- id: SP - Trim Bezier Patches as Compound
   type: modifier
   author: Romain Guimbal
   catalog: trim
@@ -954,14 +954,6 @@
   catalog: utility
   tags:
     - utility
-    - compound
-  testing: none
-- id: SP - NURBS to Bezier Patch
-  type: modifier
-  author: Romain Guimbal
-  catalog: convert
-  tags:
-    - convert
     - compound
   testing: none
 - id: SP - Cable Compound
@@ -1330,6 +1322,9 @@
   author: null
   catalog: convert
   testing: none
+  tags:
+    - convert
+    - compound
 - id: SP - Offset Curve or FlatPatch
   type: modifier
   author: null
@@ -1396,11 +1391,6 @@
   catalog: null
   testing: none
 - id: SP - Fit Curve
-  type: modifier
-  author: null
-  catalog: null
-  testing: none
-- id: SP - NURBS to Bezier Patches
   type: modifier
   author: null
   catalog: null
