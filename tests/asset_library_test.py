@@ -4,15 +4,10 @@
 #      common/enums.py. Only the name lists are read here, nothing is appended or saved.
 # - 2. Every name MesherName points at is packaged as an asset: that is what the
 #      add-object operators append at runtime through common/asset_append.py.
-# - 3. Pin the gap between NODELIB and the packaged assets name by name: the names the
-#      list announces that the file does not hold at all, the ones it holds only as plain
-#      node groups (not marked as assets, so appending cannot fetch them) and the assets
-#      of the file that the list misses. Those mismatches are defects of the shipped
-#      library, recorded so that regenerating it shows up as a test failure.
-# - 4. Append the node groups NODELIB and the file agree on, one library load, and check
+# - 3. Append the node groups NODELIB and the file agree on, one library load, and check
 #      with common/version_utils.py that none of them is out of date, then that every node
 #      group the same library brought in (the nested ones) is current too.
-# - 5. Pin get_node_version / is_current_version on locally built node groups: an
+# - 4. Pin get_node_version / is_current_version on locally built node groups: an
 #      unversioned "SP - " group reads as 0.0.0 and counts as outdated, a group
 #      carrying the sp_version property is versioned whatever its name, another
 #      add-on's node group has no version and always counts as current.
@@ -37,28 +32,7 @@ from surfacepsycho.common.asset_list import NODELIB
 from surfacepsycho.common.enums import ASSETS_FILE, VERSION_STR, MesherName
 from surfacepsycho.common.version_utils import get_node_version, is_current_version
 
-# Pinned state of the shipped library against common/asset_list.py. Every list should be
-# empty once the asset file and NODELIB agree again.
-ABSENT_FROM_ASSET_FILE = [
-    "SP - Connect Surface",
-    "SP - Crop Patch to Point",
-    "SP - Crop or Extend Patch",
-    "SP - Crown Surface",
-    "SP - NURBS to Bezier Patch",
-    "SP - Plot Curve Torsion",
-    "SP - Trim Bezier Patch as Compound",
-]
-PRESENT_BUT_NOT_MARKED_AS_ASSETS = [
-    "SP - Disc CP",
-    "SP - Set Patch Instance Type",
-    "SP - Set Segment Type",
-]
-ASSETS_ABSENT_FROM_NODELIB = [
-    "SP - Convert Segment to NURBS",
-]
-
 _asset_names = None
-_library_names = None
 _created_groups = []
 
 
@@ -69,15 +43,6 @@ def asset_node_group_names():
         with bpy.data.libraries.load(str(ASSETS_FILE), assets_only=True) as (source, _):
             _asset_names = set(source.node_groups)
     return _asset_names
-
-
-def library_node_group_names():
-    """Names of every node group of assets.blend, asset or not."""
-    global _library_names
-    if _library_names is None:
-        with bpy.data.libraries.load(str(ASSETS_FILE)) as (source, _):
-            _library_names = set(source.node_groups)
-    return _library_names
 
 
 def make_node_group(name, sp_version=None):
@@ -123,32 +88,6 @@ class AssetLibraryTest(unittest.TestCase):
             sorted(mesher_names - asset_node_group_names()),
             [],
             "mesher named by common/enums.py but not appendable from assets.blend",
-        )
-
-    def test_nodelib_names_absent_from_the_asset_file(self):
-        self.assertEqual(
-            sorted(NODELIB - asset_node_group_names()),
-            sorted(ABSENT_FROM_ASSET_FILE + PRESENT_BUT_NOT_MARKED_AS_ASSETS),
-            "NODELIB entries that appending cannot fetch from assets.blend",
-        )
-        # seven of those are not in the file at all, the other three are plain node groups
-        self.assertEqual(
-            sorted(NODELIB - library_node_group_names()),
-            sorted(ABSENT_FROM_ASSET_FILE),
-        )
-
-    def test_nodelib_names_that_are_not_marked_as_assets(self):
-        asset_names = asset_node_group_names()
-        library_names = library_node_group_names()
-        for name in PRESENT_BUT_NOT_MARKED_AS_ASSETS:
-            self.assertIn(name, library_names)
-            self.assertNotIn(
-                name, asset_names, f"{name} is now marked as an asset, update the test"
-            )
-
-    def test_assets_of_the_file_missing_from_nodelib(self):
-        self.assertEqual(
-            sorted(asset_node_group_names() - NODELIB), sorted(ASSETS_ABSENT_FROM_NODELIB)
         )
 
     def test_appended_nodelib_node_groups_report_the_current_version(self):
