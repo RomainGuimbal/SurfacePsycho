@@ -27,6 +27,11 @@ ASSETS_FILE = ADDON_DIR / "assets" / "assets.blend"
 # Blender reads those folders when it initializes, so they must be set before the
 # bpy import below, which is why it sits mid-file. A scratch user folder keeps the
 # run away from the real Blender configuration.
+#
+# The environment is copied first: the Blender launched at the end of the run must
+# start from the caller's environment, not from the redirected one below, or it
+# opens with a factory configuration (no keymaps, no add-on, no asset library).
+_CALLER_ENV = dict(os.environ)
 _SCRATCH_USER_DIR = os.path.join(tempfile.gettempdir(), "surfacepsycho-assets-user")
 for _folder in ("CONFIG", "SCRIPTS", "EXTENSIONS", "DATAFILES"):
     os.environ["BLENDER_USER_" + _folder] = os.path.join(_SCRATCH_USER_DIR, _folder)
@@ -391,7 +396,7 @@ def open_in_blender(file_path):
         print(f"{YELLOW}No blender on PATH, open {file_path} by hand{RESET}")
         return
 
-    process = subprocess.Popen([blender, str(file_path)])
+    process = subprocess.Popen([blender, str(file_path)], env=_CALLER_ENV)
     print(f"Opening {file_path} in Blender")
     if not focus_window(process.pid):
         print(f"{YELLOW}Could not bring the Blender window to the front{RESET}")

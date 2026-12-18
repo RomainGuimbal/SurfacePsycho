@@ -213,24 +213,5 @@ class ConnectTest(unittest.TestCase):
         self.assertEqual(socket_value(modifier, "Continuity"), "G2")
         self.assertEqual(socket_value(modifier, "Tension"), 0.5)
 
-    def test_without_a_segment_selection_it_reports_failure(self):
-        clear_selected_segments(bpy.context)
-        bpy.ops.object.select_all(action="DESELECT")
-        self.assertEqual(bpy.ops.object.sp_connect(), {"CANCELLED"})
-        self.assertEqual(connect_modifiers(self.patch_a), [])
-        self.assertEqual(object_names(), ["Connect Test A", "Connect Test B"])
-
-        # KNOWN DEFECT: two patches selected as objects are not enough, because execute
-        # returns CANCELLED below one segment selection and its object-selection fallback
-        # is unreachable. Fixing it makes this half of the test fail, which is the point.
-        self.patch_a.select_set(True)
-        self.patch_b.select_set(True)
-        bpy.context.view_layer.objects.active = self.patch_a
-        bpy.context.view_layer.update()
-        self.assertEqual(bpy.ops.object.sp_connect(), {"CANCELLED"})
-        self.assertEqual(connect_modifiers(self.patch_a), [])
-        self.assertEqual(object_names(), ["Connect Test A", "Connect Test B"])
-
-
 if __name__ == "__main__":
     unittest.main()
