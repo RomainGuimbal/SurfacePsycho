@@ -1,4 +1,5 @@
-"""Fill the `file:` column of feature_table.yaml.
+"""Add the assets of SP NodeLib.blend to feature_table.yaml, and report the entries
+the lib does not hold.
 """
 
 from pathlib import Path
@@ -13,33 +14,36 @@ TABLE_PATH = REPO_ROOT / "feature_table.yaml"
 LIB_PATH = REPO_ROOT / "SP NodeLib.blend"
 
 ID_PREFIX = "- id: "
-FILE_KEY = "  file:"
 TYPE_KEY = "  type:"
 
-# Object and collection assets are appended by update_asset_blend_file.py from the file
-# they record, so their `file:` is set by hand and left alone here.
-UNSCANNED_TYPES = ("object", "collection")
+# Node group assets all live in the lib, like the entries of those types.
+NODE_GROUP_TYPES = ("modifier", "nodegroup", "tool")
+
+# A new entry records what the lib tells, the rest is left for a human to fill.
+NEW_ENTRY = (
+    "  type: modifier",
+    "  author: null",
+    "  catalog: null",
+    "  testing: none",
+)
 
 
 def scan_lib():
-    """Return the node group names owned by the lib, and those only seen linked."""
-    owned = set()
-    linked = set()
-
+    """Return the name of every node group of the lib marked as an asset."""
     try:
         bpy.ops.wm.open_mainfile(filepath=str(LIB_PATH), load_ui=False)
     except RuntimeError as error:
         print(f"  ! {LIB_PATH.name}: cannot open ({error})")
-        return set(), set()
+        return set()
 
-    for node_group in bpy.data.node_groups:
-        if node_group.library is not None:  # linked from another file
-            linked.add(node_group.name)
-        else:
-            owned.add(node_group.name)
-    print(f"  {LIB_PATH.name}: {len(owned)} local node groups")
+    assets = {
+        node_group.name
+        for node_group in bpy.data.node_groups
+        if node_group.library is None and node_group.asset_data is not None
+    }
+    print(f"  {LIB_PATH.name}: {len(assets)} assets")
 
-    return owned, linked
+    return assets
 
 
 def split_entries(lines):
@@ -49,30 +53,39 @@ def split_entries(lines):
         if line.startswith(ID_PREFIX):
             if entries:
                 entries[-1][2] = index
-            entries.append([line[len(ID_PREFIX) :].strip(), index, len(lines)])
+            entries.append([yaml_key(line[len(ID_PREFIX) :]), index, len(lines)])
     return entries
+
+
+def yaml_key(text):
+    """Read back a value yaml_value wrote, quoted or not."""
+    text = text.strip()
+    if text.startswith('"') and text.endswith('"') and len(text) > 1:
+        return text[1:-1].replace('\\"', '"').replace("\\\\", "\\")
+    return text
 
 
 def yaml_value(text):
     if text is None:
         return "null"
-    needs_quotes = any(char in text for char in '#:[]{},"\'') or text[0] in '-?!&*|>%@` '
+    needs_quotes = any(char in text for char in '#:,"\'') or text[0] in '-?!&*|>%@` '
     if needs_quotes:
         return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
     return text
 
 
-def update_table(owned):
+def update_table(assets):
+    """Add an entry per asset the table lacks, and list the entries the lib lacks."""
     text = TABLE_PATH.read_bytes().decode("utf-8")
     eol = "\r\n" if "\r\n" in text else "\n"
     lines = text.split(eol)
 
-    found = 0
-    missing = []
+    entries = split_entries(lines)
 
-    # Bottom to top so the indices of the remaining entries stay valid.
-    for asset_id, first, last in reversed(split_entries(lines)):
-        feature_type = next(
+    missing = [
+        asset_id
+        for asset_id, first, last in entries
+        if next(
             (
                 lines[index][len(TYPE_KEY) :].strip()
                 for index in range(first + 1, last)
@@ -80,34 +93,21 @@ def update_table(owned):
             ),
             None,
         )
-        if feature_type in UNSCANNED_TYPES:
-            continue
+        in NODE_GROUP_TYPES
+        and asset_id not in assets
+    ]
+    added = sorted(assets - {asset_id for asset_id, _, _ in entries})
 
-        key_index = next(
-            (
-                index
-                for index in range(first + 1, last)
-                if lines[index].startswith(FILE_KEY)
-            ),
-            None,
-        )
-        file_name = LIB_PATH.name if asset_id in owned else None
-        if file_name is None:
-            missing.append(asset_id)
-        else:
-            found += 1
-        new_line = f"{FILE_KEY} {yaml_value(file_name)}"
-
-        if key_index is not None:
-            lines[key_index] = new_line
-        else:
-            insert_at = last
-            while insert_at > first + 1 and lines[insert_at - 1].strip() == "":
-                insert_at -= 1
-            lines.insert(insert_at, new_line)
+    if added:
+        while lines and lines[-1] == "":
+            lines.pop()
+        for asset_id in added:
+            lines.append(f"{ID_PREFIX}{yaml_value(asset_id)}")
+            lines.extend(NEW_ENTRY)
+        lines.append("")
 
     TABLE_PATH.write_bytes(eol.join(lines).encode("utf-8"))
-    return found, sorted(missing)
+    return added, sorted(missing)
 
 
 ################################
@@ -118,14 +118,15 @@ def update_table(owned):
 
 if __name__ == "__main__":
     print(f"Scanning {REPO_ROOT}")
-    owned, linked = scan_lib()
+    assets = scan_lib()
 
-    found, missing = update_table(owned)
+    added, missing = update_table(assets)
 
     print(f"\nWrote {TABLE_PATH}")
-    print(f"{found} assets located")
+    print(f"{len(added)} assets added")
+    for asset_id in added:
+        print(f'- "{asset_id}"')
     if missing:
-        print(f"{len(missing)} assets without a file:")
+        print(f"\n{len(missing)} entries with no asset in {LIB_PATH.name}:")
         for asset_id in missing:
-            reason = "only linked" if asset_id in linked else "in no file"
-            print(f'- "{asset_id}" ({reason})')
+            print(f'- "{asset_id}"')

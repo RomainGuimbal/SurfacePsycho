@@ -82,7 +82,7 @@
       ]
     },
     "type": {
-      "description": "feature type",
+      "description": "feature type. todo marks a planned feature that no asset implements yet, so the tooling skips it.",
       "type": "string",
       "enum": [
         "modifier",
@@ -92,7 +92,8 @@
         "operator",
         "object",
         "collection",
-        "legacy"
+        "legacy",
+        "todo"
       ]
     },
     "feature": {
@@ -102,7 +103,6 @@
         "id",
         "type",
         "catalog",
-        "file",
         "author"
       ],
       "properties": {
@@ -127,14 +127,6 @@
             "string",
             "null"
           ]
-        },
-        "file": {
-          "description": "Name of the .blend file at the quest folder top level owning the asset, or null when none does. Filled by .tooling/update_features_table.py for node group assets, and kept by hand for objects and collections.",
-          "type": [
-            "string",
-            "null"
-          ],
-          "pattern": "^.+\\.blend$"
         },
         "author": {
           "description": "Name of the main creator of the feature",

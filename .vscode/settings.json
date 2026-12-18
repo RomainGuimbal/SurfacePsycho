@@ -20,7 +20,7 @@
     ],
     "yaml.schemas": {
         "./.tooling/features_table.schema.json": [
-            "docs/features_table.yaml"
+            "feature_table.yaml"
         ]
     },
 }

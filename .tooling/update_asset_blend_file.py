@@ -72,35 +72,42 @@ def enable_console_colors():
             )
 
 TABLE_ID_PREFIX = "- id: "
-TABLE_FILE_KEY = "  file:"
 TABLE_TYPE_KEY = "  type:"
 TABLE_CATALOG_KEY = "  catalog:"
+TABLE_TAGS_KEY = "  tags:"
+TABLE_TAG_ITEM = "    - "
 
 NODE_GROUP_TYPES = ("modifier", "nodegroup")
 OBJECT_TYPES = ("object",)
 COLLECTION_TYPES = ("collection",)
 
-NODE_GROUP_FILES = {
-    "SP NodeLib.blend": "NODELIB",
-}
+# The table records no file of its own: node group assets always come from the lib at
+# the repo root, objects and collections from the shapes presets of the quest folder.
+NODE_GROUP_FILE = "SP NodeLib.blend"
+NODELIB_SET_NAME = "NODELIB"
+SHAPE_FILE = "SP - Shapes presets.blend"
 
 ROOT_CATALOG = "SurfacePsycho"
+
+
+class AssetSpec(NamedTuple):
+    """What the table says about one asset beyond its name."""
+
+    catalog: str  # catalog name, None when the table files the asset under nothing
+    tags: tuple  # tag names, in table order
 
 
 class FeaturesTable(NamedTuple):
     """The rows of feature_table.yaml this script appends.
 
-    The asset maps are {asset name: catalog name}, a catalog being None when the
-    table files the asset under nothing.
+    The asset maps are {asset name: AssetSpec}.
     """
 
-    sources: dict  # {file name: {node group name: catalog}}
-    objects: dict  # {file name: {object name: catalog}}
-    collections: dict  # {file name: {collection name: catalog}}
+    sources: dict  # {node group name: AssetSpec}
+    objects: dict  # {object name: AssetSpec}
+    collections: dict  # {collection name: AssetSpec}
     catalogs: list  # catalog names in table order
-    unlocated: list  # node groups filed under no known file
     uncatalogued: list  # node groups filed under no catalog
-    errors: list
 
 
 def delete_all_data():
@@ -146,7 +153,8 @@ def write_catalog_file(catalog_file, catalog_names):
     return catalog_uuids
 
 
-def assign_asset_to_catalog(asset_name, catalog_uuid):
+def assign_asset(asset_name, catalog_uuid, tags):
+    """File the asset under its catalog, and set its tags and credits."""
     asset = None
 
     # Check different data types
@@ -164,17 +172,24 @@ def assign_asset_to_catalog(asset_name, catalog_uuid):
         print(f"Asset '{asset_name}' not found in any data category")
         return
 
-    # Assign to catalog if it is an asset
-    if asset.asset_data is not None:
-        asset.asset_data.catalog_id = catalog_uuid
-        asset.asset_data.license = "GPL 3.0"
-        asset.asset_data.copyright = "2026 Romain Guimbal"
-        asset.asset_data.author = "Romain Guimbal"
-    else:
+    if asset.asset_data is None:
         raise ValueError(f"'{asset_name}' is not marked as an asset")
 
+    if catalog_uuid is not None:
+        asset.asset_data.catalog_id = catalog_uuid
 
-def append_by_name(filepath, asset_catalogs, catalog_uuids, asset_type="node_groups"):
+    # The table is the source of truth, so source tags are replaced, not merged.
+    for tag in list(asset.asset_data.tags):
+        asset.asset_data.tags.remove(tag)
+    for tag in tags:
+        asset.asset_data.tags.new(tag)
+
+    asset.asset_data.license = "GPL 3.0"
+    asset.asset_data.copyright = "2026 Romain Guimbal"
+    asset.asset_data.author = "Romain Guimbal"
+
+
+def append_by_name(filepath, asset_specs, catalog_uuids, asset_type="node_groups"):
     datablock_path = {
         "node_groups": "node_groups",
         "objects": "objects",
@@ -192,7 +207,7 @@ def append_by_name(filepath, asset_catalogs, catalog_uuids, asset_type="node_gro
         available = getattr(data_from, datablock_path)
 
         # Load only the assets we need
-        for name in asset_catalogs:
+        for name in asset_specs:
             if name in available:
                 getattr(data_to, datablock_path).append(name)
 
@@ -201,10 +216,11 @@ def append_by_name(filepath, asset_catalogs, catalog_uuids, asset_type="node_gro
     for item in loaded_data:
         if item is None or item.asset_data is None:
             continue
-        catalog_name = asset_catalogs.get(item.name)
-        if catalog_name is None:
+        spec = asset_specs.get(item.name)
+        if spec is None:
             continue
-        assign_asset_to_catalog(item.name, catalog_uuids[catalog_name])
+        catalog_uuid = None if spec.catalog is None else catalog_uuids[spec.catalog]
+        assign_asset(item.name, catalog_uuid, spec.tags)
 
     # link object
     if asset_type == "objects":
@@ -244,28 +260,37 @@ def read_table_value(line, key):
 
 
 def read_features_table():
-    """Group the features table by source file and by catalog."""
+    """Group the features table by datablock kind and by catalog."""
     records = []
     record = None
+    reading_tags = False
     for line in FEATURES_TABLE_PATH.read_bytes().decode("utf-8").splitlines():
         if line.startswith(TABLE_ID_PREFIX):
             record = {}
             records.append(record)
             record[TABLE_ID_PREFIX] = read_table_value(line, TABLE_ID_PREFIX)
+            reading_tags = False
         elif record is not None:
-            for key in (TABLE_FILE_KEY, TABLE_TYPE_KEY, TABLE_CATALOG_KEY):
+            if reading_tags and line.startswith(TABLE_TAG_ITEM):
+                record[TABLE_TAGS_KEY].append(
+                    read_table_value(line, TABLE_TAG_ITEM)
+                )
+                continue
+            reading_tags = False
+            for key in (TABLE_TYPE_KEY, TABLE_CATALOG_KEY):
                 # First occurrence wins, so a repeated key cannot overwrite the
                 # record's own value.
                 if line.startswith(key):
                     record.setdefault(key, read_table_value(line, key))
+            if line.startswith(TABLE_TAGS_KEY):
+                record.setdefault(TABLE_TAGS_KEY, [])
+                reading_tags = True
 
-    sources = {file_name: {} for file_name in NODE_GROUP_FILES}
+    sources = {}
     objects = {}
     collections = {}
     catalogs = {}  # ordered set
-    unlocated = []
     uncatalogued = []
-    errors = []
     for record in records:
         name = record[TABLE_ID_PREFIX]
         feature_type = record.get(TABLE_TYPE_KEY)
@@ -274,28 +299,22 @@ def read_features_table():
         catalog = record.get(TABLE_CATALOG_KEY)
         if catalog is not None:
             catalogs[catalog] = None
-        file_name = record.get(TABLE_FILE_KEY)
-        if file_name is None:
-            errors.append(f'- "{name}" is a {feature_type} with no file field')
-        elif feature_type in NODE_GROUP_TYPES:
+        spec = AssetSpec(catalog, tuple(record.get(TABLE_TAGS_KEY) or ()))
+        if feature_type in NODE_GROUP_TYPES:
             if catalog is None:
                 uncatalogued.append(name)
-            if file_name not in sources:
-                unlocated.append(name)
-            else:
-                sources[file_name][name] = catalog
+            sources[name] = spec
+        elif feature_type in OBJECT_TYPES:
+            objects[name] = spec
         else:
-            assets = objects if feature_type in OBJECT_TYPES else collections
-            assets.setdefault(file_name, {})[name] = catalog
+            collections[name] = spec
 
     return FeaturesTable(
         sources,
         objects,
         collections,
         list(catalogs),
-        unlocated,
         uncatalogued,
-        errors,
     )
 
 
@@ -304,21 +323,16 @@ def write_asset_list(sources):
     text = ASSET_LIST_PATH.read_bytes().decode("utf-8")
     eol = "\r\n" if "\r\n" in text else "\n"
 
-    lines = []
-    for file_name, set_name in NODE_GROUP_FILES.items():
-        lines.append(f"{set_name} = {{")
-        lines.extend(f'    "{name}",' for name in sorted(sources[file_name]))
-        lines.append("}")
-        lines.append("")
-
-    set_names = list(NODE_GROUP_FILES.values())
+    lines = [f"{NODELIB_SET_NAME} = {{"]
+    lines.extend(f'    "{name}",' for name in sorted(sources))
+    lines.append("}")
+    lines.append("")
     lines.append("ASSET_NODE_GROUPS = (")
-    lines.append(f"    {set_names[0]}")
-    lines.extend(f"    | {set_name}" for set_name in set_names[1:])
+    lines.append(f"    {NODELIB_SET_NAME}")
     lines.append(")")
 
     ASSET_LIST_PATH.write_bytes((eol.join(lines) + eol).encode("utf-8"))
-    return sum(len(names) for names in sources.values())
+    return len(sources)
 
 
 def focus_window(process_id, timeout=20.0):
@@ -415,8 +429,6 @@ if __name__ == "__main__":
 
     print("Reading features table..")
     table = read_features_table()
-    for error in table.errors:
-        print(f"{RED}Error: {error}{RESET}")
 
     print("\nOpening asset file..")
     bpy.ops.wm.open_mainfile(filepath=str(assets_file), load_ui=True)
@@ -431,27 +443,24 @@ if __name__ == "__main__":
 
     print("\n______________________________________________________\n")
     print("Appending Groups..")
-    for file_name in NODE_GROUP_FILES:
-        append_by_name(
-            REPO_ROOT / file_name,
-            table.sources[file_name],
-            catalog_uuids,
-            "node_groups",
-        )
+    append_by_name(
+        REPO_ROOT / NODE_GROUP_FILE,
+        table.sources,
+        catalog_uuids,
+        "node_groups",
+    )
 
     print("\n______________________________________________________\n")
     print("Appending Objects..")
-    for file_name, asset_catalogs in table.objects.items():
-        append_by_name(
-            QUEST_ROOT / file_name, asset_catalogs, catalog_uuids, "objects"
-        )
+    append_by_name(
+        QUEST_ROOT / SHAPE_FILE, table.objects, catalog_uuids, "objects"
+    )
 
     print("\n______________________________________________________\n")
     print("Appending Collections..")
-    for file_name, asset_catalogs in table.collections.items():
-        append_by_name(
-            QUEST_ROOT / file_name, asset_catalogs, catalog_uuids, "collections"
-        )
+    append_by_name(
+        QUEST_ROOT / SHAPE_FILE, table.collections, catalog_uuids, "collections"
+    )
 
     print("\n______________________________________________________\n")
     print("Make Local..")
@@ -473,8 +482,6 @@ if __name__ == "__main__":
     print("Update asset list..")
     count = write_asset_list(table.sources)
     print(f"{count} node groups written to {ASSET_LIST_PATH}")
-    for name in table.unlocated:
-        print(f'- "{name}" is filed under no known file')
     if table.uncatalogued:
         print(f"\n{YELLOW}{len(table.uncatalogued)} node groups with no catalog :")
         for name in table.uncatalogued:
@@ -488,12 +495,7 @@ if __name__ == "__main__":
         ("collections", table.collections),
     ):
         present = getattr(bpy.data, data_name).keys()
-        absent = [
-            name
-            for names in expected.values()
-            for name in sorted(names)
-            if name not in present
-        ]
+        absent = [name for name in sorted(expected) if name not in present]
         if absent:
             missing[data_name] = absent
 
