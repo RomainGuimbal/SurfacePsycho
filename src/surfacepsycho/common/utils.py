@@ -8,8 +8,13 @@ from mathutils import Matrix, Quaternion, Vector
 from OCP import GeomAbs, TopAbs
 from OCP.BRep import BRep_Builder
 from OCP.BRepAdaptor import BRepAdaptor_Surface
-from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeSolid
+from OCP.BRepBuilderAPI import (
+    BRepBuilderAPI_MakeEdge,
+    BRepBuilderAPI_MakeSolid,
+    BRepBuilderAPI_MakeWire,
+)
 from OCP.BRepCheck import BRepCheck_Analyzer
+from OCP.GCE2d import GCE2d_MakeSegment
 from OCP.GeomAdaptor import GeomAdaptor_Curve
 from OCP.gp import (
     gp_Pnt,
@@ -469,6 +474,30 @@ def get_edges_from_wire(wire: TopoDS_Wire) -> list[TopoDS_Edge]:
         explorer.Next()
 
     return edges
+
+
+def create_square_wire(u_min, u_max, v_min, v_max, geom_surf):
+    """Closed rectangular wire covering the given UV domain.
+
+    The edges are 2D segments, so they hold their pcurve on geom_surf when it is
+    given. Without a surface they are built on the z=0 plane.
+    """
+    corners = [
+        gp_Pnt2d(u_min, v_min),
+        gp_Pnt2d(u_max, v_min),
+        gp_Pnt2d(u_max, v_max),
+        gp_Pnt2d(u_min, v_max),
+    ]
+
+    builder = BRepBuilderAPI_MakeWire()
+    for start, end in zip(corners, corners[1:] + corners[:1]):
+        segment = GCE2d_MakeSegment(start, end).Value()
+        builder.Add(BRepBuilderAPI_MakeEdge(segment, geom_surf).Edge())
+
+    if not builder.IsDone():
+        raise RuntimeError(f"Square wire creation failed with error: {builder.Error()}")
+
+    return builder.Wire()
 
 
 def get_shape_transform(shape, scale=1):

@@ -51,6 +51,7 @@ from ..common.compound_utils import (
 from ..common.enums import SP_obj_type
 from ..common.utils import (
     blender_matrix_to_gp_trsf,
+    create_square_wire,
     float_list_to_tcolstd_H_2d,
     get_patch_knot_and_mult,
     read_attribute_by_name,
@@ -268,7 +269,10 @@ def cone_face_to_topods(ob, scale=1000):
 
     # Create topods face
     if not contour.has_wire:
-        face = geom_to_topods_face(geom_surf)
+        outer_wire = create_square_wire(
+            -math.pi, math.pi, 0.0, face_length * scale, geom_surf
+        )
+        face = geom_to_topods_face(geom_surf, outer_wire)
     else:
         outer_wire, inner_wires = contour.get_topods_wires()
         face = geom_to_topods_face(geom_surf, outer_wire, inner_wires)

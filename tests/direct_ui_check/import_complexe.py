@@ -37,13 +37,11 @@ for area in bpy.context.screen.areas:
 
 names = [
     # "jante.stp",
-    "Audi_R8_Wheel.stp",
+    # "Audi_R8_Wheel.stp",
     # "plancher G5.step",
     # "Darts_tip_remover_ASM.stp",
-    # "Taycan.igs",
+    "Taycan.igs",
     # "Assy meca standard.stp",
-    "GoPro_Mount_F3-M2_BuildingBlock_v1.step",
-    # "GoPro_Mount_F3-M2_BuildingBlock_v1.iges",
 ]
 
 

@@ -1,5 +1,5 @@
 - id: SP - Connect Surface
-  type: modifier
+  type: todo
   Comment: To eventually replace all surface connectors
   author: Romain Guimbal
   catalog: connect
