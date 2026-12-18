@@ -214,6 +214,12 @@ def NURBS_face_to_topods(ob, scale=1000):
     if geom_surf == None:
         raise ValueError("Failed to create BSpline surface geometry")
 
+    # StepToGeom drops the periodic flags
+    if isperiodic_u and not geom_surf.IsUPeriodic():
+        geom_surf.SetUPeriodic()
+    if isperiodic_v and not geom_surf.IsVPeriodic():
+        geom_surf.SetVPeriodic()
+
     # Build trim contour
     contour = SP_Contour_export(
         ob,

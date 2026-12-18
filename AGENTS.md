@@ -14,11 +14,13 @@ similar. If a simple check does not settle the question:
 3. Ask the user for the one piece of information or test that would
    settle it.
 
-## Start Blender from the environment path
+## Environment
 
 Run `blender`, not a hardcoded install path such as
 `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`. The `blender` on
 PATH is the version the project uses; Repport if no such path exists.
+
+Don't ask for which Blender it is all the time. It is 5.3 currently but this is irrelevant. Version issues are not your job.
 
 Every invocation: `bpy.context.preferences.use_preferences_save = False`
 
