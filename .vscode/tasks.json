@@ -71,6 +71,72 @@
             "problemMatcher": []
         },
         //-------------------------------------
+        //           DOCUMENTATION
+        //-------------------------------------
+        // One script, three modes: the bare run reports, the two flags write.
+        // Reads feature_table.yaml, so it needs nothing from Blender.
+        {
+            "label": "Docs - report",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                ".tooling/doc_generator_and_inspector.py"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true,
+                "focus": true
+            },
+            "problemMatcher": []
+        },
+        // Writes a '# Title' stub for every asset of the node lib that has no doc,
+        // in the folder named after its catalog in feature_table.yaml.
+        {
+            "label": "Docs - create stubs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                ".tooling/doc_generator_and_inspector.py",
+                "--create-stubs"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        // Adds a '# Title' heading to the docs whose first line is not one yet.
+        {
+            "label": "Docs - add titles",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                ".tooling/doc_generator_and_inspector.py",
+                "--add-titles"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        // Live preview of docs/ with the mkdocs.yml theme. Builds in memory, so the
+        // site_dir of mkdocs.yml (the website repository) is left untouched.
+        {
+            "label": "Docs - serve",
+            "type": "shell",
+            "command": "mkdocs",
+            "args": [
+                "serve"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        //-------------------------------------
         //              TESTING
         //-------------------------------------
         // TODO "Test all"
@@ -226,13 +292,6 @@
                 "Test suite"
             ]
         },
-        // { never worked
-        //     "label": "Print TODO Documentation",
-        //     python -c "import runpy; m = runpy.run_path(r'c:\Users\romai\Documents\Projets\26 - Bezier Quest\surfacepsycho\docs\.doc_generator_and_inspector.py');"
-
-        // }
-        // 
-        // 
         // FOR MISSING NODEBPY : 
         // in blender, run this :
         // from pip._internal.cli.main import main

@@ -2,6 +2,7 @@
 the lib does not hold.
 """
 
+from collections import Counter
 from pathlib import Path
 
 import bpy
@@ -25,6 +26,7 @@ NEW_ENTRY = (
     "  author: null",
     "  catalog: null",
     "  testing: none",
+    "  doc: none",
 )
 
 
@@ -75,12 +77,20 @@ def yaml_value(text):
 
 
 def update_table(assets):
-    """Add an entry per asset the table lacks, and list the entries the lib lacks."""
+    """Add an entry per asset the table lacks, and report the table's own defects.
+
+    Returns the ids added, the entries whose asset the lib does not hold, and the
+    ids the table repeats: two entries for one asset make the second silently
+    shadow the first, so nothing else catches them.
+    """
     text = TABLE_PATH.read_bytes().decode("utf-8")
     eol = "\r\n" if "\r\n" in text else "\n"
     lines = text.split(eol)
 
     entries = split_entries(lines)
+
+    counts = Counter(asset_id for asset_id, _, _ in entries)
+    duplicated = sorted(asset_id for asset_id, count in counts.items() if count > 1)
 
     missing = [
         asset_id
@@ -107,7 +117,7 @@ def update_table(assets):
         lines.append("")
 
     TABLE_PATH.write_bytes(eol.join(lines).encode("utf-8"))
-    return added, sorted(missing)
+    return added, sorted(missing), duplicated
 
 
 ################################
@@ -120,7 +130,7 @@ if __name__ == "__main__":
     print(f"Scanning {REPO_ROOT}")
     assets = scan_lib()
 
-    added, missing = update_table(assets)
+    added, missing, duplicated = update_table(assets)
 
     print(f"\nWrote {TABLE_PATH}")
     print(f"{len(added)} assets added")
@@ -129,4 +139,8 @@ if __name__ == "__main__":
     if missing:
         print(f"\n{len(missing)} entries with no asset in {LIB_PATH.name}:")
         for asset_id in missing:
+            print(f'- "{asset_id}"')
+    if duplicated:
+        print(f"\n{len(duplicated)} entries duplicated in {TABLE_PATH.name}:")
+        for asset_id in duplicated:
             print(f'- "{asset_id}"')

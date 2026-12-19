@@ -14,6 +14,15 @@ similar. If a simple check does not settle the question:
 3. Ask the user for the one piece of information or test that would
    settle it.
 
+## feature_table.yaml is the source of truth
+
+`feature_table.yaml` lists every asset of the repo with its catalog, tags,
+testing and doc state. Tooling reads it and never keeps a parallel list:
+`common/asset_list.py` and the asset library are generated from it. When the
+table and the code disagree, the table is right and the code is fixed. A name
+the table gives more than one row is a bug in the table: report it, do not
+merge the rows silently.
+
 ## Environment
 
 Run `blender`, not a hardcoded install path such as

@@ -95,8 +95,9 @@ ROOT_CATALOG = "SurfacePsycho"
 
 
 class AssetSpec(NamedTuple):
-    """What the table says about one asset beyond its name."""
+    """What the table says about one asset."""
 
+    name: str  # asset name in Blender
     catalog: str  # catalog name, None when the table files the asset under nothing
     tags: tuple  # tag names, in table order
 
@@ -104,14 +105,17 @@ class AssetSpec(NamedTuple):
 class FeaturesTable(NamedTuple):
     """The rows of feature_table.yaml this script appends.
 
-    The asset maps are {asset name: AssetSpec}.
+    The asset lists hold one AssetSpec per row, in table order. The table is the
+    source of truth, so a name it gives twice is kept and reported rather than
+    merged: only the append step needs one entry per name.
     """
 
-    sources: dict  # {node group name: AssetSpec}
-    objects: dict  # {object name: AssetSpec}
-    collections: dict  # {collection name: AssetSpec}
+    sources: list  # AssetSpec of the node group rows
+    objects: list  # AssetSpec of the object rows
+    collections: list  # AssetSpec of the collection rows
     catalogs: list  # catalog names in table order
     uncatalogued: list  # node groups filed under no catalog
+    duplicated: list  # asset names the table gives more than one row
 
 
 def delete_all_data():
@@ -193,7 +197,16 @@ def assign_asset(asset_name, catalog_uuid, tags):
     asset.asset_data.author = "Romain Guimbal"
 
 
-def append_by_name(filepath, asset_specs, catalog_uuids, asset_type="node_groups"):
+def unique(values):
+    """Return the values without their repeats, in order."""
+    kept = []
+    for value in values:
+        if value not in kept:
+            kept.append(value)
+    return kept
+
+
+def append_by_name(filepath, specs, catalog_uuids, asset_type="node_groups"):
     datablock_path = {
         "node_groups": "node_groups",
         "objects": "objects",
@@ -210,8 +223,9 @@ def append_by_name(filepath, asset_specs, catalog_uuids, asset_type="node_groups
         # Get all available names from the file
         available = getattr(data_from, datablock_path)
 
-        # Load only the assets we need
-        for name in asset_specs:
+        # Load only the assets we need, once each: Blender appends by name, and the
+        # rows a name repeats are reported by read_features_table.
+        for name in unique(spec.name for spec in specs):
             if name in available:
                 getattr(data_to, datablock_path).append(name)
 
@@ -220,7 +234,7 @@ def append_by_name(filepath, asset_specs, catalog_uuids, asset_type="node_groups
     for item in loaded_data:
         if item is None or item.asset_data is None:
             continue
-        spec = asset_specs.get(item.name)
+        spec = next((spec for spec in specs if spec.name == item.name), None)
         if spec is None:
             continue
         catalog_uuid = None if spec.catalog is None else catalog_uuids[spec.catalog]
@@ -264,7 +278,7 @@ def read_table_value(line, key):
 
 
 def read_features_table():
-    """Group the features table by datablock kind and by catalog."""
+    """Group the features table by datablock kind, in table order."""
     records = []
     record = None
     reading_tags = False
@@ -290,35 +304,42 @@ def read_features_table():
                 record.setdefault(TABLE_TAGS_KEY, [])
                 reading_tags = True
 
-    sources = {}
-    objects = {}
-    collections = {}
-    catalogs = {}  # ordered set
+    sources = []
+    objects = []
+    collections = []
+    catalogs = []  # ordered set
     uncatalogued = []
+    duplicated = []
+    seen = []
     for record in records:
         name = record[TABLE_ID_PREFIX]
         feature_type = record.get(TABLE_TYPE_KEY)
         if feature_type not in NODE_GROUP_TYPES + OBJECT_TYPES + COLLECTION_TYPES:
             continue
         catalog = record.get(TABLE_CATALOG_KEY)
-        if catalog is not None:
-            catalogs[catalog] = None
-        spec = AssetSpec(catalog, tuple(record.get(TABLE_TAGS_KEY) or ()))
+        if catalog is not None and catalog not in catalogs:
+            catalogs.append(catalog)
+        if name in seen:
+            duplicated.append(name)
+        else:
+            seen.append(name)
+        spec = AssetSpec(name, catalog, tuple(record.get(TABLE_TAGS_KEY) or ()))
         if feature_type in NODE_GROUP_TYPES:
             if catalog is None:
                 uncatalogued.append(name)
-            sources[name] = spec
+            sources.append(spec)
         elif feature_type in OBJECT_TYPES:
-            objects[name] = spec
+            objects.append(spec)
         else:
-            collections[name] = spec
+            collections.append(spec)
 
     return FeaturesTable(
         sources,
         objects,
         collections,
-        list(catalogs),
+        catalogs,
         uncatalogued,
+        duplicated,
     )
 
 
@@ -327,8 +348,9 @@ def write_asset_list(sources):
     text = ASSET_LIST_PATH.read_bytes().decode("utf-8")
     eol = "\r\n" if "\r\n" in text else "\n"
 
+    names = sorted(unique(spec.name for spec in sources))
     lines = [f"{NODELIB_SET_NAME} = {{"]
-    lines.extend(f'    "{name}",' for name in sorted(sources))
+    lines.extend(f'    "{name}",' for name in names)
     lines.append("}")
     lines.append("")
     lines.append("ASSET_NODE_GROUPS = (")
@@ -336,7 +358,7 @@ def write_asset_list(sources):
     lines.append(")")
 
     ASSET_LIST_PATH.write_bytes((eol.join(lines) + eol).encode("utf-8"))
-    return len(sources)
+    return len(names)
 
 
 def focus_window(process_id, timeout=20.0):
@@ -486,6 +508,11 @@ if __name__ == "__main__":
         for name in table.uncatalogued:
             print("   " + name)
         print(f"{RESET}")
+    if table.duplicated:
+        print(f"\n{YELLOW}{len(table.duplicated)} assets with more than one row in the table :")
+        for name in table.duplicated:
+            print("   " + name)
+        print(f"{RESET}")
 
     missing = {}
     for data_name, expected in (
@@ -494,7 +521,8 @@ if __name__ == "__main__":
         ("collections", table.collections),
     ):
         present = getattr(bpy.data, data_name).keys()
-        absent = [name for name in sorted(expected) if name not in present]
+        absent = sorted(unique(spec.name for spec in expected))
+        absent = [name for name in absent if name not in present]
         if absent:
             missing[data_name] = absent
 

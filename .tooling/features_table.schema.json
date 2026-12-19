@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "SurfacePsycho features table",
-  "description": "Shape of feature_table.yaml and the values allowed in its catalog, tags and testing columns. VS Code reports violations inline through the yaml.schemas setting of .vscode/settings.json.",
+  "description": "Shape of feature_table.yaml and the values allowed in its catalog, tags, testing and doc columns. VS Code reports violations inline through the yaml.schemas setting of .vscode/settings.json.",
   "type": "array",
   "items": {
     "$ref": "#/$defs/feature"
@@ -81,6 +81,15 @@
         "good"
       ]
     },
+    "doc": {
+      "description": "How much the page of the feature under docs/ documents it: none when there is no page or only a title, light for a short page, good for a page that covers the feature",
+      "type": "string",
+      "enum": [
+        "none",
+        "light",
+        "good"
+      ]
+    },
     "type": {
       "description": "feature type. todo marks a planned feature that no asset implements yet, so the tooling skips it.",
       "type": "string",
@@ -120,6 +129,9 @@
         },
         "testing": {
           "$ref": "#/$defs/testing"
+        },
+        "doc": {
+          "$ref": "#/$defs/doc"
         },
         "Comment": {
           "description": "Working note, typically a planned merge or rename. Omit the key when there is nothing to say.",

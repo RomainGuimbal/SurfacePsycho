@@ -8,15 +8,7 @@
     - surface
     - bezier
   testing: none
-- id: SP - Connect Curve
-  type: modifier
-  Comment: null
-  author: Romain Guimbal
-  catalog: connect
-  tags:
-    - connect
-    - curve
-  testing: none
+  doc: none
 - id: SP - Reorder Grid Index
   type: modifier
   author: Romain Guimbal
@@ -25,6 +17,7 @@
     - utility
     - index
   testing: none
+  doc: light
 - id: SP - Fit Curve
   type: modifier
   author: Romain Guimbal
@@ -35,6 +28,7 @@
     - fit
     - rebuild
   testing: none
+  doc: none
 - id: SP - Reorder Curve Index
   type: modifier
   author: Romain Guimbal
@@ -45,6 +39,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Oblong Wire
   type: modifier
   author: Romain Guimbal
@@ -54,6 +49,7 @@
     - curve
     - flat
   testing: none
+  doc: light
 - id: SP - Split Curve
   type: modifier
   author: Romain Guimbal
@@ -64,6 +60,7 @@
     - curve
     - flat
   testing: none
+  doc: light
 - id: SP - NURBS to Bezier Curve or FlatPatch
   type: modifier
   author: Romain Guimbal
@@ -73,6 +70,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Raise or Lower Curve Degree
   type: modifier
   author: Romain Guimbal
@@ -82,6 +80,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Reproject Ellipse Arcs Ends
   type: modifier
   author: Romain Guimbal
@@ -91,6 +90,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Crop or Extend Curve
   type: modifier
   Comment: null
@@ -101,6 +101,7 @@
     - curve
     - flat
   testing: none
+  doc: light
 - id: SP - Interval Curve
   type: modifier
   author: Romain Guimbal
@@ -111,6 +112,7 @@
     - flat
     - compound
   testing: none
+  doc: light
 - id: SP - Copy Internal Curve
   type: modifier
   author: Romain Guimbal
@@ -120,6 +122,7 @@
     - curve
     - flat
   testing: none
+  doc: light
 - id: SP - Trim Curve with Curve
   type: modifier
   author: Romain Guimbal
@@ -128,6 +131,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Continuities between Segments
   type: modifier
   author: Romain Guimbal
@@ -137,6 +141,7 @@
     - curve
     - flat
   testing: none
+  doc: light
 - id: SP - Make Parallel to Flat Patch
   type: modifier
   author: Romain Guimbal
@@ -146,6 +151,7 @@
     - curve
     - flat
   testing: none
+  doc: none
   Comment: Ideally under a "parallel" constraint ?
 - id: SP - Radial Array FlatPatch
   type: modifier
@@ -156,6 +162,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Convert Circles and Ellipses to Splines
   type: modifier
   author: Romain Guimbal
@@ -165,6 +172,7 @@
     - curve
     - flat
   testing: none
+  doc: light
 - id: SP - Interpolate Curve or FlatPatch
   type: modifier
   author: Romain Guimbal
@@ -174,6 +182,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Resample Selection
   type: tool
   author: Romain Guimbal
@@ -184,6 +193,7 @@
     - flat
     - tool
   testing: none
+  doc: none
 - id: SP - Switch Curve Direction
   type: modifier
   author: Romain Guimbal
@@ -193,6 +203,7 @@
     - curve
     - flat
   testing: none
+  doc: light
 - id: SP - Fillet Polyline with Circles
   type: modifier
   Comment: To merge with fillet wires
@@ -203,6 +214,7 @@
     - curve
     - flat
   testing: none
+  doc: light
 - id: SP - Set Segment Type
   type: nodegroup
   author: Romain Guimbal
@@ -211,6 +223,7 @@
     - curve
     - flat
   testing: none
+  doc: light
 - id: SP - Sample Curve Per Degree
   type: modifier
   author: Romain Guimbal
@@ -220,6 +233,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Edge Offset of Flat Patch
   type: modifier
   author: Romain Guimbal
@@ -229,6 +243,7 @@
     - curve
     - flat
   testing: none
+  doc: light
 - id: SP - Make SVG Ready
   type: modifier
   author: Romain Guimbal
@@ -238,6 +253,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Crown Curve
   type: modifier
   author: Romain Guimbal
@@ -247,6 +263,7 @@
     - curve
     - flat
   testing: none
+  doc: light
 - id: SP - Offset Curve
   type: modifier
   author: Romain Guimbal
@@ -257,6 +274,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Curve Meshing
   type: modifier
   author: Romain Guimbal
@@ -266,6 +284,7 @@
     - curve
     - flat
   testing: none
+  doc: light
 - id: SP - Multi Split Curve
   type: modifier
   author: Romain Guimbal
@@ -276,6 +295,7 @@
     - curve
     - flat
   testing: none
+  doc: light
 - id: SP - Fillet Curve or FlatPatch
   type: modifier
   Comment: Rename Fillet Wires
@@ -286,6 +306,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Plot Distance Between Curves
   type: modifier
   author: Romain Guimbal
@@ -295,6 +316,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Set Edge Length
   type: tool
   author: Romain Guimbal
@@ -304,6 +326,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Raise or Lower Degree of Selected Segment
   type: modifier
   author: Romain Guimbal
@@ -313,6 +336,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Blend Curve
   type: modifier
   author: Romain Guimbal
@@ -321,6 +345,7 @@
     - curve
     - flat
   testing: light
+  doc: light
 - id: SP - Copy Mesh Face
   type: modifier
   author: Romain Guimbal
@@ -330,6 +355,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - FlatPatch Meshing
   type: modifier
   author: Romain Guimbal
@@ -339,6 +365,7 @@
     - curve
     - flat
   testing: none
+  doc: light
 - id: SP - Reorder Curve Selection
   type: tool
   author: Romain Guimbal
@@ -349,6 +376,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Maths Function Segment
   type: modifier
   author: Romain Guimbal
@@ -358,6 +386,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Inset FlatPatch
   type: modifier
   author: Romain Guimbal
@@ -367,6 +396,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: SP - Loft
   type: modifier
   author: Romain Guimbal
@@ -375,6 +405,7 @@
     - bezier
     - surface
   testing: none
+  doc: light
 - id: SP - Project Curve on Surface
   type: modifier
   author: Romain Guimbal
@@ -384,6 +415,7 @@
     - bezier
     - surface
   testing: none
+  doc: light
 - id: SP - Gradient Map
   type: modifier
   author: Romain Guimbal
@@ -394,6 +426,7 @@
     - bezier
     - surface
   testing: none
+  doc: none
 - id: SP - Select Patch Range
   type: modifier
   author: Romain Guimbal
@@ -404,6 +437,7 @@
     - bezier
     - surface
   testing: none
+  doc: none
 - id: SP - Bezier Patch Meshing
   type: modifier
   author: Romain Guimbal
@@ -413,6 +447,7 @@
     - bezier
     - surface
   testing: none
+  doc: good
 - id: SP - Crown Surface
   type: todo
   author: Romain Guimbal
@@ -421,6 +456,7 @@
     - bezier
     - surface
   testing: none
+  doc: none
 - id: SP - Fillet Trim Contour
   type: modifier
   Comment: To merge with fillet Wires
@@ -431,6 +467,7 @@
     - bezier
     - surface
   testing: none
+  doc: none
 - id: SP - Coon Patch
   type: modifier
   author: Romain Guimbal
@@ -439,6 +476,7 @@
     - bezier
     - surface
   testing: none
+  doc: light
 - id: SP - Ruled Surface from Mesh Loop
   type: modifier
   author: Romain Guimbal
@@ -448,6 +486,7 @@
     - bezier
     - surface
   testing: none
+  doc: none
 - id: SP - Loft from Internal Curves
   type: modifier
   author: Romain Guimbal
@@ -456,6 +495,7 @@
     - bezier
     - surface
   testing: none
+  doc: none
 - id: SP - Bezier Segment Through Segment
   type: modifier
   author: Romain Guimbal
@@ -465,6 +505,7 @@
     - bezier
     - surface
   testing: none
+  doc: light
 - id: SP - Offset Precisely
   type: modifier
   author: Romain Guimbal
@@ -475,6 +516,7 @@
     - bezier
     - surface
   testing: none
+  doc: light
 - id: SP - Side Aligned Reparametrize
   type: modifier
   author: Romain Guimbal
@@ -483,6 +525,7 @@
     - bezier
     - surface
   testing: none
+  doc: none
 - id: SP - Trim Bezier Surface from Projected Wires
   type: modifier
   author: Romain Guimbal
@@ -492,6 +535,7 @@
     - bezier
     - surface
   testing: none
+  doc: none
 - id: SP - Connect Bezier Patch
   type: modifier
   author: Romain Guimbal
@@ -501,6 +545,7 @@
     - bezier
     - surface
   testing: none
+  doc: light
 - id: SP - UV Curve on Surface
   type: modifier
   author: Romain Guimbal
@@ -510,6 +555,7 @@
     - bezier
     - surface
   testing: none
+  doc: none
 - id: SP - Blend Surfaces
   type: modifier
   author: Romain Guimbal
@@ -518,6 +564,7 @@
     - bezier
     - surface
   testing: none
+  doc: light
 - id: SP - Shrinkwrap Bezier Patch
   type: modifier
   author: Romain Guimbal
@@ -526,6 +573,7 @@
     - bezier
     - surface
   testing: none
+  doc: none
 - id: SP - Crop Patch to Point
   type: modifier
   author: Romain Guimbal
@@ -535,6 +583,7 @@
     - bezier
     - surface
   testing: none
+  doc: light
 - id: SP - Raise or Lower Degree Bezier Patch
   type: modifier
   author: Romain Guimbal
@@ -544,6 +593,7 @@
     - bezier
     - surface
   testing: none
+  doc: light
 - id: SP - Displace Bezier Patch Control Grid
   type: modifier
   author: Romain Guimbal
@@ -554,6 +604,7 @@
     - bezier
     - surface
   testing: none
+  doc: light
 - id: SP - Railed Bezier Surface
   type: modifier
   author: Romain Guimbal
@@ -563,6 +614,7 @@
     - surface
     - bezier
   testing: none
+  doc: none
 - id: SP - Convert Flat Patch to Bezier Patch
   type: modifier
   author: Romain Guimbal
@@ -572,6 +624,7 @@
     - bezier
     - surface
   testing: none
+  doc: light
 - id: SP - Trim Patch with Segment
   type: modifier
   author: Romain Guimbal
@@ -580,6 +633,7 @@
     - bezier
     - surface
   testing: none
+  doc: none
 - id: SP - Flatten Patch Side
   type: modifier
   author: Romain Guimbal
@@ -589,6 +643,7 @@
     - bezier
     - surface
   testing: none
+  doc: light
 - id: SP - Flatten Patch
   type: modifier
   author: Romain Guimbal
@@ -599,6 +654,7 @@
     - bezier
     - surface
   testing: none
+  doc: none
 - id: SP - Reparametrize Bezier Patch
   type: modifier
   author: Romain Guimbal
@@ -608,6 +664,7 @@
     - bezier
     - surface
   testing: none
+  doc: none
 - id: SP - Set Knot NURBS Patch
   type: nodegroup
   author: Romain Guimbal
@@ -618,6 +675,7 @@
     - nurbs
     - surface
   testing: none
+  doc: none
 - id: SP - Continuity Analysis
   type: modifier
   author: Romain Guimbal
@@ -627,6 +685,7 @@
     - nurbs
     - surface
   testing: none
+  doc: light
 - id: SP - Curvature Analysis
   type: modifier
   author: Romain Guimbal
@@ -636,6 +695,7 @@
     - nurbs
     - surface
   testing: none
+  doc: none
 - id: SP - Convert Contour
   type: modifier
   author: Romain Guimbal
@@ -645,6 +705,7 @@
     - nurbs
     - surface
   testing: none
+  doc: light
 - id: SP - Interpolate Patch
   type: modifier
   author: Romain Guimbal
@@ -653,6 +714,7 @@
     - rebuild
     - nurbs
   testing: none
+  doc: none
 - id: SP - NURBS Weighting
   type: modifier
   author: Romain Guimbal
@@ -663,6 +725,7 @@
     - nurbs
     - surface
   testing: none
+  doc: none
 - id: SP - Fit Patch
   type: modifier
   author: Romain Guimbal
@@ -673,6 +736,7 @@
     - surface
     - fit
   testing: none
+  doc: none
 - id: SP - Sweep
   type: modifier
   author: Romain Guimbal
@@ -681,6 +745,7 @@
     - nurbs
     - surface
   testing: none
+  doc: none
 - id: SP - Insert Knot NURBS Patch
   type: modifier
   author: Romain Guimbal
@@ -690,6 +755,7 @@
     - nurbs
     - surface
   testing: none
+  doc: none
 - id: SP - Crop or Extend Patch
   type: modifier
   author: Romain Guimbal
@@ -699,6 +765,7 @@
     - nurbs
     - surface
   testing: none
+  doc: light
 - id: SP - NURBS Patch Meshing
   type: modifier
   author: Romain Guimbal
@@ -708,6 +775,7 @@
     - nurbs
     - surface
   testing: none
+  doc: light
 - id: SP - Plot Distance from Mesh
   type: modifier
   author: Romain Guimbal
@@ -716,6 +784,7 @@
     - analyse
     - surface
   testing: none
+  doc: none
 - id: SP - Copy Geometry
   type: modifier
   author: Romain Guimbal
@@ -724,6 +793,7 @@
     - copy
     - surface
   testing: none
+  doc: light
 - id: SP - Compare Mesh
   type: modifier
   author: Romain Guimbal
@@ -732,6 +802,7 @@
     - analyse
     - surface
   testing: none
+  doc: light
 - id: SP - Surface of Revolution Meshing
   type: modifier
   author: Romain Guimbal
@@ -740,6 +811,7 @@
     - meshing
     - surface
   testing: none
+  doc: light
 - id: SP - Symmetrize
   type: modifier
   author: Romain Guimbal
@@ -748,11 +820,13 @@
     - symmetry
     - surface
   testing: none
+  doc: light
 - id: SP_OT_explode_compound
   type: operator
   author: Romain Guimbal
   catalog: null
   testing: light
+  doc: none
 - id: SP - Isoparametric Curve
   type: modifier
   author: Romain Guimbal
@@ -761,6 +835,7 @@
     - shape
     - surface
   testing: none
+  doc: light
 - id: SP - Surface of Extrusion Meshing
   type: modifier
   author: Romain Guimbal
@@ -769,6 +844,7 @@
     - meshing
     - surface
   testing: none
+  doc: light
 - id: SP - Spherical Meshing
   type: modifier
   author: Romain Guimbal
@@ -777,6 +853,7 @@
     - meshing
     - surface
   testing: none
+  doc: light
 - id: SP - Adjust Revolution Sweep Angle
   type: modifier
   author: Romain Guimbal
@@ -786,6 +863,7 @@
     - surface
     - revolution
   testing: none
+  doc: none
 - id: SP - Connect Flat Patch
   type: modifier
   author: Romain Guimbal
@@ -794,6 +872,7 @@
     - connect
     - surface
   testing: none
+  doc: light
 - id: SP - Conical Meshing
   type: modifier
   author: Romain Guimbal
@@ -802,6 +881,7 @@
     - meshing
     - surface
   testing: none
+  doc: light
 - id: SP - Toroidal Meshing
   type: modifier
   author: Romain Guimbal
@@ -810,6 +890,7 @@
     - meshing
     - surface
   testing: none
+  doc: light
 - id: SP - Patch Normal to Side
   type: modifier
   author: Romain Guimbal
@@ -818,6 +899,7 @@
     - shape
     - surface
   testing: none
+  doc: none
 - id: SP - Cylindrical Meshing
   type: modifier
   author: Romain Guimbal
@@ -826,6 +908,7 @@
     - meshing
     - surface
   testing: none
+  doc: light
 - id: SP - Fill Patch
   type: modifier
   author: Romain Guimbal
@@ -834,6 +917,7 @@
     - surface
     - fit
   testing: none
+  doc: none
 - id: SP - Square Fill
   type: modifier
   author: Romain Guimbal
@@ -841,6 +925,7 @@
   tags:
     - surface
   testing: light
+  doc: none
 - id: SP - Transform UVMap
   type: modifier
   author: Romain Guimbal
@@ -850,6 +935,7 @@
     - transform
     - surface
   testing: none
+  doc: none
 - id: SP - Cylinder Compound
   type: modifier
   author: Romain Guimbal
@@ -859,6 +945,7 @@
     - solid
     - compound
   testing: none
+  doc: none
 - id: SP - Tubes Compound
   type: modifier
   author: Romain Guimbal
@@ -868,6 +955,7 @@
     - solid
     - compound
   testing: none
+  doc: none
 - id: SP - Pipe Compound
   type: modifier
   author: Romain Guimbal
@@ -877,6 +965,7 @@
     - surface
     - compound
   testing: none
+  doc: none
 - id: SP - Slab Compound
   type: modifier
   author: Romain Guimbal
@@ -886,6 +975,7 @@
     - solid
     - compound
   testing: none
+  doc: none
 - id: SP - Trim Bezier Patch
   type: modifier
   author: Romain Guimbal
@@ -894,6 +984,7 @@
     - trim
     - compound
   testing: none
+  doc: none
 - id: SP - Set Patch Instance Type
   type: modifier
   author: Romain Guimbal
@@ -901,6 +992,7 @@
   tags:
     - compound
   testing: none
+  doc: light
 - id: SP - Extrude Compound
   type: modifier
   author: Romain Guimbal
@@ -909,6 +1001,7 @@
     - shape
     - compound
   testing: none
+  doc: light
 - id: SP - Copy Compound Nearest Edges
   type: modifier
   author: Romain Guimbal
@@ -917,6 +1010,7 @@
     - copy
     - compound
   testing: none
+  doc: none
 - id: SP - SubD to Compound
   type: modifier
   author: Romain Guimbal
@@ -925,6 +1019,7 @@
     - convert
     - compound
   testing: none
+  doc: good
 - id: SP - Patch-Patch Intersection Curves
   type: modifier
   author: Romain Guimbal
@@ -932,14 +1027,7 @@
   tags:
     - compound
   testing: none
-- id: SP - Trim Bezier Patches as Compound
-  type: modifier
-  author: Romain Guimbal
-  catalog: trim
-  tags:
-    - trim
-    - compound
-  testing: none
+  doc: none
 - id: SP - Poly to Compound
   type: modifier
   author: Romain Guimbal
@@ -948,6 +1036,7 @@
     - convert
     - compound
   testing: none
+  doc: none
 - id: SP - Flip Compound Face
   type: modifier
   author: Romain Guimbal
@@ -956,6 +1045,7 @@
     - utility
     - compound
   testing: none
+  doc: none
 - id: SP - Cable Compound
   type: modifier
   author: Romain Guimbal
@@ -963,6 +1053,7 @@
   tags:
     - compound
   testing: none
+  doc: none
 - id: SP - Compound Meshing
   type: modifier
   author: Romain Guimbal
@@ -971,6 +1062,7 @@
     - meshing
     - compound
   testing: none
+  doc: light
 - id: SP - Copy Compound Nearest Shapes
   type: modifier
   author: Romain Guimbal
@@ -979,6 +1071,7 @@
     - copy
     - compound
   testing: none
+  doc: none
 - id: SP - Text to Compound
   type: modifier
   author: Romain Guimbal
@@ -987,6 +1080,7 @@
     - shape
     - compound
   testing: none
+  doc: light
 - id: SP - Oblong Extrusion Compound
   type: modifier
   author: Romain Guimbal
@@ -996,6 +1090,7 @@
     - solid
     - compound
   testing: none
+  doc: none
 - id: SP - Split to Patches
   type: modifier
   author: Romain Guimbal
@@ -1004,6 +1099,7 @@
     - convert
     - compound
   testing: none
+  doc: none
 - id: SP - Disc CP
   type: modifier
   author: Romain Guimbal
@@ -1012,6 +1108,7 @@
     - shape
     - compound
   testing: none
+  doc: light
 - id: SP - Interval Curves
   type: modifier
   author: Romain Guimbal
@@ -1020,6 +1117,7 @@
     - shape
     - compound
   testing: none
+  doc: none
 - id: SP - Add Shape to Compound
   type: modifier
   author: Romain Guimbal
@@ -1028,6 +1126,7 @@
     - utility
     - compound
   testing: none
+  doc: none
 - id: SP - Profile Revolution Compound
   type: modifier
   author: Romain Guimbal
@@ -1037,6 +1136,7 @@
     - surface
     - compound
   testing: none
+  doc: light
 - id: SP - Frame Compound
   type: modifier
   author: Romain Guimbal
@@ -1046,6 +1146,7 @@
     - solid
     - compound
   testing: none
+  doc: none
 - id: SP - Reorder Grid Index [Tool]
   type: tool
   author: Romain Guimbal
@@ -1055,10 +1156,12 @@
     - index
     - tool
   testing: none
+  doc: light
 - id: SP - Trim Bezier Patches as Compound
   type: modifier
   author: Romain Guimbal
   catalog: trim
+  doc: none
   tags:
     - compound
     - trim
@@ -1071,6 +1174,7 @@
     - analyse
     - surface
   testing: none
+  doc: none
 - id: FlatPatch
   type: object
   author: Romain Guimbal
@@ -1079,6 +1183,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: PsychoCurve
   type: object
   author: Romain Guimbal
@@ -1087,6 +1192,7 @@
     - curve
     - flat
   testing: none
+  doc: none
 - id: Bezier Patch
   type: object
   author: Romain Guimbal
@@ -1095,6 +1201,7 @@
     - bezier
     - surface
   testing: none
+  doc: none
 - id: Internal Curve For Patch
   type: object
   author: Romain Guimbal
@@ -1104,6 +1211,7 @@
     - curve
     - surface
   testing: none
+  doc: none
 - id: NURBS Patch
   type: object
   author: Romain Guimbal
@@ -1112,6 +1220,7 @@
     - nurbs
     - surface
   testing: none
+  doc: none
 - id: Compound
   type: object
   author: Romain Guimbal
@@ -1120,6 +1229,7 @@
     - shape
     - preset
   testing: none
+  doc: none
 - id: Text Compound
   type: object
   author: Romain Guimbal
@@ -1127,6 +1237,7 @@
   tags:
     - shape
   testing: none
+  doc: none
 - id: Quadratic Dome
   type: object
   author: Romain Guimbal
@@ -1134,6 +1245,7 @@
   tags:
     - shape
   testing: none
+  doc: none
 - id: Cubic Dome
   type: object
   author: Romain Guimbal
@@ -1141,6 +1253,7 @@
   tags:
     - shape
   testing: none
+  doc: none
 - id: Torus
   type: object
   author: Romain Guimbal
@@ -1148,6 +1261,7 @@
   tags:
     - shape
   testing: none
+  doc: none
 - id: Sphere
   type: object
   author: Romain Guimbal
@@ -1155,6 +1269,7 @@
   tags:
     - shape
   testing: none
+  doc: none
 - id: Cone
   type: object
   author: Romain Guimbal
@@ -1163,6 +1278,7 @@
     - shape
     - preset
   testing: none
+  doc: none
 - id: Cube
   type: object
   author: Romain Guimbal
@@ -1171,6 +1287,7 @@
     - shape
     - preset
   testing: none
+  doc: none
 - id: Cylinder
   type: object
   author: Romain Guimbal
@@ -1179,6 +1296,7 @@
     - shape
     - preset
   testing: none
+  doc: none
 - id: Tube
   type: object
   author: Romain Guimbal
@@ -1187,6 +1305,7 @@
     - shape
     - preset
   testing: none
+  doc: none
 - id: Slab
   type: object
   author: Romain Guimbal
@@ -1195,6 +1314,7 @@
     - shape
     - preset
   testing: none
+  doc: none
 - id: Frame
   type: object
   author: Romain Guimbal
@@ -1203,6 +1323,7 @@
     - shape
     - preset
   testing: none
+  doc: none
 - id: Oblong Tube
   type: object
   author: Romain Guimbal
@@ -1210,6 +1331,7 @@
   tags:
     - shape
   testing: none
+  doc: none
 - id: Oblong Slab
   type: object
   author: Romain Guimbal
@@ -1218,6 +1340,7 @@
     - shape
     - preset
   testing: none
+  doc: none
 - id: Revolution
   type: object
   author: Romain Guimbal
@@ -1226,6 +1349,7 @@
     - shape
     - preset
   testing: none
+  doc: none
 - id: Cable
   type: object
   author: Romain Guimbal
@@ -1234,6 +1358,7 @@
     - shape
     - preset
   testing: none
+  doc: none
 - id: Corner
   type: collection
   author: Romain Guimbal
@@ -1242,6 +1367,7 @@
     - shape
     - preset
   testing: none
+  doc: none
 - id: Step
   type: collection
   author: Romain Guimbal
@@ -1250,6 +1376,7 @@
     - shape
     - preset
   testing: none
+  doc: none
 - id: Thick Arch
   type: collection
   author: Romain Guimbal
@@ -1258,6 +1385,7 @@
     - shape
     - preset
   testing: none
+  doc: none
 - id: SP - Flat Noodle
   type: modifier
   author: Romain Guimbal
@@ -1267,11 +1395,13 @@
     - flat
     - shape
   testing: none
+  doc: none
 - id: SP - Fill 3D Contour
   type: modifier
   author: Romain Guimbal
   catalog: blend & fill
   testing: none
+  doc: none
   tags:
     - fit
 - id: SP - 2D Trim Segment with Segment
@@ -1279,26 +1409,31 @@
   author: null
   catalog: trim
   testing: none
+  doc: none
 - id: SP - 2D Trim Segment with Segment [Tool]
   type: tool
   author: null
   catalog: trim
   testing: none
+  doc: none
 - id: SP - Convert Circles and Ellipses to Splines [Tool]
   type: modifier
   author: null
   catalog: convert
   testing: none
+  doc: light
 - id: SP - Convert Segment to NURBS
   type: modifier
   author: null
   catalog: convert
   testing: none
+  doc: none
 - id: SP - Curve Analysis
   type: modifier
   author: null
   catalog: analyse
   testing: none
+  doc: none
   tags:
     - analyse
     - curve
@@ -1307,21 +1442,25 @@
   author: null
   catalog: utility
   testing: none
+  doc: none
 - id: SP - Cyclic to Non-Cyclic
   type: todo
   author: null
   catalog: convert
   testing: none
+  doc: none
 - id: SP - NURBS to Bezier Curve or FlatPatch [Tool]
   type: modifier
   author: null
   catalog: convert
   testing: none
+  doc: none
 - id: SP - NURBS to Bezier Patches
   type: modifier
   author: null
   catalog: convert
   testing: none
+  doc: light
   tags:
     - convert
     - compound
@@ -1330,21 +1469,25 @@
   author: null
   catalog: utility
   testing: none
+  doc: none
 - id: SP - Queen Surface
   type: modifier
   author: null
   catalog: shape
   testing: none
+  doc: none
 - id: SP - Raise or Lower Curve Degree [Tool]
   type: tool
   author: null
   catalog: utility
   testing: none
+  doc: none
 - id: SP - Reorder Curve Index [Tool]
   type: tool
   author: null
   catalog: utility
   testing: none
+  doc: none
   tags:
     - tool
 - id: SP - Reproject Ellipse Arcs Ends [Tool]
@@ -1352,16 +1495,19 @@
   author: null
   catalog: utility
   testing: none
+  doc: none
 - id: SP - Resample Curve
   type: modifier
   author: null
   catalog: rebuild
   testing: none
+  doc: none
 - id: SP - Split Curve at Clicked Position
   type: tool
   author: null
   catalog: utility
   testing: none
+  doc: none
   tags:
     - split
 - id: SP - Store Auto Knot
@@ -1369,16 +1515,19 @@
   author: null
   catalog: utility
   testing: none
+  doc: none
 - id: SP - Surface Segment Offset
   type: modifier
   author: null
   catalog: utility
   testing: none
+  doc: none
 - id: SP - Surface of Extrusion to NURBS
   type: modifier
   author: null
   catalog: convert
   testing: none
+  doc: none
   tags:
     - convert
 - id: SP - Switch Curve Direction [Tool]
@@ -1386,11 +1535,13 @@
   author: null
   catalog: utility
   testing: none
+  doc: light
 - id: SP - Switch U and V Trim Contour
   type: modifier
   author: null
   catalog: utility
   testing: none
+  doc: none
   tags:
     - utility
 - id: SP - Connect Curve
@@ -1398,22 +1549,7 @@
   author: null
   catalog: connect
   testing: none
+  doc: light
   tags:
     - connect
     - curve
-- id: SP - Fit Curve
-  type: modifier
-  author: null
-  catalog: rebuild
-  testing: none
-  tags:
-    - fit
-    - curve
-- id: SP - Reorder Grid Index
-  type: modifier
-  author: null
-  catalog: utility
-  testing: good
-  tags:
-    - utility
-    - index

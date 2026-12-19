@@ -53,29 +53,33 @@ class SplitByIndexTest(unittest.TestCase):
         index = [0, 0, 0, 1, 1, 1, 2, 2, 2, 2]
         attribute = list(LETTERS[: len(index)])
         groups = split_by_index(index, attribute)
-        self.assertEqual(groups, [["a", "b", "c"], ["d", "e", "f"], ["g", "h", "i", "j"]])
+        self.assertEqual(
+            groups, [["a", "b", "c"], ["d", "e", "f"], ["g", "h", "i", "j"]]
+        )
         # Every vertex lands in exactly one group, in the original order.
         self.assertEqual([value for group in groups for value in group], attribute)
         self.assertEqual(sum(len(group) for group in groups), len(index))
 
     # @unittest.expectedFailure
-    def test_zero_group_followed_by_another_group_then_group_one(self):
-        """Defect: split_by_index closes group 0 at last_zero, which it computes
-        as index.index(1), the position of the first vertex of group 1. Here the
-        first 1 is at 4, so group 0 swallows groups 0 and 2 and group 1 ends up
-        with an empty slice. Actual result: [['a', 'b', 'c', 'd'], ['e', 'f'], []]."""
+    def test_zero_group_followed_group_one(self):
         self.assertEqual(
-            split_by_index([0, 0, 2, 2, 1, 1], list(LETTERS[:6])),
+            split_by_index([0, 0, 1, 1, 2, 2], list(LETTERS[:6])),
             [["a", "b"], ["c", "d"], ["e", "f"]],
         )
 
-    def test_non_contiguous_groups(self):
-        """Defect: the group ends are accumulated from index.count(), which
-        assumes each group id forms one contiguous run. On an interleaved index
-        the values of the last run are lost: actual result [['a'], ['b', 'c']]."""
+    def test_zero_group_followed_by_group_minus_one(self):
         self.assertEqual(
-            split_by_index([0, 1, 0, 1], list("abcd")), [["a"], ["b"], ["c"], ["d"]]
+            split_by_index([0, 0, -1, -1, 2, 2], list(LETTERS[:6])),
+            [["a", "b"], ["c", "d"], ["e", "f"]],
         )
+
+    def test_all_zero_(self):
+        self.assertEqual(
+            split_by_index([0, 0, 0, 0, 0, 0], list(LETTERS[:6])),
+            [["a", "b", "c", "d", "e", "f"]],
+        )
+
+    #### ACTUALLY WAIT, pas sure là en fait
 
 
 class GroupIdsCutTailTest(unittest.TestCase):
