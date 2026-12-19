@@ -292,6 +292,11 @@
                 "Test suite"
             ]
         },
+        {
+            "label": "Start Smol Harness",
+            "type": "shell",
+            "command": "cmd | smol",
+        }
         // FOR MISSING NODEBPY : 
         // in blender, run this :
         // from pip._internal.cli.main import main
