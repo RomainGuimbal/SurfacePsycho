@@ -296,6 +296,11 @@
             "label": "Start Smol Harness",
             "type": "shell",
             "command": "cmd | smol",
+        },
+        {
+            "label": "Docs - update site",
+            "type": "shell",
+            "command": "mkdocs build"
         }
         // FOR MISSING NODEBPY : 
         // in blender, run this :
