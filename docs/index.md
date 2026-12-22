@@ -16,10 +16,7 @@ Ideally every modifier is linked as a workflow feature
 -->
 
 ## Install 
-1. In ``Edit > Preferences > Get Extentions`` Search for "Surface Psycho", click Install.
-
-2. In `Edit > Preferences > Add-ons > SurfacePsycho` click `Add assets path`
-
+In ``Edit > Preferences > Get Extentions`` Search for "Surface Psycho", click Install.
 [More details on installation and setup here](./10_Install%20and%20Setup.md)
 
 ## Start designing

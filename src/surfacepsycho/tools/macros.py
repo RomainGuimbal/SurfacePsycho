@@ -1,4 +1,5 @@
 import math
+import os
 
 import bmesh  # type: ignore
 import bpy
@@ -6,12 +7,13 @@ import numpy as np
 from bpy.types import Operator  # type: ignore
 from mathutils import Matrix, Vector  # type: ignore
 
+from ..common import resources
 from ..common.asset_append import (
     append_multiple_node_groups,
     append_node_group,
 )
 from ..common.compound_utils import convert_compound_to_patches
-from ..common.enums import ADDON_PREF_KEY, ASSETS_PATH, MESHERS, MesherName, SP_obj_type
+from ..common.enums import ADDON_PREF_KEY, MESHERS, MesherName, SP_obj_type
 from ..common.modifier_utils import (
     add_modifier_asset,
     add_modifier_asset_from_node_group,
@@ -170,29 +172,46 @@ def fit_fill(context, selection):
     return obj
 
 
-class SP_OT_add_library(Operator):
-    bl_idname = "wm.sp_add_library"
-    bl_label = "SP - Add Library"
+class SP_OT_copy_resources(Operator):
+    bl_idname = "wm.sp_copy_resources"
+    bl_label = "SP - Copy Assets"
+    bl_description = (
+        "Copy the asset library files shipped with the add-on over the asset directory"
+    )
     bl_options = {"REGISTER", "UNDO"}
 
     @classmethod
     def poll(cls, context):
-        return str(ASSETS_PATH) not in [
-            a.path for a in context.preferences.filepaths.asset_libraries
-        ]
+        return os.path.isdir(resources.get_resource_directory())
 
     def execute(self, context):
-        # create lib
-        asset_lib_path = str(ASSETS_PATH)
-        paths = [a.path for a in context.preferences.filepaths.asset_libraries]
-        if asset_lib_path not in paths:
-            bpy.ops.preferences.asset_library_add(directory=asset_lib_path)
+        resources.copy_resources_to_dir()
+        return {"FINISHED"}
 
-        # Rename lib
-        asset_library = context.preferences.filepaths.asset_libraries.get("assets")
-        if asset_library:
-            asset_library.name = "SurfacePsycho"
+    def invoke(self, context, event):
+        return context.window_manager.invoke_props_dialog(self)
 
+    def draw(self, context):
+        layout = self.layout
+        layout.label(
+            text="This will overwrite the asset files in the target directory!",
+            icon="ERROR",
+        )
+        layout.label(text=str(resources.get_resource_directory()))
+
+
+class SP_OT_open_resource_directory(Operator):
+    """
+    Open the asset directory in the system's default file manager.
+    """
+
+    bl_idname = "wm.sp_open_resource_directory"
+    bl_label = "SP - Open Asset Directory"
+    bl_description = "Open the asset directory in the system's file manager"
+    bl_options = {"REGISTER"}
+
+    def execute(self, context):
+        resources.open_in_file_manager(resources.get_resource_directory())
         return {"FINISHED"}
 
 
@@ -1635,7 +1654,7 @@ class SP_OT_add_matcaps(Operator):
                 {"name": "SP matcap horizontal pixel-perfect-lines-3.png"},
                 {"name": "SP matcap horizontal shinny3.png"},
             ],
-            directory=str(ASSETS_PATH),
+            directory=str(resources.get_assets_path()),
             type="MATCAP",
         )
         try:
@@ -2011,18 +2030,19 @@ class SP_OT_SegmentsToWire(Operator):
 classes = [
     SP_OT_add_curvature_analysis,
     SP_OT_add_isoparam,
-    SP_OT_add_library,
     SP_OT_add_matcaps,
     SP_OT_add_oriented_empty,
     SP_OT_add_trim_contour,
     SP_OT_bl_nurbs_to_psychopatch,
     SP_OT_blend_surfaces,
     SP_OT_Connect,
+    SP_OT_copy_resources,
     SP_OT_explode_compound,
     SP_OT_extract_segment,
     SP_OT_fill,
     SP_OT_flip_normals,
     SP_OT_loft,
+    SP_OT_open_resource_directory,
     SP_OT_psychopatch_to_bl_nurbs,
     SP_OT_remove_matcaps,
     SP_OT_scale_analysis,

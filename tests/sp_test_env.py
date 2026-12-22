@@ -23,6 +23,8 @@ _SCRATCH_USER_DIR = os.path.join(tempfile.gettempdir(), "surfacepsycho-test-user
 for _folder in ("CONFIG", "SCRIPTS", "EXTENSIONS", "DATAFILES"):
     os.environ["BLENDER_USER_" + _folder] = os.path.join(_SCRATCH_USER_DIR, _folder)
 
+os.environ["SP_RESOURCE_DIR"] = os.path.join(_SCRATCH_USER_DIR, "assets")
+
 import bpy  # noqa: E402
 
 bpy.context.preferences.use_preferences_save = False

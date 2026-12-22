@@ -22,5 +22,9 @@ Feed and discussion :
 ## Get involved
 Helping directly on the core development is extremely appreciated but can get advanced very fast. However you can also use SurfacePsycho primitives and operations to make your own tools and share them with everyone. There is a lot of areas where all the component are there but the end-user tool haven't be made by lack of time.
 
+<!-- REQUIRES MORE CREDITS TO BE RELEVANT
+## Credits
+- The asset library resource directory mechanism, in `common/resources.py`, is adapted from the [brushstroke_tools](https://extensions.blender.org/add-ons/brushstroke-tools/) add-on by **Blender Studio Tools** (GPL-3.0-or-later). -->
+
 ## Donate
 [Visit the great donation portal](https://romainguimbal.github.io/sp-donation/sp-donation.html)

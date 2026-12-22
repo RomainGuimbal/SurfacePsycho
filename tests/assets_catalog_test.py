@@ -25,7 +25,11 @@ except ImportError:
     import sp_test_env  # noqa: F401
     from sp_test_env import bpy
 
-from surfacepsycho.common.enums import ASSETS_FILE
+from surfacepsycho.common.resources import get_assets_file
+
+# the copy the asset library points at, made from src/surfacepsycho/assets at register
+# time, see common/resources.py
+ASSETS_FILE = get_assets_file()
 
 CATALOG_FILE = ASSETS_FILE.parent / "blender_assets.cats.txt"
 ROOT_CATALOG = "SurfacePsycho"

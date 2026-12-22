@@ -7,7 +7,7 @@ from packaging.version import Version
 
 from .asset_append import append_node_group
 from .asset_list import ASSET_NODE_GROUPS
-from .enums import ASSETS_FILE, VERSION_STR, MesherName, SP_obj_type
+from .enums import VERSION_STR, MesherName, SP_obj_type
 from .modifier_utils import (
     add_modifier_asset,
     # get_modifier_by_name,
@@ -18,6 +18,7 @@ from .modifier_utils import (
     # remove_modifier,
     set_modifier_values,
 )
+from .resources import get_assets_file
 from .utils import has_contour, remove_suffix, sp_type_of_object
 from .version_utils import (
     get_node_version,
@@ -113,7 +114,7 @@ def update_node_group(name):
             and ng.name == new_name
             and ng.name in ASSET_NODE_GROUPS
             and is_current_version(ng)
-            and Path(ng.library.filepath).resolve() == ASSETS_FILE
+            and Path(ng.library.filepath).resolve() == get_assets_file().resolve()
         ):
             latest_node = ng
             break
@@ -181,7 +182,7 @@ def update_all_node_groups(force=False):
         if (
             is_current_version(ng)
             and ng.library
-            and Path(ng.library.filepath).resolve() == ASSETS_FILE
+            and Path(ng.library.filepath).resolve() == get_assets_file().resolve()
         ):
             if force:
                 bpy.data.node_groups[ng_name].make_local()

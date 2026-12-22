@@ -1,7 +1,9 @@
 # Test plan :
-# - 1. Read src/surfacepsycho/assets/assets.blend as a library and compare its node group
-#      names with common/asset_list.py (NODELIB) and with the mesher names of
-#      common/enums.py. Only the name lists are read here, nothing is appended or saved.
+# - 1. Read assets.blend of the resource directory as a library and compare its node
+#      group names with common/asset_list.py (NODELIB) and with the mesher names of
+#      common/enums.py. The add-on copies src/surfacepsycho/assets/assets.blend there at
+#      register time, see common/resources.py, so that is the file it appends from.
+#      Only the name lists are read here, nothing is appended or saved.
 # - 2. Every name MesherName points at is packaged as an asset: that is what the
 #      add-object operators append at runtime through common/asset_append.py.
 # - 3. Append the node groups NODELIB and the file agree on, one library load, and check
@@ -29,8 +31,17 @@ from packaging.version import Version
 
 import surfacepsycho
 from surfacepsycho.common.asset_list import NODELIB
-from surfacepsycho.common.enums import ASSETS_FILE, VERSION_STR, MesherName
+from surfacepsycho.common.enums import VERSION_STR, MesherName
+from surfacepsycho.common.resources import (
+    get_addon_directory,
+    get_assets_file,
+    get_resource_directory,
+)
 from surfacepsycho.common.version_utils import get_node_version, is_current_version
+
+# sp_test_env registered the add-on above, so the resource directory is populated
+# and this is the file append_node_group reads from.
+ASSETS_FILE = get_assets_file()
 
 _asset_names = None
 _created_groups = []
@@ -71,8 +82,14 @@ class AssetLibraryTest(unittest.TestCase):
                 bpy.data.node_groups.remove(node_group)
         _created_groups.clear()
 
-    def test_assets_file_is_the_packaged_blend_of_the_addon(self):
-        self.assertTrue(ASSETS_FILE.is_relative_to(Path(surfacepsycho.__file__).parent))
+    def test_assets_file_is_the_copy_of_the_packaged_blend(self):
+        # two files, two jobs: the extension folder holds the packaged blend, and the
+        # resource directory holds the copy the asset library points at
+        bundled = get_addon_directory() / "assets" / "assets.blend"
+        self.assertTrue(bundled.is_relative_to(Path(surfacepsycho.__file__).parent))
+        self.assertTrue(bundled.is_file(), str(bundled))
+
+        self.assertEqual(ASSETS_FILE.parent, get_resource_directory())
         self.assertTrue(ASSETS_FILE.is_file(), str(ASSETS_FILE))
         self.assertGreater(ASSETS_FILE.stat().st_size, 0)
 

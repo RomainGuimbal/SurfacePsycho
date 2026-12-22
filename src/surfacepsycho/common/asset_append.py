@@ -1,6 +1,6 @@
 import bpy
 
-from .enums import ASSETS_FILE
+from .resources import get_assets_file
 from .version_utils import is_current_version
 
 
@@ -45,7 +45,7 @@ def append_multiple_node_groups(
 
     if to_append:
         with bpy.data.libraries.load(
-            str(ASSETS_FILE), link=True, assets_only=True, pack=True
+            str(get_assets_file()), link=True, assets_only=True, pack=True
         ) as (
             _,
             data_to,

@@ -7,15 +7,19 @@ In ``Edit > Preferences > Get Extentions`` Search for "Surface Psycho" and click
 
 ### Asset library
 
-To register the library, in `Preferences > Add-ons > SurfacePsycho` and click `Add assets path`
+Auto installed with the add-on. You should see a new library in the asset browser.
 
-![Add asset path](Images/asset-path.jpg)
-
-You should find a new Asset library in your asset browser
 
 ![Asset-lib](Images/asset-lib.jpg)
 
-> This simply adds a path to `Preferences > File Paths > Asset Libraries`
+
+ Assets location :
+- Windows : `%APPDATA%\SurfacePsycho\Assets`
+- macOS : `~/Library/Application Support/SurfacePsycho/Assets`
+- Linux : `~/.config/surfacepsycho/assets`
+
+<!--  TO CONFIRM
+> In the preferences, you can pick another directory and modify the assets Note the will no longer be updated with the add-on. -->
 
 ## Matcaps
 To register SP matcaps go to `Preferences > Add-ons > SurfacePsycho > Psycho Matcaps` and click `Add`
