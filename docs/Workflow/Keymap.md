@@ -30,7 +30,7 @@ ____
 <!-- `Ctrl`+`C`: Copy     C + H > copy and hide original -->
 
 ## D
-`D`: Degree change
+<!-- `D`: Degree change -->
 <!-- `D`: Degree change. And resample ? -->
 ## E
 `E`: Extract segment
