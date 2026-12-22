@@ -35,7 +35,7 @@ ____
 ## E
 `E`: Extract segment
 ## F
-`F`: Fill
+`F`: Fill\
 `Shift`+`F`: Toggle control geom <!-- replace by Pie Menu ? -->
 ## G
 <!-- 
@@ -59,7 +59,7 @@ ____
 ## N
 <!-- `N`: Toggle right panel -->
 <!-- Ctrl+`N`: New file -->
-`Shift`+`N`: Flip Normals
+`Shift`+`N`: Flip Normals\
 `Alt`+`N`: Exact Normals
 
 ## O
