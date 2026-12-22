@@ -13,4 +13,4 @@ To mark or unmark some, `N Panel > SurfacePsycho > Edit > Trim Contour > Toggle`
 The ``Select`` button allows you to view what is already assigned.
 
 ## Non-Destructive Trimming
-Trimming surfaces can be automated by modifiers of the trim category. Note that [SP - Crop or Extend Patch](../Modifers/Trim/SP%20-%20Crop%20or%20Extend%20Patch.md) acts on the control points of the surface and not on its trim contour.
+Trimming surfaces can be automated by modifiers of the trim category. Note that [SP - Crop or Extend Patch](../Modifiers/Trim/SP%20-%20Crop%20or%20Extend%20Patch.md) acts on the control points of the surface and not on its trim contour.

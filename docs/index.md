@@ -28,7 +28,7 @@ Ideally every modifier is linked as a workflow feature
 
 2. ``Tab`` to get in edit mode. SP objects are simply mesh objects with specific attributes. You can edit it like any mesh [More details here](./Workflow/Destructive%20editing.md)
 
-3. Add modifiers for non-destructive editing. If you have setup the library correctly, SP modifiers should appear in the modifier list under ``SurfacePsycho`` sub-menu. [More details here](./Workflow/Modifers.md)
+3. Add modifiers for non-destructive editing. If you have setup the library correctly, SP modifiers should appear in the modifier list under ``SurfacePsycho`` sub-menu. [More details here](./Workflow/Modifiers.md)
 
 ## Export your design
 Export selected SurfacePsycho objects as STEP files with `N panel > SurfacePsycho > Quick export` (saved in current .blend folder). [More details here](./Workflow/Import%20and%20Export.md)

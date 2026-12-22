@@ -1,6 +1,6 @@
 # Modifiers
 SurfacePsycho comes with a set of GeometryNodes modifiers. Like any Blender modifier, you stack them to chain non-destructive operations.
-> For information about specific modifers, go to *Modifiers* section.
+> For information about specific Modifiers, go to *Modifiers* section.
 
 ## Basic Workflow
 To non destructively edit SP objects : 

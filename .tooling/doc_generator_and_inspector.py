@@ -22,7 +22,7 @@ from urllib.parse import quote
 SCRIPT_PATH = Path(__file__).resolve()
 REPO_ROOT = SCRIPT_PATH.parent.parent  # surfacepsycho/
 DOCS_DIR = REPO_ROOT / "docs"
-MODIFIERS_DIR = DOCS_DIR / "Modifers"  # spelled without the second 'i' in the repo
+MODIFIERS_DIR = DOCS_DIR / "Modifiers"  # spelled without the second 'i' in the repo
 NODE_GROUPS_DIR = DOCS_DIR / "Node Groups"
 FEATURES_TABLE_PATH = REPO_ROOT / "feature_table.yaml"
 
