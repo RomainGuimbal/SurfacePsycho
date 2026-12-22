@@ -8,13 +8,10 @@
             "type": "shell",
             "command": "blender",
             "args": [
-                "C:/Users/romai/Documents/Projets/26 - Bezier Quest/surfacepsycho/src/surfacepsycho/assets/assets.blend",
+                "C:/Users/romai/Documents/Projets/26 - Bezier Quest/surfacepsycho/src/surfacepsycho/assets/assets.blend"
             ],
-            "problemMatcher": [],
+            "problemMatcher": []
         },
-        // Blender runs as a Python module in the update script, so the rebuild is
-        // a plain python run: no Blender process to launch, and the script opens
-        // the result in the Blender UI itself when it is done.
         {
             "label": "Update assets",
             "type": "shell",
@@ -40,7 +37,7 @@
                 "--output-dir",
                 "${workspaceFolder}/..",
                 "--split-platforms",
-                "--verbose",
+                "--verbose"
             ],
             "problemMatcher": []
         },
@@ -108,7 +105,6 @@
             },
             "problemMatcher": []
         },
-        // Adds a '# Title' heading to the docs whose first line is not one yet.
         {
             "label": "Docs - add titles",
             "type": "shell",
@@ -122,8 +118,6 @@
             },
             "problemMatcher": []
         },
-        // Live preview of docs/ with the mkdocs.yml theme. Builds in memory, so the
-        // site_dir of mkdocs.yml (the website repository) is left untouched.
         {
             "label": "Docs - serve",
             "type": "shell",
@@ -136,10 +130,6 @@
             },
             "problemMatcher": []
         },
-        //-------------------------------------
-        //              TESTING
-        //-------------------------------------
-        // TODO "Test all"
         {
             "label": "Import primitives",
             "type": "shell",
@@ -208,8 +198,6 @@
             ],
             "problemMatcher": []
         },
-        // Blender runs as a Python module here, so the tests are plain unittest:
-        // no Blender process to launch, the verdict is the exit code.
         {
             "label": "Test blend operator",
             "type": "shell",
@@ -219,9 +207,6 @@
             ],
             "problemMatcher": []
         },
-        // Every unittest file of tests/. The start directory is importable because
-        // tests/__init__.py exists, and tests/direct_ui_check/ has none, so unittest
-        // does not recurse into the scripts that need a Blender UI.
         {
             "label": "Test suite",
             "type": "shell",
@@ -246,10 +231,6 @@
                 "isDefault": true
             }
         },
-        // Needs a Blender UI: the CAD importer is modal and a --background run
-        // has no event loop to drive it. Blender stays open on the last imported
-        // scene when the run is over, the verdict is the last printed line.
-        // SP_IO_CYCLE_QUIT=1 makes it close itself instead.
         {
             "label": "IO cycle - Torus",
             "type": "shell",
@@ -295,12 +276,13 @@
         {
             "label": "Start Smol Harness",
             "type": "shell",
-            "command": "cmd | smol",
+            "command": "cmd | smol"
         },
         {
             "label": "Docs - update site",
             "type": "shell",
-            "command": "mkdocs build"
+            "command": "mkdocs build",
+            "problemMatcher": []
         }
         // FOR MISSING NODEBPY : 
         // in blender, run this :
