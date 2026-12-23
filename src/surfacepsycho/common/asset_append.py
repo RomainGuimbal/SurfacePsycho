@@ -10,6 +10,7 @@ def _get_latest_loaded_node_group(asset_name: str):
         return None
     if is_current_version(ng):
         return ng
+    # TODO: check for library too
     return None
 
 
@@ -33,7 +34,6 @@ def append_multiple_node_groups(
     if force:
         to_append = ng_names
         ids = list(range(len(to_append)))
-        # bpy.data.node_groups[].make_local
     else:
         for i, asset_name in enumerate(ng_names):
             ng = _get_latest_loaded_node_group(asset_name)
@@ -56,3 +56,15 @@ def append_multiple_node_groups(
             already_present[ids[i]] = dt
 
     return already_present
+
+
+def append_node_groups_by_name(
+    ng_names: list, force=False
+) -> dict[str, bpy.types.NodeGroup]:
+    """Append the requested assets and return {asset name: node group}.
+
+    For callers dealing with many node groups, which read better keyed by name
+    than unpacked in the order they were requested.
+    """
+    names = list(dict.fromkeys(ng_names))
+    return dict(zip(names, append_multiple_node_groups(names, force)))

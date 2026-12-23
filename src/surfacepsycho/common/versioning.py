@@ -5,17 +5,14 @@ import numpy as np
 from bpy.types import Operator  # type: ignore
 from packaging.version import Version
 
-from .asset_append import append_node_group
+from .asset_append import append_node_group, append_node_groups_by_name
 from .asset_list import ASSET_NODE_GROUPS
 from .enums import VERSION_STR, MesherName, SP_obj_type
 from .modifier_utils import (
     add_modifier_asset,
-    # get_modifier_by_name,
-    # get_modifier_by_names,
     get_modifier_value,
     get_modifier_values,
     move_modifier_above_mesher,
-    # remove_modifier,
     set_modifier_values,
 )
 from .resources import get_assets_file
@@ -151,22 +148,16 @@ def update_node_group(name):
     return replaced
 
 
-def update_modifier(modifier):
+def swap_modifier_node_group(modifier, new_nodes: dict[str, bpy.types.NodeGroup]):
     name = remove_suffix(modifier.node_group.name)
-    curr_node_group = modifier.node_group
-    if name in ASSET_NODE_GROUPS:
-        if is_current_version(curr_node_group):
-            return
-
-        new_node_group = append_node_group(name)
-        modifier.node_group = new_node_group
-        modifier.node_group.interface_update(bpy.context)
-
     if name in OLD_TO_NEW_NODE_MAPPING:
-        new_name = OLD_TO_NEW_NODE_MAPPING[name]
-        new_node_group = append_node_group(new_name)
-        modifier.node_group = new_node_group
-        modifier.node_group.interface_update(bpy.context)
+        name = OLD_TO_NEW_NODE_MAPPING[name]
+
+    if name not in new_nodes or is_current_version(modifier.node_group):
+        return
+
+    modifier.node_group = new_nodes[name]
+    modifier.node_group.interface_update(bpy.context)
 
 
 def update_all_node_groups(force=False):
@@ -221,6 +212,7 @@ def update_all_node_groups(force=False):
             bpy.data.node_groups.remove(ng)
             replaced += 1
 
+    # Interface update
     for ob in bpy.data.objects:
         for mod in ob.modifiers:
             if mod.type == "NODES" and mod.node_group in latest_nodes.values():
@@ -278,9 +270,9 @@ def update_scenario_replace_fillet_factor_2(mod):
         )
 
 
-def update_scenario_curve_preserve_combs_display(mod, version):
+def update_scenario_curve_preserve_combs_display(mod, version, new_nodes):
     if version < Version("0.9.0") and get_modifier_value(mod, "Enable"):
-        update_modifier(mod)
+        swap_modifier_node_group(mod, new_nodes)
         set_modifier_values(mod, {"Combs": True})
 
 
@@ -306,31 +298,38 @@ def update_scenario_switch_resolutions(mod, version):
         set_modifier_values(mod, {"Resolution U": v, "Resolution V": u})
 
 
-def update_scenario_loft_segment(mod):
+def update_scenario_loft(mod, version, new_nodes):
     tree = mod.node_group.interface.items_tree
 
-    # Because of a mistake, "Segment" is also the name of 2 sockets in 0.9 loft
+    # Fix typo "Choral" instead of "Chordal"
+    if version > Version("0.9.0"):
+        method = get_modifier_value(mod, "Method")
+
+    # Because of a mistake, "Segment" is the name of 2 different sockets in 0.9 loft
     seg_sockets_count = sum([item.name.startswith("Segment") for item in tree])
-    if seg_sockets_count > 1:
-        update_modifier(mod)
-        return
+    has_correct_sockets = seg_sockets_count > 1
 
-    try:
-        segment = get_modifier_value(mod, "Segment")
-    except ValueError:
-        update_modifier(mod)
-        return
+    # Double check for forgotten reason
+    if not has_correct_sockets:
+        try:
+            segment = get_modifier_value(mod, "Segment")
+        except ValueError:
+            has_correct_sockets = True
 
-    update_modifier(mod)
-    new_tree = mod.node_group.interface.items_tree
-    for item in new_tree:
-        if item.name.startswith("Segment") and isinstance(
-            item, bpy.types.NodeTreeInterfaceSocketInt
-        ):
-            getattr(mod.properties.inputs, item.identifier).value = segment
+    swap_modifier_node_group(mod, new_nodes)
+    if not has_correct_sockets:
+        new_tree = mod.node_group.interface.items_tree
+        for item in new_tree:
+            if item.name.startswith("Segment") and isinstance(
+                item, bpy.types.NodeTreeInterfaceSocketInt
+            ):
+                getattr(mod.properties.inputs, item.identifier).value = segment
+
+    if version > Version("0.9.0") and method == "Choral":
+        set_modifier_values(mod, {"Method": "Chordal"})
 
 
-def update_scenario_connect_bezier_patch(mod, version):
+def update_scenario_connect_bezier_patch(mod, version, new_nodes):
     if version < Version("0.9.0"):  # cannot know :(
         param_dict = {}
 
@@ -363,10 +362,10 @@ def update_scenario_connect_bezier_patch(mod, version):
         if is_flat:
             param_dict["Target"] = get_modifier_value(mod, "Flat Patch Target")
 
-        update_modifier(mod)
+        swap_modifier_node_group(mod, new_nodes)
         set_modifier_values(mod, param_dict)
         return
-    update_modifier(mod)
+    swap_modifier_node_group(mod, new_nodes)
 
 
 def common_to_all_non_plane_surfaces(m, name, mesher_names, obj, version):
@@ -381,7 +380,7 @@ def common_to_all_non_plane_surfaces(m, name, mesher_names, obj, version):
 # - flip face if blend surface
 
 
-def update_object(obj):
+def update_object(obj, new_nodes):
     """
     Apply every update scenario to the object
     """
@@ -409,61 +408,61 @@ def update_object(obj):
                 case SP_obj_type.PLANE:
                     if name in fillet_names:
                         update_scenario_replace_fillet_factor_2(m)
-                    update_modifier(m)
+                    swap_modifier_node_group(m, new_nodes)
                 case SP_obj_type.CYLINDER:
                     common_to_all_non_plane_surfaces(
                         m, name, mesher_names, obj, version
                     )
-                    update_modifier(m)
+                    swap_modifier_node_group(m, new_nodes)
                 case SP_obj_type.CONE:
                     common_to_all_non_plane_surfaces(
                         m, name, mesher_names, obj, version
                     )
-                    update_modifier(m)
+                    swap_modifier_node_group(m, new_nodes)
                 case SP_obj_type.SPHERE:
                     common_to_all_non_plane_surfaces(
                         m, name, mesher_names, obj, version
                     )
-                    update_modifier(m)
+                    swap_modifier_node_group(m, new_nodes)
                 case SP_obj_type.TORUS:
                     common_to_all_non_plane_surfaces(
                         m, name, mesher_names, obj, version
                     )
-                    update_modifier(m)
+                    swap_modifier_node_group(m, new_nodes)
                 case SP_obj_type.BEZIER_SURFACE:
                     common_to_all_non_plane_surfaces(
                         m, name, mesher_names, obj, version
                     )
                     if name in connect_bezier_names:
-                        update_scenario_connect_bezier_patch(m, version)
+                        update_scenario_connect_bezier_patch(m, version, new_nodes)
                     elif name in loft_names:
-                        update_scenario_loft_segment(m)
+                        update_scenario_loft(m, version, new_nodes)
                     else:
-                        update_modifier(m)
+                        swap_modifier_node_group(m, new_nodes)
                 case SP_obj_type.BSPLINE_SURFACE:
                     common_to_all_non_plane_surfaces(
                         m, name, mesher_names, obj, version
                     )
-                    update_modifier(m)
+                    swap_modifier_node_group(m, new_nodes)
                 case SP_obj_type.SURFACE_OF_REVOLUTION:
                     common_to_all_non_plane_surfaces(
                         m, name, mesher_names, obj, version
                     )
-                    update_modifier(m)
+                    swap_modifier_node_group(m, new_nodes)
                 case SP_obj_type.SURFACE_OF_EXTRUSION:
                     common_to_all_non_plane_surfaces(
                         m, name, mesher_names, obj, version
                     )
-                    update_modifier(m)
+                    swap_modifier_node_group(m, new_nodes)
                 case SP_obj_type.CURVE:
                     if name in mesher_names:
-                        update_scenario_curve_preserve_combs_display(m, version)
+                        update_scenario_curve_preserve_combs_display(m, version, new_nodes)
                     else:  # To skip update modifier which has to be inside the scenario
                         if name in fillet_names:
                             update_scenario_replace_fillet_factor_2(m)
-                        update_modifier(m)
+                        swap_modifier_node_group(m, new_nodes)
                 case SP_obj_type.COMPOUND:
-                    update_modifier(m)
+                    swap_modifier_node_group(m, new_nodes)
 
 
 #####################
@@ -565,21 +564,32 @@ class SP_OT_update_all_node_groups(Operator):
 
 
 class SP_OT_update_objects(Operator):
+    """Update every modifier of selected SP objects with current version node groups. The slowest but most reliable way to update."""
+
     bl_idname = "object.sp_update_objects"
     bl_label = "SP - Update Objects"
     bl_options = {"REGISTER", "UNDO"}
 
     def execute(self, context):
-        # from viztracer import VizTracer
+        wm = context.window_manager
+        wm.progress_begin(0, len(context.selected_objects))
 
-        # with VizTracer(
-        #     output_file="/tmp/blender_trace.json",
-        #     tracer_entries=3000000,
-        #     min_duration=5,
-        # ) as tracer:
+        new_ng_names = []
         for o in context.selected_objects:
-            update_object(o)
+            for m in o.modifiers:
+                if m.type == "NODES":
+                    name = m.node_group.name
+                    if name in ASSET_NODE_GROUPS:
+                        new_ng_names.append(name)
+                    if name in OLD_TO_NEW_NODE_MAPPING:
+                        new_ng_names.append(OLD_TO_NEW_NODE_MAPPING[name])
+        new_nodes = append_node_groups_by_name(new_ng_names)
 
+        for i, o in enumerate(context.selected_objects):
+            wm.progress_update(i)
+            update_object(o, new_nodes)
+
+        context.window_manager.progress_end()
         return {"FINISHED"}
 
 
