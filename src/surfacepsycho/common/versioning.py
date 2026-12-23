@@ -153,7 +153,7 @@ def swap_modifier_node_group(modifier, new_nodes: dict[str, bpy.types.NodeGroup]
     if name in OLD_TO_NEW_NODE_MAPPING:
         name = OLD_TO_NEW_NODE_MAPPING[name]
 
-    if name not in new_nodes or is_current_version(modifier.node_group):
+    if name not in new_nodes:
         return
 
     modifier.node_group = new_nodes[name]
@@ -392,14 +392,13 @@ def update_object(obj, new_nodes):
     if "Endpoints" in obj.vertex_groups:
         upgrade_vertex_group_endpoints(obj)
 
-    mesher_names = get_node_names_all_versions(str(type.mesher_name))
-
     # Declare before loop for performances
+    mesher_names = get_node_names_all_versions(str(type.mesher_name))
     fillet_names = get_node_names_all_versions("SP - Fillet Curve or FlatPatch")
     loft_names = get_node_names_all_versions("SP - Loft")
     connect_bezier_names = get_node_names_all_versions("SP - Connect Bezier Patch")
 
-    # To ckeck : what happen on non SP modifiers (but sp object)
+    # TODO ckeck what happen on non SP modifiers (but sp object)
     for m in obj.modifiers:
         if m.type == "NODES" and m.node_group:
             name = remove_suffix(m.node_group.name)
@@ -566,7 +565,7 @@ class SP_OT_update_all_node_groups(Operator):
 
 
 class SP_OT_update_objects(Operator):
-    """Update every modifier of selected SP objects with current version node groups. The slowest but most reliable way to update."""
+    """Update every modifier of selected SP objects"""
 
     bl_idname = "object.sp_update_objects"
     bl_label = "SP - Update Objects"

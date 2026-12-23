@@ -146,13 +146,6 @@ class SP_PT_EditPanel(bpy.types.Panel):
                 icon="MOD_EXPLODE",
             )
 
-            # Update all file node groups
-            col.operator(
-                "node.sp_update_all_node_groups",
-                text="Update All Nodes",
-                icon="UV_SYNC_SELECT",
-            )
-
         if context.mode == "EDIT_MESH":
             # Endpoints
             row = self.layout.row()
@@ -211,6 +204,32 @@ class SP_PT_EditPanel(bpy.types.Panel):
             col = self.layout.column()
             col.prop(context.scene.sp_properties, "active_vert_weight", text="Weight")
 
+class SP_PT_UpdatePanel(bpy.types.Panel):
+    bl_idname = "SP_PT_UpdatePanel"
+    bl_parent_id = "SP_PT_MainPanel"
+    bl_label = "Update"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = "Surface Psycho"
+
+    def draw(self, context):
+        if context.mode == "OBJECT":
+            row = self.layout.row()
+            col = row.column()
+
+            # TODO : warn number of outdated node
+            # TODO : update all objects
+
+            col.operator(
+                "object.sp_update_objects",
+                text="Selected Objects",
+                icon="OBJECT_DATA",
+            )
+            col.operator(
+                "node.sp_update_all_node_groups",
+                text="All Nodes",
+                icon="NODETREE",
+            )
 
 class SP_MT_PIE_SegmentEdit(bpy.types.Menu):
     bl_idname = "SP_MT_PIE_SegmentEdit"
@@ -325,15 +344,15 @@ classes = [
     SP_PT_ViewPanel,
     SP_PT_SelectPanel,
     SP_PT_EditPanel,
+    SP_PT_UpdatePanel,
     SP_MT_PIE_SegmentEdit,
 ]
 
 
 def register():
-    from ..importer import import_operator
     from ..exporter import export_operator
-    from ..tools import add_objects
-    from ..tools import toolbar_tools
+    from ..importer import import_operator
+    from ..tools import add_objects, toolbar_tools
 
     for c in classes:
         bpy.utils.register_class(c)
@@ -354,10 +373,9 @@ def register():
 
 
 def unregister():
-    from ..importer import import_operator
     from ..exporter import export_operator
-    from ..tools import add_objects
-    from ..tools import toolbar_tools
+    from ..importer import import_operator
+    from ..tools import add_objects, toolbar_tools
 
     toolbar_tools.unregister()
     export_operator.unregister()

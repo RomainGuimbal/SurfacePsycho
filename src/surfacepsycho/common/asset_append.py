@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import bpy
 
 from .resources import get_assets_file
@@ -5,14 +7,16 @@ from .version_utils import is_current_version
 
 
 def _get_latest_loaded_node_group(asset_name: str):
-    ng = bpy.data.node_groups.get(asset_name)
-    if (
-        ng is not None
-        and ng.type == "GEOMETRY"
-        and is_current_version(ng)
-        and ng.library is not None
-    ):
-        return ng
+    """Retrun None if the nodegroup with this name is neither of current version nor in the lib"""
+    for ng in bpy.data.node_groups:
+        if (
+            ng.name == asset_name
+            and ng.is_linked_packed
+            and ng.library is not None
+            and Path(ng.library.filepath).resolve() == get_assets_file().resolve()
+            and is_current_version(ng)
+        ):
+            return ng
     return None
 
 
@@ -25,9 +29,11 @@ def append_node_groups_by_name(
     ng_names: list, force=False
 ) -> dict[str, bpy.types.NodeGroup]:
     """Append the requested assets and return {asset name: node group}."""
+
     node_groups: dict[str, bpy.types.NodeGroup] = {}
     to_append = []
 
+    # List nodes to append
     for asset_name in ng_names:
         if asset_name in node_groups or asset_name in to_append:
             continue
@@ -37,6 +43,7 @@ def append_node_groups_by_name(
         else:
             to_append.append(asset_name)
 
+    # Append
     if to_append:
         with bpy.data.libraries.load(
             str(get_assets_file()), link=True, assets_only=True, pack=True
