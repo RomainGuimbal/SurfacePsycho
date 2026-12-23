@@ -456,7 +456,9 @@ def update_object(obj, new_nodes):
                     swap_modifier_node_group(m, new_nodes)
                 case SP_obj_type.CURVE:
                     if name in mesher_names:
-                        update_scenario_curve_preserve_combs_display(m, version, new_nodes)
+                        update_scenario_curve_preserve_combs_display(
+                            m, version, new_nodes
+                        )
                     else:  # To skip update modifier which has to be inside the scenario
                         if name in fillet_names:
                             update_scenario_replace_fillet_factor_2(m)
@@ -570,6 +572,12 @@ class SP_OT_update_objects(Operator):
     bl_label = "SP - Update Objects"
     bl_options = {"REGISTER", "UNDO"}
 
+    purge: bpy.props.BoolProperty(
+        name="Cleanup old nodes",
+        description="Remove no longer used node groups. Warning : unused non-SP groups are removed too.",
+        default=True,
+    )
+
     def execute(self, context):
         wm = context.window_manager
         wm.progress_begin(0, len(context.selected_objects))
@@ -588,6 +596,9 @@ class SP_OT_update_objects(Operator):
         for i, o in enumerate(context.selected_objects):
             wm.progress_update(i)
             update_object(o, new_nodes)
+
+        if self.purge:
+            bpy.ops.outliner.orphans_purge()
 
         context.window_manager.progress_end()
         return {"FINISHED"}
