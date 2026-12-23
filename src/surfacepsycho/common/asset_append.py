@@ -6,16 +6,19 @@ from .resources import get_assets_file
 from .version_utils import is_current_version
 
 
+def is_node_to_date(ng : bpy.types.NodeGroup):
+    return (
+        ng.is_linked_packed
+        and ng.library is not None
+        and Path(ng.library.filepath).resolve() == get_assets_file().resolve()
+        and is_current_version(ng)
+    )
+
+
 def _get_latest_loaded_node_group(asset_name: str):
     """Retrun None if the nodegroup with this name is neither of current version nor in the lib"""
     for ng in bpy.data.node_groups:
-        if (
-            ng.name == asset_name
-            and ng.is_linked_packed
-            and ng.library is not None
-            and Path(ng.library.filepath).resolve() == get_assets_file().resolve()
-            and is_current_version(ng)
-        ):
+        if ng.name == asset_name and is_node_to_date(ng):
             return ng
     return None
 
