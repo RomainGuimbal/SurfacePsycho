@@ -576,7 +576,7 @@ class SP_OT_update_objects(Operator):
         for o in context.selected_objects:
             for m in o.modifiers:
                 if m.type == "NODES":
-                    name = m.node_group.name
+                    name = remove_suffix(m.node_group.name)
                     if name in ASSET_NODE_GROUPS:
                         new_ng_names.append(name)
                     if name in OLD_TO_NEW_NODE_MAPPING:

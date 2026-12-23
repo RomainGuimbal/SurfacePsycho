@@ -93,6 +93,7 @@ ____
 <!-- `W`: Context Menu (for right click select people) -->
 ## X
 <!-- >`X`: Delete -->
+<!-- Alt + X : Explode-->
 ## Y
 <!-- `Y`: -->
 
