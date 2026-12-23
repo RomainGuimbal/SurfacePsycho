@@ -17,28 +17,25 @@ def _get_latest_loaded_node_group(asset_name: str):
 
 
 def append_node_group(asset_name, force=False):
-    node_groups = append_multiple_node_groups([asset_name], force)
-    return node_groups[0]
+    node_groups = append_node_groups_by_name([asset_name], force)
+    return node_groups[asset_name]
 
 
-def append_multiple_node_groups(
+def append_node_groups_by_name(
     ng_names: list, force=False
-) -> list[bpy.types.NodeGroup]:
+) -> dict[str, bpy.types.NodeGroup]:
+    """Append the requested assets and return {asset name: node group}."""
+    node_groups: dict[str, bpy.types.NodeGroup] = {}
     to_append = []
-    ids = []
-    node_groups: list = [None] * len(ng_names)
 
-    if force:
-        to_append = ng_names
-        ids = list(range(len(to_append)))
-    else:
-        for i, asset_name in enumerate(ng_names):
-            ng = _get_latest_loaded_node_group(asset_name)
-            if ng is not None:
-                node_groups[i] = ng
-            else:
-                to_append.append(asset_name)
-                ids.append(i)
+    for asset_name in ng_names:
+        if asset_name in node_groups or asset_name in to_append:
+            continue
+        ng = None if force else _get_latest_loaded_node_group(asset_name)
+        if ng is not None:
+            node_groups[asset_name] = ng
+        else:
+            to_append.append(asset_name)
 
     if to_append:
         with bpy.data.libraries.load(
@@ -49,19 +46,15 @@ def append_multiple_node_groups(
         ):
             data_to.node_groups = list(to_append)
 
-        for i, dt in enumerate(data_to.node_groups):
-            node_groups[ids[i]] = dt
+        for asset_name, dt in zip(to_append, data_to.node_groups):
+            node_groups[asset_name] = dt
 
     return node_groups
 
 
-def append_node_groups_by_name(
+def append_handful_node_groups(
     ng_names: list, force=False
-) -> dict[str, bpy.types.NodeGroup]:
-    """Append the requested assets and return {asset name: node group}.
-
-    For callers dealing with many node groups, which read better keyed by name
-    than unpacked in the order they were requested.
-    """
-    names = list(dict.fromkeys(ng_names))
-    return dict(zip(names, append_multiple_node_groups(names, force)))
+) -> list[bpy.types.NodeGroup]:
+    """Append the requested assets and return them in the order requested."""
+    node_groups = append_node_groups_by_name(ng_names, force)
+    return [node_groups[asset_name] for asset_name in ng_names]

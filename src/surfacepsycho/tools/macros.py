@@ -9,7 +9,7 @@ from mathutils import Matrix, Vector  # type: ignore
 
 from ..common import resources
 from ..common.asset_append import (
-    append_multiple_node_groups,
+    append_handful_node_groups,
     append_node_group,
 )
 from ..common.compound_utils import convert_compound_to_patches
@@ -71,7 +71,7 @@ def save_last_options(operator: Operator, context, prefix: str, names) -> None:
 
 
 def square_fill(context, selection):
-    fill_ng, meshing_ng = append_multiple_node_groups(
+    fill_ng, meshing_ng = append_handful_node_groups(
         ["SP - Square Fill", SP_obj_type.BEZIER_SURFACE.mesher_name]
     )
 
@@ -134,7 +134,7 @@ def selection_barycenter(selection):
 
 
 def segments_to_wire(context, selection, mesher):
-    copy_ng, meshing_ng = append_multiple_node_groups(["SP - Copy Geometry", mesher])
+    copy_ng, meshing_ng = append_handful_node_groups(["SP - Copy Geometry", mesher])
 
     mesh = bpy.data.meshes.new("Curve")
     mesh.from_pydata([], [], [])
@@ -153,7 +153,7 @@ def segments_to_wire(context, selection, mesher):
 
 
 def fit_fill(context, selection):
-    copy_ng, fill_ng, meshing_ng = append_multiple_node_groups(
+    copy_ng, fill_ng, meshing_ng = append_handful_node_groups(
         [
             "SP - Copy Geometry",
             "SP - Fill 3D Contour",
@@ -325,7 +325,7 @@ class SP_OT_select_visible_surfaces(Operator):
 #             names.append(p.name)
 #             print(p.name)
 
-#         new_ng = append_multiple_node_groups(names)
+#         new_ng = append_handful_node_groups(names)
 
 #         # TODO
 #         self.report({"INFO"}, "Not Implemented")
@@ -462,7 +462,7 @@ class SP_OT_bl_nurbs_to_psychopatch(Operator):
     def execute(self, context):
         obj_to_convert = list(context.selected_objects)
 
-        append_multiple_node_groups(
+        append_handful_node_groups(
             [
                 SP_obj_type.BEZIER_SURFACE.mesher_name,
                 SP_obj_type.BSPLINE_SURFACE.mesher_name,
@@ -1258,7 +1258,7 @@ class SP_OT_blend_surfaces(Operator):
         blend_surf.location = loc
         context.collection.objects.link(blend_surf)
 
-        blend_ng, meshing_ng = append_multiple_node_groups(
+        blend_ng, meshing_ng = append_handful_node_groups(
             ["SP - Blend Surfaces", "SP - Bezier Patch Meshing"]
         )
 
@@ -1713,7 +1713,7 @@ class SP_OT_extract_segment(Operator):
 
         bpy.ops.object.select_all(action="DESELECT")
 
-        copy_ng, meshing_ng = append_multiple_node_groups(
+        copy_ng, meshing_ng = append_handful_node_groups(
             ["SP - Copy Geometry", SP_obj_type.CURVE.mesher_name]
         )
 
@@ -1792,7 +1792,7 @@ class SP_OT_add_isoparam(Operator):
 
         self.x = event.mouse_x
 
-        iso_ng, meshing_ng = append_multiple_node_groups(
+        iso_ng, meshing_ng = append_handful_node_groups(
             ["SP - Isoparametric Curve", SP_obj_type.CURVE.mesher_name]
         )
 
@@ -1970,7 +1970,7 @@ class SP_OT_loft(Operator):
 
     def execute(self, context):
 
-        loft_ng, meshing_ng = append_multiple_node_groups(
+        loft_ng, meshing_ng = append_handful_node_groups(
             ["SP - Loft", SP_obj_type.BEZIER_SURFACE.mesher_name]
         )
 

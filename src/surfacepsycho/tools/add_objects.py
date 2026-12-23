@@ -4,7 +4,7 @@ import numpy as np
 from bpy.types import Operator  # type: ignore
 
 from ..common.asset_append import (
-    append_multiple_node_groups,
+    append_handful_node_groups,
     append_node_group,
 )
 from ..common.enums import SP_obj_type
@@ -57,7 +57,7 @@ class SP_OT_add_NURBS_patch(Operator):
     )
 
     def execute(self, context):
-        append_multiple_node_groups(
+        append_handful_node_groups(
             ["SP - Reorder Grid Index", SP_obj_type.BSPLINE_SURFACE.mesher_name]
         )
         # Create and link the object
@@ -114,7 +114,7 @@ class SP_OT_add_bezier_patch(Operator):
     )
 
     def execute(self, context):
-        reo, mesher = append_multiple_node_groups(
+        reo, mesher = append_handful_node_groups(
             [
                 "SP - Reorder Grid Index",
                 SP_obj_type.BEZIER_SURFACE.mesher_name,

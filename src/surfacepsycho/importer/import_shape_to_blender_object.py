@@ -27,7 +27,7 @@ from OCP.TopoDS import (
     TopoDS_Wire,
 )
 
-from ..common.asset_append import append_multiple_node_groups
+from ..common.asset_append import append_handful_node_groups
 from ..common.enums import EDGES_TYPES, GEOM_TO_SP_TYPE, MesherName, SP_obj_type
 from ..common.utils import (
     add_to_att_dict,
@@ -1351,7 +1351,7 @@ def import_face_nodegroups(shape_hierarchy):
     if MesherName.BSPLINE_SURFACE in to_import_ng_names:
         to_import_ng_names.append(MesherName.BEZIER_SURFACE)
 
-    append_multiple_node_groups(to_import_ng_names)
+    append_handful_node_groups(to_import_ng_names)
 
 
 def process_object_data_of_shape(
