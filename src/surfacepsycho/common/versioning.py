@@ -84,15 +84,6 @@ def classify_strings_by_prefix(strings):
     return object_dict
 
 
-def highest_suffix_of_each_object_name(names):
-    classified_objects = classify_strings_by_prefix(names)
-    last_string = []
-    for value in classified_objects.values():
-        if value:
-            last_string += [value[-1]]
-    return last_string
-
-
 def update_node_group(name):
     """
     At bpy.data level. Replaces all instances

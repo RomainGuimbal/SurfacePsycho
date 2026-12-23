@@ -12,14 +12,9 @@ _custom_icon_value = None
 def _load_custom_icon():
     global _custom_icon_value
     icon_path = Path(__file__).parent.parent / "icons" / (_ICON_NAME + ".dat")
-    try:
-        _custom_icon_value = bpy.app.icons.new_triangles_from_file(str(icon_path))
-        from bl_ui.space_toolsystem_common import _icon_cache  # type: ignore
-
-        _icon_cache[_ICON_NAME] = _custom_icon_value
-    except Exception as e:
-        print(f"SurfacePsycho: Failed to load custom icon: {e}")
-        _custom_icon_value = 0
+    _custom_icon_value = bpy.app.icons.new_triangles_from_file(str(icon_path))
+    from bl_ui.space_toolsystem_common import _icon_cache  # type: ignore
+    _icon_cache[_ICON_NAME] = _custom_icon_value
 
 
 def _unload_custom_icon():
@@ -44,31 +39,34 @@ def remove_draw_handler():
     _tag_redraw()
 
 
-_TOOL_IDNAMES = ["object.sp_mode_tool", "mesh.sp_mode_tool"]
-
-
-def _make_tool_class(mode, id_name):
-    attrs = {
-        "bl_space_type": "VIEW_3D",
-        "bl_context_mode": mode,
-        "bl_idname": id_name,
-        "bl_label": "Psycho Mode",
-        "bl_description": "SurfacePsycho overlays and shortcuts for surface and segment editing",
-        "bl_icon": "ops.generic.surface_psycho",
-    }
-    if mode == "OBJECT":
-        attrs["bl_keymap"] = OBJ_KEYMAP
-    elif mode == "EDIT_MESH":
-        attrs["bl_keymap"] = EDIT_KEYMAP
-
-    return type(
-        f"SP_mode_tool_{mode}",
-        (bpy.types.WorkSpaceTool,),
-        attrs,
+class SP_Tool_ObjectMode(bpy.types.WorkSpaceTool):
+    bl_space_type = "VIEW_3D"
+    bl_context_mode = "OBJECT"
+    bl_idname = "object.sp_mode_tool"
+    bl_label = "Psycho Mode"
+    bl_description = (
+        "SurfacePsycho overlays and shortcuts for surface and curve editing"
     )
+    bl_icon = _ICON_NAME
+    bl_keymap = OBJ_KEYMAP
 
 
-_tool_classes: list[type] = []
+class SP_Tool_EditMesh(bpy.types.WorkSpaceTool):
+    bl_space_type = "VIEW_3D"
+    bl_context_mode = "EDIT_MESH"
+    bl_idname = "mesh.sp_mode_tool"
+    bl_label = "Psycho Mode"
+    bl_description = (
+        "SurfacePsycho overlays and shortcuts for surface and segment editing"
+    )
+    bl_icon = _ICON_NAME
+    bl_keymap = EDIT_KEYMAP
+
+
+_TOOL_CLASSES = (SP_Tool_ObjectMode, SP_Tool_EditMesh)
+_TOOL_IDNAMES = [cls.bl_idname for cls in _TOOL_CLASSES]
+
+
 _endpoints_draw_handler = None
 _segment_draw_handler = None
 
@@ -94,16 +92,9 @@ def _on_load_post(*_):
 
 
 def register():
-    global _tool_classes, _endpoints_draw_handler, _segment_draw_handler
+    global _endpoints_draw_handler, _segment_draw_handler
     _load_custom_icon()
-    _tool_classes = [
-        _make_tool_class(mode, id_name)
-        for mode, id_name in (
-            ("OBJECT", "object.sp_mode_tool"),
-            ("EDIT_MESH", "mesh.sp_mode_tool"),
-        )
-    ]
-    for i, cls in enumerate(_tool_classes):
+    for i, cls in enumerate(_TOOL_CLASSES):
         bpy.utils.register_tool(cls, separator=(i == 0))
 
     # Endpoints overlay
@@ -114,7 +105,7 @@ def register():
     )
 
     # Segment selection overlay
-    overlay_segment_selection.active_tool_idname = "object.sp_mode_tool"
+    overlay_segment_selection.active_tool_idname = SP_Tool_ObjectMode.bl_idname
     overlay_segment_selection.register()
     _segment_draw_handler = bpy.types.SpaceView3D.draw_handler_add(
         overlay_segment_selection.draw_callback, (), "WINDOW", "POST_VIEW"
@@ -142,6 +133,6 @@ def unregister():
         overlay_endpoints.active_group_name = None
         overlay_endpoints.valid_tool_idnames = set()
 
-    for cls in reversed(_tool_classes):
+    for cls in reversed(_TOOL_CLASSES):
         bpy.utils.unregister_tool(cls)
     _unload_custom_icon()
