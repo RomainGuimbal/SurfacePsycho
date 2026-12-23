@@ -180,20 +180,34 @@ def copy_resources_to_dir(tgt_dir=""):
             print("Error: % s" % (err))
 
 
+def copy_is_outdated() -> bool:
+    """
+    Returns True when the packaged assets are newer than the copy.
+    """
+    bundled = get_bundled_assets_path().joinpath("assets.blend")
+    copy = get_resource_directory().joinpath("assets.blend")
+    return bundled.stat().st_mtime > copy.stat().st_mtime
+
+
 def unpack_resources():
     """
-    Copy the assets to the resource directory, unless the copy is already there and
-    comes from this or a newer version of the add-on.
+    Copy the assets to the resource directory, unless the copy is already there,
+    comes from this or a newer version of the add-on, and matches the packaged
+    assets.
 
     Called at register and on every file load, so an add-on update refreshes the
-    copy in place and the asset library path never has to change.
+    copy in place and the asset library path never has to change. A directory the
+    user picked is only refreshed when the version moved: the tooling rebuilds
+    assets.blend without bumping the version, and such a rebuild must not
+    overwrite a directory the user pointed the add-on at.
     """
     if check_resources_valid():
-        lib_version = read_lib_version()
-        if compare_versions(get_addon_version(), lib_version) <= 0:
-            return
         addon_prefs = get_addon_prefs()
-        if addon_prefs is not None and addon_prefs.resource_path != "":
+        custom_path = addon_prefs is not None and addon_prefs.resource_path != ""
+        version_current = (
+            compare_versions(get_addon_version(), read_lib_version()) <= 0
+        )
+        if version_current and (custom_path or not copy_is_outdated()):
             return
     copy_resources_to_dir()
     update_asset_lib_path()

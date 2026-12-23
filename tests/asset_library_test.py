@@ -4,12 +4,16 @@
 #      common/enums.py. The add-on copies src/surfacepsycho/assets/assets.blend there at
 #      register time, see common/resources.py, so that is the file it appends from.
 #      Only the name lists are read here, nothing is appended or saved.
-# - 2. Every name MesherName points at is packaged as an asset: that is what the
+# - 2. Refresh that copy when the packaged blend is newer, even at the same version:
+#      the tooling rebuilds assets.blend without bumping the version, and serving the
+#      previous node groups then looks like an outdated library. Pinned on a temporary
+#      directory, so nothing is copied for real.
+# - 3. Every name MesherName points at is packaged as an asset: that is what the
 #      add-object operators append at runtime through common/asset_append.py.
-# - 3. Append the node groups NODELIB and the file agree on, one library load, and check
+# - 4. Append the node groups NODELIB and the file agree on, one library load, and check
 #      with common/version_utils.py that none of them is out of date, then that every node
 #      group the same library brought in (the nested ones) is current too.
-# - 4. Pin get_node_version / is_current_version on locally built node groups: an
+# - 5. Pin get_node_version / is_current_version on locally built node groups: an
 #      unversioned "SP - " group reads as 0.0.0 and counts as outdated, a group
 #      carrying the sp_version property is versioned whatever its name, another
 #      add-on's node group has no version and always counts as current.
@@ -17,8 +21,11 @@
 # Run with : python tests/asset_library_test.py
 # (Blender runs inside this interpreter through the bpy module, see sp_test_env.py)
 
+import os
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 try:  # discovered as the tests package (VS Code), or run directly as a script
     from . import sp_test_env  # noqa: F401  must come before bpy: sets the user folders, registers the addon
@@ -30,6 +37,7 @@ except ImportError:
 from packaging.version import Version
 
 import surfacepsycho
+from surfacepsycho.common import resources
 from surfacepsycho.common.asset_list import NODELIB
 from surfacepsycho.common.enums import VERSION_STR, MesherName
 from surfacepsycho.common.resources import (
@@ -92,6 +100,37 @@ class AssetLibraryTest(unittest.TestCase):
         self.assertEqual(ASSETS_FILE.parent, get_resource_directory())
         self.assertTrue(ASSETS_FILE.is_file(), str(ASSETS_FILE))
         self.assertGreater(ASSETS_FILE.stat().st_size, 0)
+
+    def test_a_copy_older_than_the_packaged_blend_is_unpacked_again(self):
+        # the tooling rebuilds assets.blend at the version already installed, so a
+        # version comparison alone keeps serving the previous node groups
+        with tempfile.TemporaryDirectory() as tmp:
+            copy_dir = Path(tmp)
+            for name in resources.CHECK_PATHS:
+                copy_dir.joinpath(name).write_text("")
+            copy_dir.joinpath(".version").write_text(
+                str(resources.get_addon_version())
+            )
+            # copy_resources_to_dir copies with copy2, so the mtime of the copy is the
+            # mtime of the packaged file: an epoch mtime is a copy older than the build
+            os.utime(copy_dir.joinpath("assets.blend"), (0, 0))
+
+            with (
+                mock.patch.object(
+                    resources, "get_resource_directory", return_value=copy_dir
+                ),
+                mock.patch.object(resources, "copy_resources_to_dir") as copy_resources,
+                mock.patch.object(resources, "update_asset_lib_path"),
+            ):
+                resources.unpack_resources()
+                copy_resources.assert_called_once()
+
+                # a copy at least as new as the packaged file is left alone, otherwise
+                # every file load would copy 80 MB of assets again
+                copy_resources.reset_mock()
+                os.utime(copy_dir.joinpath("assets.blend"))
+                resources.unpack_resources()
+                copy_resources.assert_not_called()
 
     def test_every_mesher_name_is_packaged_as_an_asset(self):
         mesher_names = {str(name) for name in MesherName if name}

@@ -7,7 +7,7 @@
 #      string through bpy.ops: the UI can only call operators that exist. Comments are
 #      skipped by tokenizing, which matters because the module keeps one commented out
 #      operator that is not registered.
-# - 3. Pin the five classes of gui.classes: registered under the bl_idname the module
+# - 3. Pin the six classes of gui.classes: registered under the bl_idname the module
 #      declares, the sub panels parented to SP_PT_MainPanel and all of them in the same
 #      VIEW_3D / UI / "Surface Psycho" category, plus the menu classes of the pie.
 # - 4. unregister() then register() (what disabling and enabling the add-on does) takes
@@ -141,7 +141,7 @@ class RegisterTest(unittest.TestCase):
         self.assertFalse(operator_is_registered(COMMENTED_OUT_OPERATOR))
 
     def test_gui_classes_are_registered(self):
-        self.assertEqual(len(gui.classes), 5)
+        self.assertEqual(len(gui.classes), 6)
         for cls in gui.classes:
             with self.subTest(cls=cls.__name__):
                 self.assertTrue(hasattr(bpy.types, cls.bl_idname))
@@ -149,7 +149,7 @@ class RegisterTest(unittest.TestCase):
                 self.assertIs(bpy.types.__getattribute__(cls.bl_idname), cls)
 
         panels = [c for c in gui.classes if issubclass(c, bpy.types.Panel)]
-        self.assertEqual(len(panels), 4)
+        self.assertEqual(len(panels), 5)
         for cls in panels:
             with self.subTest(panel=cls.__name__):
                 self.assertEqual(cls.bl_space_type, "VIEW_3D")
