@@ -2,8 +2,7 @@ from pathlib import Path
 
 import bpy
 
-from ..tools import overlay_segment_selection
-from ..tools import overlay_endpoints
+from ..tools import overlay_endpoints, overlay_segment_selection
 from .keymap import EDIT_KEYMAP, OBJ_KEYMAP
 
 _ICON_NAME = "ops.generic.surface_psycho"
@@ -46,7 +45,6 @@ def remove_draw_handler():
 
 
 _TOOL_IDNAMES = ["object.sp_mode_tool", "mesh.sp_mode_tool"]
-_MODES = ["OBJECT", "EDIT_MESH"]
 
 
 def _make_tool_class(mode, id_name):
@@ -55,13 +53,14 @@ def _make_tool_class(mode, id_name):
         "bl_context_mode": mode,
         "bl_idname": id_name,
         "bl_label": "Psycho Mode",
+        "bl_description": "SurfacePsycho overlays and shortcuts for surface and segment editing",
         "bl_icon": "ops.generic.surface_psycho",
     }
     if mode == "OBJECT":
         attrs["bl_keymap"] = OBJ_KEYMAP
     elif mode == "EDIT_MESH":
         attrs["bl_keymap"] = EDIT_KEYMAP
-        
+
     return type(
         f"SP_mode_tool_{mode}",
         (bpy.types.WorkSpaceTool,),
@@ -69,7 +68,7 @@ def _make_tool_class(mode, id_name):
     )
 
 
-_tool_classes : list[type] = []
+_tool_classes: list[type] = []
 _endpoints_draw_handler = None
 _segment_draw_handler = None
 
@@ -126,7 +125,7 @@ def register():
 
 
 def unregister():
-    global _endpoints_draw_handler, _segment_draw_handler
+    global _endpoints_draw_handler
     bpy.app.handlers.load_post.remove(_on_load_post)
     bpy.msgbus.clear_by_owner(_msgbus_owner)
 
