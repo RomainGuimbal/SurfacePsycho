@@ -33,8 +33,8 @@ SurfacePsycho is close to able to do complete STEP/IGES import, and for the firs
    3. Install [*Move yo' Node*](https://github.com/RomainGuimbal/MoveYoNode/releases) add-on ("MYN"). This is an add-on to manage the nodes
    4. Configure MYN user preferences
       - Working folder : where you have the blend files you are making the nodes in
-      - Lib path : ``surfacepsycho/SP NodeLib.blend``
-   5. MYN has a tab in the right panel of the node editor 
+      - Lib path : ``your_surfacepsycho_fork/SP NodeLib.blend``
+   5. MYN panel is in the right menu of the node editor
 ### Make a node
    1. Import all existing node groups by using ``Import Lib`` in MYN panel 
    2. Ready to node !
@@ -46,7 +46,7 @@ SurfacePsycho is close to able to do complete STEP/IGES import, and for the firs
    3. Do a pull request from your fork toward origin/main (In the pull request, specify the name of the node and its usage)
    4. If there is a merge conflict, sync your your git fork first, then ``Push to Lib`` again and update your pull request **
 
-   > *If you are not familiar with git, use [GitHub Desktop](https://docs.github.com/en/desktop/installing-and-authenticating-to-github-desktop/installing-github-desktop)
+   > *If you are not familiar with git, use [GitHub Desktop](https://docs.github.com/en/desktop/installing-and-authenticating-to-github-desktop/installing-github-desktop) and search the 
 
    > **To remove conflict issues, the lib file will be eventually replaced by nodebpy files. However there is still some work before this can be seamless
 
